@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>parlour ✦</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -232,7 +232,7 @@ body.shake #app{animation:shake .6s}
 .relp{text-align:center;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .relp .avs{display:flex;align-items:center;gap:10px}.relp .avs span.h{font-size:26px}
 .relp b.big{font-family:var(--serif,Georgia,serif);font-size:20px;font-weight:600}
-.rel{font-size:14.5px;color:var(--ink)}.rel a,.rel button{color:inherit}
+.rel{font-size:14.5px;color:var(--ink)}.relrow{border:1.5px dashed var(--ln);border-radius:var(--rs);padding:10px 12px;display:flex;flex-direction:column;gap:8px}.rel a,.rel button{color:inherit}
 .reqc{display:flex;align-items:center;gap:12px;border:1px solid var(--ac);border-radius:var(--rs);padding:12px;background:var(--sf);flex-wrap:wrap}.reqc>.grow{flex:1 1 200px}.reqc .ra{display:flex;gap:8px;margin-left:auto}
 /* profile customization */
 .prof{--pacc:var(--cover)}
@@ -252,6 +252,8 @@ body.shake #app{animation:shake .6s}
 .opts{display:flex;gap:6px;flex-wrap:wrap}.opts button{border:1px solid var(--ln);background:var(--sf2);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px}.opts button.on{border-color:var(--ac);background:var(--ac);color:var(--on)}
 .bdtag{font-size:13px;border:1px solid var(--ac);border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle;font-family:inherit;font-style:normal;font-variant:normal;letter-spacing:0}
 select.in{appearance:auto}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (pointer:coarse){input,textarea,select{font-size:16px!important}}
 .late{font-size:11.5px;background:var(--glow);color:var(--ac);padding:2px 9px;border-radius:999px;margin-left:auto;white-space:nowrap;font-weight:500}
 .prof.ft-serif .pname{font-family:var(--fs);letter-spacing:0;font-weight:600}.prof.ft-italic .pname{font-family:var(--fs);letter-spacing:0;font-weight:600}
 .card{box-shadow:0 1px 0 rgba(255,255,255,.02) inset}
@@ -661,6 +663,8 @@ const pips=pts=>{const L=levelOf(pts);return h`<span class="pips" aria-hidden="t
 const RELS=[['','None'],['rel','In a relationship'],['eng','Engaged'],['mar','Married'],['cpx',"It's complicated"],['bff','Best friends'],['sib','Sworn siblings']];
 const relName=k=>(RELS.find(r=>r[0]===k)||['',''])[1];
 const relWith=k=>k==='bff'||k==='sib'?'':'with';
+const REL_MAX=4;
+const relsOf=u=>{const p=prof(u);if(!p)return[];const a=Array.isArray(p.rels)?p.rels:(p.rel&&p.rel.s?[p.rel]:[]);return a.filter(r=>r&&r.s&&r.w).slice(0,REL_MAX)};
 const ACCS=[['','Default'],['#1F3B2D','Racing green'],['#5A1F24','Claret'],['#1B2A41','Navy'],['#5B4632','Tweed'],['#3E2A3F','Plum'],['#3A4148','Slate'],['#7A6128','Ochre'],['#6E5C4E','Camel']];
 const FONTS=[['','Clean'],['serif','Serif'],['italic','Serif italic'],['caps','Small caps']];
 const FRAMES=[['','None'],['gold','Gold'],['double','Double rule'],['pearl','Pearl']];
@@ -706,8 +710,8 @@ function derive(){
  // closeness: everything two people do together adds up
  const W={like:2,cm:3,dm:1,rx:1,sview:1,ndg:1,gm:0};const cl={};
  for(const a of acts){const w=W[a.t];if(!w)continue;let o=null;if(a.by===me&&a.to&&a.to!==me)o=a.to;else if(a.to===me&&a.by!==me)o=a.by;else if(a.t==='cm'&&a.by===me&&a.reTo&&a.reTo!==me)o=a.reTo;else if(a.t==='cm'&&a.reTo===me&&a.by!==me)o=a.by;if(o)cl[o]=(cl[o]||0)+w}
- const relMutual=(a,b)=>{const ra=prof(a)?.rel,rb=prof(b)?.rel;return!!(ra&&rb&&ra.s&&ra.w===b&&rb.w===a&&ra.s===rb.s)};
- const relReq=Object.keys(S.profiles).filter(u=>u!==me&&prof(u).rel?.w===me&&prof(u).rel?.s&&!relMutual(u,me)&&!(S.priv.relDecl||[]).includes(u+'@'+prof(u).rel.at));
+ const relMutual=(a,b,st)=>{const x=relsOf(a).find(r=>r.w===b&&(!st||r.s===st));return!!(x&&relsOf(b).some(r=>r.w===a&&r.s===x.s))};
+ const relReq=[];for(const u of Object.keys(S.profiles)){if(u===me)continue;for(const r of relsOf(u))if(r.w===me&&!relMutual(u,me,r.s)&&!(S.priv.relDecl||[]).includes(u+'@'+r.at))relReq.push({u,r})}
  const unNotif=notifs.filter(n=>n.at>(S.priv.lastNotif||0)).length;
  const dms=acts.filter(a=>a.t==='dm'&&(a.by===me||a.to===me));
  const unDm={};for(const m of dms)if(m.to===me&&m.at>(rd[m.by]||0))unDm[m.by]=(unDm[m.by]||0)+1;
@@ -729,12 +733,29 @@ function doRender(){
   app.querySelectorAll('[data-scroll]').forEach(el=>{scr[el.dataset.scroll]={t:el.scrollTop,b:el.scrollHeight-el.scrollTop-el.clientHeight<80}})}
  const y=window.scrollY;
  let body;try{body=viewHtml()}catch(e){console.error(e);body=h`<div class="empty">Something went wrong: ${e.message}</div>`}
- app.innerHTML=shell(body).s;
- app.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;if(k in keep)el.value=keep[k]});
- if(fk){const el=app.querySelector('[data-k="'+CSS.escape(fk)+'"]');if(el){el.focus({preventScroll:true});try{el.setSelectionRange(s0,s1)}catch(e){}}}
+ if(same){const tpl=document.createElement('div');tpl.innerHTML=shell(body).s;morphKids(app,tpl);if(LANG()==='th')tr(app)}else app.innerHTML=shell(body).s;
+ app.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;if(k in keep&&el.value!==keep[k])el.value=keep[k]});
+ if(fk){const el=app.querySelector('[data-k="'+CSS.escape(fk)+'"]');if(el&&document.activeElement!==el){el.focus({preventScroll:true});try{el.setSelectionRange(s0,s1)}catch(e){}}}
  app.querySelectorAll('[data-scroll]').forEach(el=>{const o=scr[el.dataset.scroll];if(!o||o.b)el.scrollTop=el.scrollHeight;else el.scrollTop=o.t});
  if(same)window.scrollTo(0,y);else{window.scrollTo(0,0);lastView=key;afterEnter()}
 }
+// DOM patcher: keeps existing elements (focus, keyboard, images, animations) and changes only what differs
+const keyOf=n=>n.nodeType===1?(n.getAttribute('data-key')||''):'';
+const sameNode=(a,b)=>a.nodeType===b.nodeType&&(a.nodeType!==1||(a.tagName===b.tagName&&keyOf(a)===keyOf(b)));
+function morphNode(a,b){
+ if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+ const ba=b.attributes;for(let i=0;i<ba.length;i++){const{name,value}=ba[i];if(a.getAttribute(name)!==value)a.setAttribute(name,value)}
+ for(let i=a.attributes.length-1;i>=0;i--){const n=a.attributes[i].name;if(!b.hasAttribute(n))a.removeAttribute(n)}
+ if(a.tagName==='TEXTAREA'){if(document.activeElement!==a&&a.defaultValue!==b.defaultValue)a.defaultValue=b.defaultValue;return}
+ if(a.tagName==='INPUT'||a.tagName==='SELECT'&&document.activeElement===a)return;
+ morphKids(a,b)}
+function morphKids(from,to){
+ let fc=from.firstChild,tc=to.firstChild;
+ while(tc){const next=tc.nextSibling;const k=keyOf(tc);
+  if(k&&fc&&keyOf(fc)!==k){let m=fc.nextSibling;while(m&&keyOf(m)!==k)m=m.nextSibling;if(m){from.insertBefore(m,fc);fc=m}}
+  if(fc&&sameNode(fc,tc)){morphNode(fc,tc);fc=fc.nextSibling}else from.insertBefore(tc,fc);
+  tc=next}
+ while(fc){const n=fc.nextSibling;from.removeChild(fc);fc=n}}
 function go(view,vid=null,isBack){
  if(!isBack&&(S.view!==view||S.vid!==vid)){S.hist.push([S.view,S.vid]);if(S.hist.length>30)S.hist.shift()}
  S.view=view;S.vid=vid;if(view!=='edit')S.draft=null;
@@ -838,13 +859,13 @@ function vFeed(D){
    :h`${S.canWrite?composer():''}${ps.length?ps.slice(0,80).map(p=>postCard(D,p)):h`<div class="empty">No posts yet. Start the conversation.</div>`}`}
  </div>`;
 }
-function tileHtml(p){const src=safeUrl((p.imgs||[])[0]);return h`<button class="tile" data-a="go" data-v="post" data-id="${p.pk}" aria-label="Open photo by ${name(p.by)}">${src?h`<img src="${src}" alt="" loading="lazy">`:''}${(p.imgs||[]).length>1?h`<span class="n">1/${p.imgs.length}</span>`:''}</button>`}
+function tileHtml(p){const src=safeUrl((p.imgs||[])[0]);return h`<button class="tile" data-a="go" data-v="post" data-id="${p.pk}" data-key="${'t:'+p.pk}" aria-label="Open photo by ${name(p.by)}">${src?h`<img src="${src}" alt="" loading="lazy">`:''}${(p.imgs||[]).length>1?h`<span class="n">1/${p.imgs.length}</span>`:''}</button>`}
 function postCard(D,p,full){
  const lk=D.likes[p.pk]||[],cms=D.cms[p.pk]||[];const liked=lk.includes(S.me);const mine=isMe(p.by);
  const open=full||S.openCm[p.pk];const editing=S.editing[p.pk];
  let text=p.text||'';const long=!full&&text.length>420&&!S.expand[p.pk];if(long)text=text.slice(0,420)+'…';
  const imgs=(p.imgs||[]).map(safeUrl).filter(Boolean);
- return h`<article class="card post">
+ return h`<article class="card post" data-key="${'p:'+p.pk}">
   <div class="row"><button class="me-btn" data-a="go" data-v="u" data-id="${p.by}" aria-label="${name(p.by)}">${avatar(p.by,42)}</button>
    <div class="grow" style="min-width:0;line-height:1.35"><b>${name(p.by)}</b> <span class="handle">${handle(p.by)}</span><div class="xs mu">${ago(p.at)}${p.edited?' · edited':''}</div></div>${lateChip(p.at)}
    ${mine&&!editing&&p.k!=='rel'?h`<button class="link" data-a="editpost" data-pk="${p.pk}">Edit</button><button class="link" data-a="delpost" data-pk="${p.pk}">Delete</button>`:''}</div>
@@ -862,7 +883,7 @@ function thread(D,p){
  const all=D.cms[p.pk]||[];const key=c=>c.by+'~'+c.id;
  const tops=all.filter(c=>!c.re||!all.some(x=>key(x)===c.re));const kids=k=>all.filter(c=>c.re===k);
  const rt=S.replyTo[p.pk];const rtc=rt&&all.find(c=>key(c)===rt.c);
- const one=(c,isReply)=>h`<div class="cm ${isReply?'reply':''}">${avatar(c.by,isReply?26:32)}<div class="grow" style="min-width:0"><div class="body"><b class="sm">${name(c.by)}</b>${c.reTo&&isReply?h` <span class="handle">› ${name(c.reTo)}</span>`:''}<div class="ugc" style="overflow-wrap:anywhere">${c.text}</div></div>
+ const one=(c,isReply)=>h`<div class="cm ${isReply?'reply':''}" data-key="${'c:'+key(c)}">${avatar(c.by,isReply?26:32)}<div class="grow" style="min-width:0"><div class="body"><b class="sm">${name(c.by)}</b>${c.reTo&&isReply?h` <span class="handle">› ${name(c.reTo)}</span>`:''}<div class="ugc" style="overflow-wrap:anywhere">${c.text}</div></div>
   <div class="meta"><span class="xs mu">${ago(c.at)}</span>${S.canWrite?h`<button class="link" data-a="reply" data-pk="${p.pk}" data-c="${c.re&&isReply?c.re:key(c)}" data-u="${c.by}">Reply</button>`:''}${isMe(c.by)?h`<button class="link" data-a="delcm" data-id="${c.id}">Delete</button>`:''}</div></div></div>`;
  return h`<div class="cms">
   ${all.length?'':h`<div class="xs mu">No comments yet — be the first.</div>`}
@@ -883,13 +904,13 @@ function storiesBar(D){
  return h`<div class="stories" aria-label="Stories">
   ${S.canWrite?h`<button class="sb" data-a="create"><span class="ring seen" style="position:relative">${avatar(S.me,60)}<span class="plus">+</span></span>Create</button>`:''}
   ${mine?h`<button class="sb" data-a="story" data-id="${S.me}"><span class="ring">${avatar(S.me,60)}</span>Your story</button>`:''}
-  ${us.map(u=>h`<button class="sb" data-a="story" data-id="${u}"><span class="ring ${g[u].every(p=>D.seen(p.pk))?'seen':''}">${avatar(u,60)}</span><span class="ell" style="max-width:74px">${name(u)}</span></button>`)}
+  ${us.map(u=>h`<button class="sb" data-a="story" data-id="${u}" data-key="${'s:'+u}"><span class="ring ${g[u].every(p=>D.seen(p.pk))?'seen':''}">${avatar(u,60)}</span><span class="ell" style="max-width:74px">${name(u)}</span></button>`)}
  </div>`;
 }
 function occasions(D){
  const all=Object.keys(S.profiles);const out=[];const today=mmddNow();const yr=new Date().getFullYear();
  for(const u of all){const p=prof(u);const d=daysUntil(p.bd);if(d<=30)out.push({d,k:'bd',u,html:h`${avatar(u,28)}<span>${d===0?h`<b>${isMe(u)?'Your':name(u)+"'s"} birthday</b> 🎂`:h`${isMe(u)?'You':name(u)} <span class="xs">· ${d===1?'tomorrow':bdText(p.bd)}</span>`}</span>`})}
- const done={};for(const u of all){const r=prof(u).rel;if(!r||!r.since||!D.relMutual(u,r.w))continue;const key=[u,r.w].sort().join('|');if(done[key])continue;done[key]=1;
+ const done={};for(const u of all)for(const r of relsOf(u)){if(!r.since||!D.relMutual(u,r.w,r.s))continue;const key=[u,r.w].sort().join('|');if(done[key])continue;done[key]=1;
   const md=r.since.slice(5);const d=daysUntil(md);const y=yr-Number(r.since.slice(0,4))+(d===0?0:(new Date(yr,Number(md.slice(0,2))-1,Number(md.slice(3)))<new Date()?1:0));
   if(d<=30&&y>0)out.push({d,k:'an',html:h`${avatar(u,28)}<span>${d===0?h`<b>${name(u)} & ${name(r.w)}</b> · ${y} year${y>1?'s':''} today 💞`:h`${name(u)} & ${name(r.w)} <span class="xs">· ${y} yr${y>1?'s':''} on ${bdText(md)}</span>`}</span>`})}
  for(const u of all){const at=prof(u).at;if(!at)continue;const j=new Date(at);const md=String(j.getMonth()+1).padStart(2,'0')+'-'+String(j.getDate()).padStart(2,'0');const y=yr-j.getFullYear();if(md===today&&y>0)out.push({d:0,k:'jn',html:h`${avatar(u,28)}<span><b>${isMe(u)?'You':name(u)}</b> · ${y} year${y>1?'s':''} in the Parlour</span>`})}
@@ -899,7 +920,7 @@ function occasions(D){
 function vFriends(D){
  const us=Object.keys(S.profiles).filter(u=>!isMe(u)).sort((a,b)=>((D.cl[b]||0)-(D.cl[a]||0))||name(a).localeCompare(name(b)));
  return h`<div class="wrapc stack" style="gap:16px">${occasions(D)}<h1>Friends</h1>
-  <div class="list">${us.length?us.map(u=>{const p=prof(u);const pts=D.cl[u]||0;const L=levelOf(pts);return h`<div class="frow"><button class="row grow" style="background:none;border:0;padding:0;text-align:left;gap:14px;color:inherit;min-width:0" data-a="go" data-v="u" data-id="${u}">${avatar(u,50)}<span class="grow" style="min-width:0"><span class="row" style="gap:8px"><b class="ell">${p.name}</b>${isBday(u)?'🎂':''}${online(u)?h`<span class="dot" title="Online"></span>`:''}</span><span class="handle ell" style="display:block">${handle(u)}${p.bio?' · '+p.bio.split('\n')[0]:''}</span><span class="cl">${pips(pts)} ${L.name} · ${pts} pts</span></span></button><button class="btn gh sm" data-a="go" data-v="chat" data-id="${u}">Message</button></div>`}):h`<div class="empty">No friends here yet. Send them the link to join.</div>`}</div>
+  <div class="list">${us.length?us.map(u=>{const p=prof(u);const pts=D.cl[u]||0;const L=levelOf(pts);return h`<div class="frow" data-key="${'f:'+u}"><button class="row grow" style="background:none;border:0;padding:0;text-align:left;gap:14px;color:inherit;min-width:0" data-a="go" data-v="u" data-id="${u}">${avatar(u,50)}<span class="grow" style="min-width:0"><span class="row" style="gap:8px"><b class="ell">${p.name}</b>${isBday(u)?'🎂':''}${online(u)?h`<span class="dot" title="Online"></span>`:''}</span><span class="handle ell" style="display:block">${handle(u)}${p.bio?' · '+p.bio.split('\n')[0]:''}</span><span class="cl">${pips(pts)} ${L.name} · ${pts} pts</span></span></button><button class="btn gh sm" data-a="go" data-v="chat" data-id="${u}">Message</button></div>`}):h`<div class="empty">No friends here yet. Send them the link to join.</div>`}</div>
  </div>`;
 }
 function createDialog(){
@@ -949,10 +970,10 @@ function vChatList(D){
  return h`<div class="wrapc stack" style="gap:8px"><div class="row"><h1 class="grow">Chats</h1>${S.canWrite?h`<button class="btn gh sm" data-a="newgroup">${svg('users')} New group</button>`:''}</div>
   <div class="notes" aria-label="Notes">
    <button class="nt" data-a="notedlg"><span class="bub ${myNote?'':'add'}">${myNote?noteBub(myNote):'+ Note'}</span>${avatar(S.me,60)}<span>Your note</span></button>
-   ${withNotes.map(u=>h`<button class="nt" data-a="go" data-v="chat" data-id="${u}"><span class="bub">${noteBub(noteOf(u))}</span>${avatar(u,60)}<span class="ell" style="max-width:84px">${name(u)}</span></button>`)}
+   ${withNotes.map(u=>h`<button class="nt" data-a="go" data-v="chat" data-id="${u}" data-key="${'n:'+u}"><span class="bub">${noteBub(noteOf(u))}</span>${avatar(u,60)}<span class="ell" style="max-width:84px">${name(u)}</span></button>`)}
   </div>
-  <div class="list">${rows.map(r=>{if(r.k==='g'){const g=r.g;const n=D.unG[g.gk];return h`<button class="lrow ${n?'unread':''}" data-a="go" data-v="chat" data-id="${'g:'+g.gk}">${gAvatar(g,50)}<div class="grow" style="min-width:0"><div class="row" style="gap:8px"><b class="grow ell">${g.name||'Group'}</b><span class="xs mu">${r.m?ago(r.m.at):''}</span></div><div class="sm mu ell">${r.m?snip(r.m):g.members.length+' members'}</div></div>${n?h`<span class="badge">${n}</span>`:''}</button>`}
-   const u=r.u,m=r.m;const n=D.unDm[u];return h`<button class="lrow ${n?'unread':''}" data-a="go" data-v="chat" data-id="${u}">${avatar(u,50)}<div class="grow" style="min-width:0"><div class="row" style="gap:8px"><b class="grow ell">${name(u)}</b>${online(u)?h`<span class="dot"></span>`:''}<span class="xs mu">${m?ago(m.at):''}</span></div><div class="sm mu ell">${m?snip(m):'Say hello'}</div></div>${n?h`<span class="badge">${n}</span>`:''}</button>`})}
+  <div class="list">${rows.map(r=>{if(r.k==='g'){const g=r.g;const n=D.unG[g.gk];return h`<button class="lrow ${n?'unread':''}" data-a="go" data-v="chat" data-id="${'g:'+g.gk}" data-key="${'g:'+g.gk}">${gAvatar(g,50)}<div class="grow" style="min-width:0"><div class="row" style="gap:8px"><b class="grow ell">${g.name||'Group'}</b><span class="xs mu">${r.m?ago(r.m.at):''}</span></div><div class="sm mu ell">${r.m?snip(r.m):g.members.length+' members'}</div></div>${n?h`<span class="badge">${n}</span>`:''}</button>`}
+   const u=r.u,m=r.m;const n=D.unDm[u];return h`<button class="lrow ${n?'unread':''}" data-a="go" data-v="chat" data-id="${u}" data-key="${'u:'+u}">${avatar(u,50)}<div class="grow" style="min-width:0"><div class="row" style="gap:8px"><b class="grow ell">${name(u)}</b>${online(u)?h`<span class="dot"></span>`:''}<span class="xs mu">${m?ago(m.at):''}</span></div><div class="sm mu ell">${m?snip(m):'Say hello'}</div></div>${n?h`<span class="badge">${n}</span>`:''}</button>`})}
   ${rows.length?'':h`<div class="empty">No one to chat with yet.</div>`}</div></div>`;
 }
 function groupDialog(g){
@@ -1007,7 +1028,7 @@ function vChat(D,t){
   const rx=D.rx[mk]||{};const rxk=Object.keys(rx);
   return h`${gap?h`<div class="tstamp">${new Date(m.at).toLocaleString(LOC(),{weekday:'long',hour:'2-digit',minute:'2-digit'})}</div>`:''}
   ${newSender?h`<div class="sender">${name(m.by)}</div>`:''}
-  <div class="mw ${mine?'me':'th'}">
+  <div class="mw ${mine?'me':'th'}" data-key="${'m:'+mk}">
    ${m.rp?h`<div class="quote">↩ ${q?(isMe(q.by)?'You':name(q.by))+': '+snip(q):'Message unavailable'}</div>`:''}
    ${st?h`<div class="sref">${sti?h`<img src="${sti}" alt="">`:''}<span>${mine?'Replied to their story':'Replied to your story'}${!sti&&st.text?h`<br><i>“${String(st.text).slice(0,60)}”</i>`:''}</span></div>`:''}
    <div class="msg ${mine?'me':'th'} ${S.msgAct===mk?'lp':''}" title="${clockT(m.at)} · hold for options" data-lp="${mk}">${img?h`<img src="${img}" alt="" data-a="zoom">`:''}${m.text?rich(m.text):''}</div>
@@ -1047,7 +1068,7 @@ function notifText(n){const s=String(n.text||'').slice(0,60);
 function vNotif(D){
  const last=S.nlast??(S.priv.lastNotif||0);
  return h`<div class="wrapc stack"><h1>Notifications</h1>
-  ${D.relReq.map(u=>{const r=prof(u).rel;return h`<div class="reqc">${avatar(u,44)}<div class="grow"><b>${name(u)}</b> says you are <b>${relName(r.s)}</b>${relWith(r.s)?' with them':''}.<div class="xs mu">Confirm to show it on both profiles and share it on the feed.</div></div><span class="ra"><button class="btn gh sm" data-a="reldecl" data-id="${u}">Decline</button><button class="btn sm" data-a="relok" data-id="${u}">Confirm</button></span></div>`})}
+  ${D.relReq.map(({u,r})=>{return h`<div class="reqc">${avatar(u,44)}<div class="grow"><b>${name(u)}</b> says you are <b>${relName(r.s)}</b>${relWith(r.s)?' with them':''}.<div class="xs mu">Confirm to show it on both profiles and share it on the feed.</div></div><span class="ra"><button class="btn gh sm" data-a="reldecl" data-id="${u}" data-at="${r.at}">Decline</button><button class="btn sm" data-a="relok" data-id="${u}" data-s="${r.s}">Confirm</button></span></div>`})}
   <div class="list">
   ${D.notifs.length?D.notifs.map(n=>h`<button class="lrow ${n.at>last?'unread':''}" data-a="go" data-v="${n.t==='ndg'?'chat':'post'}" data-id="${n.t==='ndg'?n.by:n.pk}">${avatar(n.by,44)}<div class="grow"><div>${n.at>last?h`<b>${notifText(n)}</b>`:notifText(n)}</div><div class="xs mu">${ago(n.at)}</div></div></button>`):h`<div class="empty">Nothing new yet.</div>`}
  </div></div>`;
@@ -1057,7 +1078,7 @@ function vNotif(D){
 function vProfile(D,u){
  const p=prof(u);if(!p)return h`<div class="empty">This person isn't here.</div>`;
  const mine=isMe(u);const tab=S.ptab[u]||'posts';const img=safeUrl(p.theme?.img);const th=p.theme||{};const acc='';
- const rel=p.rel&&p.rel.s&&D.relMutual(u,p.rel.w)?p.rel:null;const pts=D.cl[u]||0;const L=levelOf(pts);
+ const rels=relsOf(u).filter(r=>D.relMutual(u,r.w,r.s));const pts=D.cl[u]||0;const L=levelOf(pts);
  const all=D.postsOf(u);const posts=all.filter(x=>x.k!=='photo'),photos=all.filter(x=>x.k==='photo');
  const song=p.song?.t?p.song:null;const link=linkUrl(p.link);
  const tabs=[['posts','Posts'],['photos','Photos'],['about','About']];
@@ -1071,7 +1092,7 @@ function vProfile(D,u){
   </header>
   <div class="pinfo">
    ${p.bio?h`<div class="ugc" style="overflow-wrap:anywhere">${rich(p.bio)}</div>`:''}
-   ${rel?h`<div class="rel">${rel.s==='bff'||rel.s==='sib'?'🤝':'💞'} ${relName(rel.s)} ${relWith(rel.s)||'·'} <button class="link" style="font-weight:600" data-a="go" data-v="u" data-id="${rel.w}">${handle(rel.w)||name(rel.w)}</button>${rel.since?h`<span class="mu"> · since ${new Date(rel.since).toLocaleDateString(LOC(),{month:'short',year:'numeric'})}</span>`:''}</div>`:''}
+   ${rels.map(rel=>h`<div class="rel">${rel.s==='bff'||rel.s==='sib'?'🤝':'💞'} ${relName(rel.s)} ${relWith(rel.s)||'·'} <button class="link" style="font-weight:600" data-a="go" data-v="u" data-id="${rel.w}">${handle(rel.w)||name(rel.w)}</button>${rel.since?h`<span class="mu"> · since ${new Date(rel.since).toLocaleDateString(LOC(),{month:'short',year:'numeric'})}</span>`:''}</div>`)}
    ${song?h`<div class="song">${svg('music')}<span><b>${song.t}</b>${song.a?' — '+song.a:''}</span></div>`:''}
    <div class="pstats"><span><b>${posts.length}</b> posts</span><span><b>${photos.length}</b> photos</span></div>
    ${!mine?h`<div class="clbox">${pips(pts)}<span><b>${L.name}</b> <span class="mu">· ${pts} pts</span></span>${L.next?h`<span class="clbar" title="${L.next-pts} pts to ${LEVELS[L.i+1][1]}"><i style="${R('width:'+Math.round((pts-L.from)/(L.next-L.from)*100)+'%')}"></i></span>`:''}</div>`:''}
@@ -1089,7 +1110,7 @@ function vProfile(D,u){
 }
 
 // ================= edit profile =================
-function draftFrom(p){const t=p.theme||{};const bd=(p.bd||'').split('-');return JSON.parse(JSON.stringify({name:p.name||'',handle:p.handle||'',bio:p.bio||'',av:p.av||'',img:t.img||'',acc:t.acc||'',font:t.font&&FONTS.some(f=>f[0]===t.font)?t.font:'',frame:t.frame||'',pat:t.pat||'',songT:p.song?.t||'',songA:p.song?.a||'',more:p.more||'',link:p.link||'',bdM:bd[0]||'',bdD:bd[1]||'',relS:p.rel?.s||'',relW:p.rel?.w||'',relSince:p.rel?.since||'',nudges:nudgeSet(S.me).slice()}))}
+function draftFrom(p){const t=p.theme||{};const bd=(p.bd||'').split('-');return JSON.parse(JSON.stringify({name:p.name||'',handle:p.handle||'',bio:p.bio||'',av:p.av||'',img:t.img||'',acc:t.acc||'',font:t.font&&FONTS.some(f=>f[0]===t.font)?t.font:'',frame:t.frame||'',pat:t.pat||'',songT:p.song?.t||'',songA:p.song?.a||'',more:p.more||'',link:p.link||'',bdM:bd[0]||'',bdD:bd[1]||'',rels:relsOf(S.me).map(r=>({s:r.s,w:r.w,since:r.since||'',at:r.at})),nudges:nudgeSet(S.me).slice()}))}
 function vEdit(D){
  if(!S.draft)S.draft=draftFrom(prof(S.me));const d=S.draft;const img=safeUrl(d.img);const av=safeUrl(d.av);
  return h`<div class="wrapc stack" style="gap:18px">${backBtn()}<div class="row"><h1 class="grow">Edit profile</h1><button class="btn" data-a="save" ${S.busy?'disabled':''}>${S.busy?'Saving…':'Save'}</button></div>
@@ -1106,10 +1127,13 @@ function vEdit(D){
   <section class="card stack"><h3>Birthday & relationship</h3>
    <div class="row wrap" style="align-items:flex-end"><label class="f grow">Birthday month<select class="in" data-k="e-bdm" data-e="bdM"><option value="">—</option>${MONTHS.map((m,i)=>{const v=String(i+1).padStart(2,'0');return h`<option value="${v}" ${d.bdM===v?'selected':''}>${m}</option>`})}</select></label>
     <label class="f grow">Day<select class="in" data-k="e-bdd" data-e="bdD"><option value="">—</option>${Array.from({length:31},(_,i)=>{const v=String(i+1).padStart(2,'0');return h`<option value="${v}" ${d.bdD===v?'selected':''}>${i+1}</option>`})}</select></label></div>
-   <div class="row wrap" style="align-items:flex-end"><label class="f grow">Status<select class="in" data-k="e-rels" data-e="relS">${RELS.map(([v,l])=>h`<option value="${v}" ${d.relS===v?'selected':''}>${l}</option>`)}</select></label>
-    <label class="f grow">With<select class="in" data-k="e-relw" data-e="relW"><option value="">Choose someone</option>${Object.keys(S.profiles).filter(u=>!isMe(u)).map(u=>h`<option value="${u}" ${d.relW===u?'selected':''}>${name(u)} ${handle(u)}</option>`)}</select></label>
-   </div><label class="f" style="display:block">Since<input class="in date" type="date" data-k="e-relsince" data-e="relSince" value="${d.relSince}"></label>
-   ${(()=>{const r=prof(S.me).rel;if(!r||!r.s||!r.w)return h`<div class="xs mu">They'll be asked to confirm. Once they do, it's posted on the feed and shown under both bios.</div>`;return D.relMutual(S.me,r.w)?h`<div class="xs mu">✓ Confirmed by ${name(r.w)}.</div>`:h`<div class="xs mu">Waiting for ${name(r.w)} to confirm.</div>`})()}
+   <div class="xs mu">Relationships: you plus up to ${REL_MAX} people. Each person is asked to confirm; once they do, it's posted on the feed and shown under both bios.</div>
+   ${d.rels.map((r,i)=>{const others=Object.keys(S.profiles).filter(u=>!isMe(u));const st=r.w&&r.s?(D.relMutual(S.me,r.w,r.s)?'✓ Confirmed by '+name(r.w)+'.':relsOf(S.me).some(x=>x.w===r.w&&x.s===r.s)?'Waiting for '+name(r.w)+' to confirm.':''):'';
+    return h`<div class="relrow" data-key="${'r:'+i}"><div class="row"><b class="grow xs" style="color:var(--ac2)">♡ ${i+1}</b><button class="link" data-a="reldel" data-i="${i}">Remove</button></div><div class="row wrap" style="align-items:flex-end"><label class="f grow">Status<select class="in" data-r="${i}" data-rf="s">${RELS.filter(x=>x[0]).map(([v,l])=>h`<option value="${v}" ${r.s===v?'selected':''}>${l}</option>`)}</select></label>
+     <label class="f grow">With<select class="in" data-r="${i}" data-rf="w"><option value="">Choose someone</option>${others.map(u=>h`<option value="${u}" ${r.w===u?'selected':''}>${name(u)} ${handle(u)}</option>`)}</select></label>
+     </div>
+     <label class="f" style="display:block">Since<input class="in date" type="date" data-r="${i}" data-rf="since" value="${r.since}"></label>${st?h`<div class="xs mu">${st}</div>`:''}</div>`})}
+   ${d.rels.length<REL_MAX?h`<button class="btn gh sm" style="align-self:flex-start" data-a="reladd">+ Add relationship</button>`:''}
   </section>
   <section class="card stack"><h3>Your nudges</h3>
    <div class="xs mu">Pick ${NUDGE_SET} nudges for your menu (${d.nudges.length}/${NUDGE_SET}). Everyone can send ${NUDGE_DAY} a day.</div>
@@ -1227,9 +1251,12 @@ const A={
  nudge(el){nudgeDialog(el.dataset.id)},
  dset(el){S.draft[el.dataset.f]=el.dataset.v;render()},
  dnudge(el){const d=S.draft;const v=el.dataset.v;if(d.nudges.includes(v))d.nudges=d.nudges.filter(x=>x!==v);else{if(d.nudges.length>=NUDGE_SET)return toast('You can pick '+NUDGE_SET+'. Remove one first.');d.nudges.push(v)}render()},
- async relok(el){const u=el.dataset.id;const r=prof(u)?.rel;if(!r)return;
-  if(await saveProfile({rel:{s:r.s,w:u,since:r.since||'',at:Date.now()}})){try{await meCol('posts').add({k:'rel',s:r.s,with:u,since:r.since||'',text:'',imgs:[],at:Date.now()})}catch(e){}toast('Confirmed 💞')}},
- async reldecl(el){const u=el.dataset.id;const r=prof(u)?.rel;if(!r)return;await savePriv({relDecl:[...(S.priv.relDecl||[]),u+'@'+r.at].slice(-30)});toast('Declined')},
+ async relok(el){const u=el.dataset.id;const r=relsOf(u).find(x=>x.w===S.me&&x.s===el.dataset.s);if(!r)return;
+  const mine=relsOf(S.me).filter(x=>x.w!==u);if(mine.length>=REL_MAX)return toast('You can show up to '+REL_MAX+' people. Remove one in Edit profile first.',true);
+  if(await saveProfile({rels:[...mine,{s:r.s,w:u,since:r.since||'',at:Date.now()}],rel:null})){try{await meCol('posts').add({k:'rel',s:r.s,with:u,since:r.since||'',text:'',imgs:[],at:Date.now()})}catch(e){}toast('Confirmed 💞')}},
+ async reldecl(el){await savePriv({relDecl:[...(S.priv.relDecl||[]),el.dataset.id+'@'+el.dataset.at].slice(-40)});toast('Declined')},
+ reladd(){const d=S.draft;if(d.rels.length>=REL_MAX)return;d.rels.push({s:'rel',w:'',since:''});render()},
+ reldel(el){S.draft.rels.splice(Number(el.dataset.i),1);render()},
  async react(el){const{mk,e,to}=el.dataset;S.msgAct=null;const D=derive();const cur=(D.rx[mk]||{})[e]||[];
   if(cur.includes(S.me)){try{await meCol('acts').doc('R~'+mk).delete()}catch(er){fail(er)}}else await setAct('R~'+mk,{t:'rx',to,mk,e});render()},
  replymsg(el){(S.replyMsg=S.replyMsg||{})[el.dataset.id]=el.dataset.mk;S.msgAct=null;S.editMsg=null;render();setTimeout(()=>document.querySelector('[data-k="msg-'+CSS.escape(el.dataset.id)+'"]')?.focus(),30)},
@@ -1243,14 +1270,14 @@ const A={
  async pickav(){const[f]=await pick();if(!f)return;try{toast('Uploading…');S.draft.av=await upload(f);render()}catch(e){fail(e)}},
  async pickcover(){const[f]=await pick();if(!f)return;try{toast('Uploading…');S.draft.img=await upload(f);render()}catch(e){fail(e)}},
  clrcover(){S.draft.img='';render()},
- async save(){const d=S.draft;['bdM','bdD','relS','relW','relSince'].forEach(f=>{const el=document.querySelector('[data-e="'+f+'"]');if(el)d[f]=el.value});const p=prof(S.me);if(!d.name.trim())return toast('Name cannot be empty');
+ async save(){const d=S.draft;['bdM','bdD'].forEach(f=>{const el=document.querySelector('[data-e="'+f+'"]');if(el)d[f]=el.value});document.querySelectorAll('[data-r]').forEach(el=>{const r=d.rels[el.dataset.r];if(r)r[el.dataset.rf]=el.value});const p=prof(S.me);if(!d.name.trim())return toast('Name cannot be empty');
   const hd=d.handle.trim().toLowerCase();const er=handleError(hd,S.me);if(er)return toast(er,true);
   if(d.link.trim()&&!linkUrl(d.link))return toast('The Docs link must start with https://',true);
   if((d.bdM&&!d.bdD)||(!d.bdM&&d.bdD))return toast('Choose both month and day for your birthday');
-  if(d.relS&&!d.relW)return toast('Choose who you are '+relName(d.relS).toLowerCase()+' with');
-  const old=p.rel||{};const relNew=d.relS&&d.relW?{s:d.relS,w:d.relW,since:/^\d{4}-\d\d-\d\d$/.test(d.relSince)?d.relSince:'',at:(old.s===d.relS&&old.w===d.relW)?(old.at||Date.now()):Date.now()}:null;
+  const bad=d.rels.find(r=>r.s&&!r.w);if(bad)return toast('Choose who you are '+relName(bad.s).toLowerCase()+' with');
+  const olds=relsOf(S.me);const seen={};const relsNew=d.rels.filter(r=>r.s&&r.w&&!seen[r.w]&&(seen[r.w]=1)).slice(0,REL_MAX).map(r=>{const o=olds.find(x=>x.w===r.w&&x.s===r.s);return{s:r.s,w:r.w,since:/^\d{4}-\d\d-\d\d$/.test(r.since)?r.since:'',at:o?(o.at||Date.now()):Date.now()}});
   const patch={name:d.name.trim().slice(0,40),handle:hd,bio:d.bio.slice(0,300),av:d.av||'',theme:{img:d.img||''},
-   bd:d.bdM&&d.bdD?d.bdM+'-'+d.bdD:'',rel:relNew,nudges:d.nudges.slice(0,NUDGE_SET),
+   bd:d.bdM&&d.bdD?d.bdM+'-'+d.bdD:'',rels:relsNew,rel:null,nudges:d.nudges.slice(0,NUDGE_SET),
    song:d.songT.trim()?{t:d.songT.trim().slice(0,80),a:d.songA.trim().slice(0,80)}:null,more:d.more.slice(0,3000),link:linkUrl(d.link)};
   S.busy=true;render();const ok=await saveProfile(patch);S.busy=false;if(ok){toast('Profile saved');S.draft=null;go('u',S.me)}else render()},
 };
@@ -1263,15 +1290,17 @@ const lpEnd=()=>{clearTimeout(LP.t);document.querySelectorAll('.msg.lp').forEach
 document.addEventListener('pointerup',lpEnd);document.addEventListener('pointercancel',lpEnd);
 document.addEventListener('pointermove',e=>{if(LP.t&&Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>10)lpEnd()});
 document.addEventListener('contextmenu',e=>{const b=e.target.closest('[data-lp]');if(!b)return;e.preventDefault();if(!e.pointerType||e.pointerType==='mouse'){LP.fired=Date.now();S.msgAct=b.dataset.lp;render()}});
-document.addEventListener('click',e=>{if(Date.now()-LP.fired<500&&e.target.closest('[data-lp]')){e.preventDefault();e.stopImmediatePropagation();return}
+document.addEventListener('click',e=>{if(Date.now()-LP.fired<600&&!e.target.closest('.mact')){e.preventDefault();e.stopImmediatePropagation();return}
  if(S.msgAct&&!e.target.closest('.mact')){S.msgAct=null;render()}},true);
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const ln=e.target.closest('a[href]');if(ln&&el.contains(ln)&&ln!==el)return;const f=A[el.dataset.a];if(f){e.preventDefault();e.stopPropagation();f(el,e)}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.target.dataset?.enter){if(e.target.tagName==='TEXTAREA'&&matchMedia('(pointer:coarse)').matches)return;e.preventDefault();A[e.target.dataset.enter]?.(e.target)}
  if(e.key==='Escape'&&S.view==='chat'&&S.vid&&!document.querySelector('.modal,.story-v'))go('chat')});
-document.addEventListener('input',e=>{const el=e.target;if(el.dataset.typing)typing(el.dataset.typing);if(el.dataset.e&&S.draft)S.draft[el.dataset.e]=el.value});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.r!=null&&S.draft&&S.draft.rels[el.dataset.r])S.draft.rels[el.dataset.r][el.dataset.rf]=el.value;if(el.dataset.typing)typing(el.dataset.typing);if(el.dataset.e&&S.draft)S.draft[el.dataset.e]=el.value});
 document.addEventListener('focusin',e=>{const t=e.target.dataset?.typing;if(t)markRead(t)});
 
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 // ================= modal / story viewer =================
 function modal(content){const w=document.createElement('div');w.className='modal';w.innerHTML='<div role="dialog" aria-modal="true"></div>';w.firstChild.innerHTML=content.s;
  const close=()=>{w.remove();document.removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};
@@ -1375,7 +1404,7 @@ const TH={
 'Your note':'โน้ตของคุณ','+ Note':'+ โน้ต','Notes':'โน้ต','Share a thought…':'แชร์ความคิด…','Friends see it above your picture in Chats for 24 hours.':'เพื่อนจะเห็นเหนือรูปคุณในหน้าแชทเป็นเวลา 24 ชั่วโมง','Delete note':'ลบโน้ต',
 'Say hello':'ทักทายเลย','No messages yet. Say hello.':'ยังไม่มีข้อความ ทักทายกันเลย','Message…':'ข้อความ…','Edit message…':'แก้ไขข้อความ…','Editing message':'กำลังแก้ไขข้อความ','Send a photo':'ส่งรูป','Send a nudge':'ส่งการสะกิด',
 'Replied to your story':'ตอบกลับสตอรี่ของคุณ','Replied to their story':'ตอบกลับสตอรี่ของเขา','Replied to a story':'ตอบกลับสตอรี่','Photo':'รูปภาพ','Message unavailable':'ข้อความนี้ไม่มีแล้ว',
-'Group settings':'ตั้งค่ากลุ่ม','your username':'ชื่อผู้ใช้ของคุณ','choose a username':'ตั้งชื่อผู้ใช้',"Letters, numbers, dots and underscores. 3–20 characters. You'll use it to sign in.":'ตัวอักษร ตัวเลข จุด ขีดล่าง 3–20 ตัว ใช้สำหรับเข้าสู่ระบบ',"Ask the site owner to reset your password. They'll send you a temporary one, and you can change it in Edit profile.":'ทักเจ้าของเว็บให้รีเซ็ตรหัสผ่าน จะได้รหัสชั่วคราวมา แล้วไปเปลี่ยนเองได้ที่แก้ไขโปรไฟล์',"Next you'll choose the name people see.":'ขั้นต่อไปจะให้ตั้งชื่อที่คนอื่นเห็น','Name people see':'ชื่อที่คนอื่นเห็น',"(used to sign in, can't be changed)":'(ใช้เข้าสู่ระบบ เปลี่ยนไม่ได้)','New password':'รหัสผ่านใหม่','Type it again':'พิมพ์อีกครั้ง','Change password':'เปลี่ยนรหัสผ่าน','Password changed':'เปลี่ยนรหัสผ่านแล้ว',"The two passwords don't match":'รหัสผ่านสองช่องไม่ตรงกัน','Reset password':'รีเซ็ตรหัสผ่าน','Temporary password':'รหัสผ่านชั่วคราว','Copy message':'คัดลอกข้อความ','Reset':'รีเซ็ต','Please enter your username':'กรุณาใส่ชื่อผู้ใช้','Wrong username or password':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','That username is taken':'ชื่อผู้ใช้นี้มีคนใช้แล้ว',"If someone forgets their password, tap Reset password. You'll get a temporary password to send them; they can change it in Edit profile.":'ถ้าเพื่อนลืมรหัสผ่าน กดรีเซ็ตรหัสผ่าน จะได้รหัสชั่วคราวไว้ส่งให้เพื่อน แล้วเพื่อนไปเปลี่ยนเองได้ที่แก้ไขโปรไฟล์','Admin':'แอดมิน','Open Admin':'เปิดหน้าแอดมิน','Invite codes':'รหัสเชิญ','Make a code, then send it with the link. Each code works for the number of sign-ups you choose.':'สร้างรหัส แล้วส่งให้เพื่อนพร้อมลิงก์ แต่ละรหัสใช้สมัครได้ตามจำนวนครั้งที่ตั้งไว้','Code':'รหัส','Sign-ups':'จำนวนครั้ง','Random':'สุ่ม','Copy invite':'คัดลอกคำเชิญ','No codes yet.':'ยังไม่มีรหัส','If someone forgets their password, send them a reset link. It goes to the email they signed up with.':'ถ้าเพื่อนลืมรหัสผ่าน กดส่งลิงก์ตั้งรหัสใหม่ ลิงก์จะไปที่อีเมลที่เขาใช้สมัคร','Send reset link':'ส่งลิงก์ตั้งรหัสใหม่','Loading…':'กำลังโหลด…','Code created':'สร้างรหัสแล้ว','Code deleted':'ลบรหัสแล้ว','Reset link sent':'ส่งลิงก์แล้ว','Invite copied. Paste it to your friend.':'คัดลอกคำเชิญแล้ว วางส่งให้เพื่อนได้เลย','Use at least 4 letters or numbers':'ใช้ตัวอักษรหรือตัวเลขอย่างน้อย 4 ตัว','This page is for the site owner.':'หน้านี้สำหรับเจ้าของเว็บเท่านั้น','(no profile yet)':'(ยังไม่ตั้งโปรไฟล์)','Group photo':'รูปกลุ่ม','Group name':'ชื่อกลุ่ม','e.g. The Sunday Club':'เช่น ชมรมวันอาทิตย์','Members':'สมาชิก','Create group':'สร้างกลุ่ม','Leave group':'ออกจากกลุ่ม','Delete group':'ลบกลุ่ม','You':'คุณ',
+'Group settings':'ตั้งค่ากลุ่ม','+ Add relationship':'+ เพิ่มความสัมพันธ์','Remove':'ลบ','your username':'ชื่อผู้ใช้ของคุณ','choose a username':'ตั้งชื่อผู้ใช้',"Letters, numbers, dots and underscores. 3–20 characters. You'll use it to sign in.":'ตัวอักษร ตัวเลข จุด ขีดล่าง 3–20 ตัว ใช้สำหรับเข้าสู่ระบบ',"Ask the site owner to reset your password. They'll send you a temporary one, and you can change it in Edit profile.":'ทักเจ้าของเว็บให้รีเซ็ตรหัสผ่าน จะได้รหัสชั่วคราวมา แล้วไปเปลี่ยนเองได้ที่แก้ไขโปรไฟล์',"Next you'll choose the name people see.":'ขั้นต่อไปจะให้ตั้งชื่อที่คนอื่นเห็น','Name people see':'ชื่อที่คนอื่นเห็น',"(used to sign in, can't be changed)":'(ใช้เข้าสู่ระบบ เปลี่ยนไม่ได้)','New password':'รหัสผ่านใหม่','Type it again':'พิมพ์อีกครั้ง','Change password':'เปลี่ยนรหัสผ่าน','Password changed':'เปลี่ยนรหัสผ่านแล้ว',"The two passwords don't match":'รหัสผ่านสองช่องไม่ตรงกัน','Reset password':'รีเซ็ตรหัสผ่าน','Temporary password':'รหัสผ่านชั่วคราว','Copy message':'คัดลอกข้อความ','Reset':'รีเซ็ต','Please enter your username':'กรุณาใส่ชื่อผู้ใช้','Wrong username or password':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','That username is taken':'ชื่อผู้ใช้นี้มีคนใช้แล้ว',"If someone forgets their password, tap Reset password. You'll get a temporary password to send them; they can change it in Edit profile.":'ถ้าเพื่อนลืมรหัสผ่าน กดรีเซ็ตรหัสผ่าน จะได้รหัสชั่วคราวไว้ส่งให้เพื่อน แล้วเพื่อนไปเปลี่ยนเองได้ที่แก้ไขโปรไฟล์','Admin':'แอดมิน','Open Admin':'เปิดหน้าแอดมิน','Invite codes':'รหัสเชิญ','Make a code, then send it with the link. Each code works for the number of sign-ups you choose.':'สร้างรหัส แล้วส่งให้เพื่อนพร้อมลิงก์ แต่ละรหัสใช้สมัครได้ตามจำนวนครั้งที่ตั้งไว้','Code':'รหัส','Sign-ups':'จำนวนครั้ง','Random':'สุ่ม','Copy invite':'คัดลอกคำเชิญ','No codes yet.':'ยังไม่มีรหัส','If someone forgets their password, send them a reset link. It goes to the email they signed up with.':'ถ้าเพื่อนลืมรหัสผ่าน กดส่งลิงก์ตั้งรหัสใหม่ ลิงก์จะไปที่อีเมลที่เขาใช้สมัคร','Send reset link':'ส่งลิงก์ตั้งรหัสใหม่','Loading…':'กำลังโหลด…','Code created':'สร้างรหัสแล้ว','Code deleted':'ลบรหัสแล้ว','Reset link sent':'ส่งลิงก์แล้ว','Invite copied. Paste it to your friend.':'คัดลอกคำเชิญแล้ว วางส่งให้เพื่อนได้เลย','Use at least 4 letters or numbers':'ใช้ตัวอักษรหรือตัวเลขอย่างน้อย 4 ตัว','This page is for the site owner.':'หน้านี้สำหรับเจ้าของเว็บเท่านั้น','(no profile yet)':'(ยังไม่ตั้งโปรไฟล์)','Group photo':'รูปกลุ่ม','Group name':'ชื่อกลุ่ม','e.g. The Sunday Club':'เช่น ชมรมวันอาทิตย์','Members':'สมาชิก','Create group':'สร้างกลุ่ม','Leave group':'ออกจากกลุ่ม','Delete group':'ลบกลุ่ม','You':'คุณ',
 'No one to chat with yet.':'ยังไม่มีใครให้คุย','Nothing new yet.':'ยังไม่มีอะไรใหม่','Send wishes':'ส่งคำอวยพร',
 'No friends here yet. Send them the link to join.':'ยังไม่มีเพื่อน ส่งลิงก์ชวนมาเลย','Acquaintance':'คนรู้จัก','Companion':'เพื่อนร่วมทาง','Confidant':'คนสนิท','Kindred spirit':'เพื่อนรู้ใจ','Inseparable':'ตัวติดกัน',
 '🎂 Birthday':'🎂 วันเกิด','Birthday':'วันเกิด','Open Docs ↗':'เปิด Docs ↗',
@@ -1433,6 +1462,7 @@ const THR=[
  [/^says you are$/,'บอกว่าคุณ'],[/^with them\.$/,'กับเขา'],[/^Waiting for (.+) to confirm\.$/,'รอ $1 ยืนยัน'],[/^✓ Confirmed by (.+)\.$/,'✓ $1 ยืนยันแล้ว'],
  [/^Used (\d+) of (\d+)( · full)?$/,(m,a,b,f)=>'ใช้แล้ว '+a+' จาก '+b+(f?' · เต็มแล้ว':'')],[/^Delete code (.+)\?$/,'ลบรหัส $1?'],[/^Send a password reset link to (.+)\?$/,'ส่งลิงก์ตั้งรหัสใหม่ไปที่ $1?'],[/^(.+) · code (.+) · (.+)$/,'$1 · รหัส $2 · $3'],
  [/^Reset the password for @(.+)\? Their old password will stop working\.$/,'รีเซ็ตรหัสผ่านของ @$1? รหัสเดิมจะใช้ไม่ได้อีก'],[/^Send this to @(.+)\. It works right away\.$/,'ส่งให้ @$1 ใช้ได้ทันที'],[/^@(\S+) · code (.+) · (.+)$/,'@$1 · รหัส $2 · $3'],
+ [/^Relationships: you plus up to (\d+) people\. Each person is asked to confirm; once they do, it's posted on the feed and shown under both bios\.$/,'ความสัมพันธ์: คุณ + ได้อีกสูงสุด $1 คน แต่ละคนจะได้รับคำขอให้ยืนยัน พอยืนยันแล้วจะขึ้นโพสต์ในฟีดและแสดงใต้ไบโอของทั้งคู่'],[/^You can show up to (\d+) people\. Remove one in Edit profile first\.$/,'แสดงได้สูงสุด $1 คน ลบออกก่อน 1 คนในแก้ไขโปรไฟล์'],
  [/^Choose who you are (.+) with$/,'เลือกคนที่คุณ$1ด้วย'],[/^(.+) Sent to (.+)$/,'$1 ส่งให้ $2 แล้ว'],[/^Welcome, (.+)$/,'ยินดีต้อนรับ $1'],
 ];
 for(const n of NUDGES){const t=TH_N[n.id];if(!t)continue;TH[n.l]=t[0];THR.push([new RegExp('^(.*?)'+reEsc(n.m)+'$','s'),'$1'+t[1]]);THR.push([new RegExp('^“…'+reEsc(n.m)+'”$'),'“…'+t[1]+'”']);THR.push([new RegExp('^“(.+) '+reEsc(n.m)+'”$'),'“$1 '+t[1]+'”'])}
