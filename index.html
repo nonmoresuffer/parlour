@@ -1133,7 +1133,7 @@ function vEdit(D){
 // ================= writes =================
 function toast(msg,err){const el=document.createElement('div');el.className='toast'+(err?' err':'');el.textContent=msg;$('#toasts').append(el);setTimeout(()=>el.remove(),err?5000:3000)}
 function fail(e){console.error(e);const c=e&&e.code;if(c==='invalid_argument'&&!S.canWriteKnown){S.canWrite=false;render()}
- toast(c==='quota_exceeded'?'Storage is full — delete some old posts first.':c==='invalid_argument'?"Couldn't save (you may not have permission).":"Couldn't save. Please try again.",true)}
+ const det=String((e&&(e.message||e.error))||'').slice(0,90);toast((c==='quota_exceeded'?'Storage is full — delete some old posts first.':c==='invalid_argument'?"Couldn't save (you may not have permission).":"Couldn't save. Please try again.")+(det?' ['+det+']':''),true)}
 const meCol=c=>S.db.collection('u/'+S.me+'/'+c);
 const msgTarget=t=>t.startsWith('g:')?{t:'gm',g:t.slice(2)}:{t:'dm',to:t};
 async function addAct(o){try{await meCol('acts').add({...o,at:Date.now()});return true}catch(e){fail(e);return false}}
@@ -1141,11 +1141,12 @@ async function setAct(id,o){try{await meCol('acts').doc(id).set({...o,at:Date.no
 async function saveProfile(patch){const ref=S.db.doc('u/'+S.me);try{if(prof(S.me))await ref.update(patch);else await ref.set(patch);return true}catch(e){fail(e);return false}}
 async function savePriv(o){S.priv={...S.priv,...o};try{await S.db.doc('data/users/'+S.me+'/state').set(S.priv)}catch(e){console.warn(e)}render()}
 async function markRead(t){const D=derive();const g=t.startsWith('g:');if(!(g?D.unG[t.slice(2)]:D.unDm[t])||S.marking)return;S.marking=true;await saveProfile({rd:{[t]:Date.now()}});S.marking=false}
-async function compress(file){if(file.type==='image/gif')return file;const bmp=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+async function loadImg(file){try{return await createImageBitmap(file)}catch(e){const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();return im}finally{setTimeout(()=>URL.revokeObjectURL(u),5000)}}}
+async function compress(file){if(file.type==='image/gif')return file;const bmp=await loadImg(file);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
  let b=await new Promise(r=>c.toBlob(r,'image/webp',.86));if(!b||b.type!=='image/webp')b=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));return b}
 async function upload(file){if(!S.assets)throw{code:'no_assets'};const r=await S.assets.upload(await compress(file));return r.url||('/_blob/'+r.id)}
-function pick(multi){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='image/png,image/jpeg,image/webp,image/gif';i.multiple=!!multi;i.onchange=()=>res([...i.files].filter(f=>f.type.startsWith('image/')));i.click()})}
+function pick(multi){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=!!multi;i.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.append(i);i.addEventListener('change',()=>{const fs=[...(i.files||[])].filter(f=>!f.type||f.type.startsWith('image/'));i.remove();res(fs)},{once:true});i.click()})}
 const val=k=>{const el=document.querySelector('[data-k="'+CSS.escape(k)+'"]');return el?el.value.trim():''};
 const clear=k=>{const el=document.querySelector('[data-k="'+CSS.escape(k)+'"]');if(el)el.value=''};
 const postId=pk=>pk.split('~').slice(1).join('~');
