@@ -1,0 +1,14 @@
+{
+  "name": "parlour ✦",
+  "short_name": "parlour",
+  "description": "A private club for friends",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EEF9E3",
+  "theme_color": "#0066FF",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
