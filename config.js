@@ -1,5 +1,5 @@
-// ใส่ค่าจาก Supabase > Project Settings > API
+// ค่าเชื่อมต่อ Supabase ของ parlour
 window.NEST_CONFIG = {
-  url: 'YOUR_SUPABASE_URL',      // เช่น https://abcdxyz.supabase.co
-  key: 'YOUR_SUPABASE_ANON_KEY', // ใช้คีย์ anon / publishable เท่านั้น ห้ามใช้ service_role
+  url: 'https://uniwayrbakqmjcsgidug.supabase.co',
+  key: 'sb_publishable_8fc-wcaSi0nn-YbWKE488g_Cye2o5gJ',
 };
