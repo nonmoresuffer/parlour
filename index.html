@@ -226,7 +226,9 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:50
 /* closeness */
 .cl{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mu)}
 .pips{display:inline-flex;gap:3px}.pips i{width:7px;height:7px;border-radius:50%;border:1px solid var(--mu)}.pips i.on{background:var(--ac);border-color:var(--ac)}
-.clbox{display:flex;align-items:center;gap:12px;border:1px solid var(--ln);border-radius:var(--rs);padding:10px 14px;background:var(--sf);align-self:flex-start;font-size:14px}
+.clbox{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;border:1px solid var(--ln);border-radius:var(--rs);padding:10px 14px;background:var(--sf);align-self:stretch;max-width:420px;font-size:14px}
+.clbox>span:not(.pips){flex:1 1 auto}.clbox .clbar{flex:1 1 100%;width:auto!important}
+html{overflow-x:clip}.prof,.pinfo{max-width:100%;min-width:0}.pinfo>*{max-width:100%}
 .clbar{width:110px;height:4px;border-radius:4px;background:var(--ln);overflow:hidden}.clbar i{display:block;height:100%;background:var(--ac)}
 /* birthdays strip */
 .occ{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.occ::-webkit-scrollbar{display:none}
@@ -264,8 +266,16 @@ body.shake #app{animation:shake .6s}
 .opts{display:flex;gap:6px;flex-wrap:wrap}.opts button{border:1px solid var(--ln);background:var(--sf2);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px}.opts button.on{border-color:var(--ac);background:var(--ac);color:var(--on)}
 .bdtag{font-size:13px;border:1px solid var(--ac);border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle;font-family:inherit;font-style:normal;font-variant:normal;letter-spacing:0}
 select.in{appearance:auto}
+.ph2{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 20px;margin-top:-56px;position:relative;z-index:1}
+.ph2>.av{border:4px solid var(--sf)!important;flex:none;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.pact{display:flex;gap:6px;justify-content:flex-end;align-items:center;flex-wrap:nowrap;padding-bottom:6px}
+.pact .btn{min-height:40px;padding:6px 14px;font-size:14.5px}.pact .btn.ico,.pact .lov{width:40px;padding:0}.pact .btn.ico svg{width:18px;height:18px}
+.pinfo .rel{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 5px;align-self:flex-start;border:1.5px solid var(--ln);border-radius:14px;padding:3px 12px;background:var(--sf2);font-size:14px;max-width:100%}
+.pid{padding:10px 20px 0}.pid .pname{margin:0}
+@media(max-width:600px){.ph2{padding:0 14px;margin-top:-46px}.ph2>.av{width:92px!important;height:92px!important}.pid{padding:8px 14px 0}}
 .pals{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pal1{display:inline-flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;color:var(--ink)}
 .nb.locked{opacity:.55}
+.pinned{font:400 17px var(--fp,monospace);color:var(--ac2,var(--ac));margin:-6px 0 2px;letter-spacing:.04em}
 .lov.on{border-color:#FF71DA!important;color:#C2399F!important}
 .cfr{gap:10px;align-items:flex-start;cursor:pointer}.cfr input{width:20px;height:20px;accent-color:#2BB673;margin-top:3px}
 .sb .ring.close{background:conic-gradient(#2BB673,#C7EF8E,#2BB673)!important}
@@ -645,10 +655,50 @@ h2{font-size:22px}h3{font-size:17px}
     deleteInvite: (code) => rpc('admin_delete_invite', { p_code: code }),
     listMembers: async () => ((await rpc('admin_list_members')) || []).map((m) => ({ uid: m.uid, username: m.username, code: m.code, at: new Date(m.created_at).getTime() })),
     resetPassword: (id, pw) => rpc('admin_reset_password', { p_uid: id, p_pw: pw }),
+    async backup() {
+      const docs = [];
+      for (let from = 0; ; from += 1000) {
+        const { data, error } = await sb.from('docs').select('path,data,updated_at').order('path').range(from, from + 999);
+        if (error) fail("Couldn't read the data. Please try again.");
+        docs.push(...data); if (data.length < 1000) break;
+      }
+      const invites = (await rpc('admin_list_invites')) || [];
+      const members = (await rpc('admin_list_members')) || [];
+      return { app: 'parlour', version: 1, at: new Date().toISOString(), docs, invites, members };
+    },
+  };
+
+  // ---------- push notifications (phone notifications when the app is closed) ----------
+  const VAPID = CFG.vapid || 'BCAimA9i3yVUcHUiv6pqYijlKbF07c8RO58bi731eoDX9iSdcqunGiGqEBJVElwPeFMx30FrYt0yK6nP2pHW8CY';
+  const b64 = (t) => { const p = '='.repeat((4 - t.length % 4) % 4); const r = atob((t + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, (c) => c.charCodeAt(0)); };
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const standalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const push = {
+    supported: () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window,
+    needsInstall: () => isIOS && !standalone(),
+    async status() {
+      if (!push.supported()) return push.needsInstall() ? 'install' : 'unsupported';
+      if (Notification.permission === 'denied') return 'denied';
+      try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription(); return sub && Notification.permission === 'granted' ? 'on' : 'off'; } catch (e) { return 'off'; }
+    },
+    async enable() {
+      if (!push.supported()) fail(push.needsInstall() ? 'Install parlour on your Home Screen first, then open it from there.' : 'This browser cannot show notifications.');
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') fail('Notifications are blocked. Allow them in your phone settings.');
+      const reg = await navigator.serviceWorker.register('sw.js');
+      await navigator.serviceWorker.ready;
+      const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID) }));
+      const { error } = await sb.from('push_subs').upsert({ endpoint: sub.endpoint, sub: sub.toJSON() });
+      if (error) fail("Couldn't save this phone. Has parlour-update-2 been run in Supabase?");
+    },
+    async disable() {
+      try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription();
+        if (sub) { await sb.from('push_subs').delete().eq('endpoint', sub.endpoint); await sub.unsubscribe(); } } catch (e) {}
+    },
   };
 
   window.NEST_RUNTIME = {
-    auth, admin,
+    auth, admin, push,
     use: async (name) => { await ready; return { db, user, room, assets }[name] ?? null; },
   };
 
@@ -731,7 +781,7 @@ const pips=pts=>{const L=levelOf(pts);return h`<span class="pips" aria-hidden="t
 const RELS=[['','None'],['rel','In a relationship'],['eng','Engaged'],['mar','Married'],['cpx',"It's complicated"],['bff','Best friends'],['sib','Sworn siblings']];
 const relName=k=>(RELS.find(r=>r[0]===k)||['',''])[1];
 const relWith=k=>k==='bff'||k==='sib'?'':'with';
-const REL_MAX=4;
+const REL_MAX=2;
 const loversOf=u=>{const o=prof(u)?.lovers||{};return Object.keys(o).filter(k=>o[k])};
 const loversMutual=(a,b)=>loversOf(a).includes(b)&&loversOf(b).includes(a);
 const relsOf=u=>{const p=prof(u);if(!p)return[];const a=Array.isArray(p.rels)?p.rels:(p.rel&&p.rel.s?[p.rel]:[]);return a.filter(r=>r&&r.s&&r.w).slice(0,REL_MAX)};
@@ -861,7 +911,9 @@ function shell(body){
  const tab=(id,lab,ic,n,on)=>{const act=on??(v===id);return h`<button class="${act?'on':''}" data-a="go" data-v="${id}" ${id==='u'?R('data-id="'+esc(S.me)+'"'):''} ${act?R('aria-current="page"'):''}>${svg(ic)}${lab}${n?h`<span class="badge">${n}</span>`:''}</button>`};
  const navs=h`${tab('feed','Feed','home',0,v==='feed'||v==='post')}${tab('friends','Friends','users')}${tab('chat','Chats','chat',D.unDmTotal)}${tab('notifications','Notifications','bell',D.unNotif)}${tab('u',(myChars().length>1?name(S.me).split(' ')[0]:'Me'),'me',0,meOn)}`;
  const a2hs=!window.NEST_DEMO&&!S.hideA2hs&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&(()=>{try{return!localStorage.getItem('parlour-a2hs')}catch(e){return true}})();
- const notes=h`${a2hs?h`<div class="balloon"><span class="grow">Install parlour: tap <b>Share</b> ⬆︎ then <b>Add to Home Screen</b>. It opens full screen like an app.</span><button class="btn gh xs" data-a="hidea2hs">Dismiss</button></div>`:''}${window.NEST_DEMO&&!S.hideDemo?h`<div class="balloon"><span class="grow"><i>Demo mode</i> — everything here is sample content. Play freely; nothing is saved.</span><button class="btn gh xs" data-a="hidedemo">Dismiss</button></div>`:''}${S.slow?h`<div class="balloon">Can't reach the database yet — what you see may be out of date.</div>`:''}${!S.canWrite?h`<div class="balloon">You can only view for now. Ask the owner to give you posting access.</div>`:''}`;
+ const RTp=(window.NEST_RUNTIME||window.claude)?.push;if(RTp&&S.pushSt==null&&!S.pushChecking&&prof(S.me)){S.pushChecking=1;RTp.status().then(v=>{S.pushSt=v;S.pushChecking=0;render()})}
+ const pushHint=RTp&&S.pushSt==='off'&&!S.hidePush&&v==='feed'&&(()=>{try{return!localStorage.getItem('parlour-push-hint')}catch(e){return true}})();
+ const notes=h`${pushHint?h`<div class="balloon"><span class="grow">🔔 Get notified about messages and nudges even when parlour is closed.</span><button class="btn xs" data-a="pushon">Turn on</button><button class="btn gh xs" data-a="hidepush">Later</button></div>`:''}${a2hs?h`<div class="balloon"><span class="grow">Install parlour: tap <b>Share</b> ⬆︎ then <b>Add to Home Screen</b>. It opens full screen like an app.</span><button class="btn gh xs" data-a="hidea2hs">Dismiss</button></div>`:''}${window.NEST_DEMO&&!S.hideDemo?h`<div class="balloon"><span class="grow"><i>Demo mode</i> — everything here is sample content. Play freely; nothing is saved.</span><button class="btn gh xs" data-a="hidedemo">Dismiss</button></div>`:''}${S.slow?h`<div class="balloon">Can't reach the database yet — what you see may be out of date.</div>`:''}${!S.canWrite?h`<div class="balloon">You can only view for now. Ask the owner to give you posting access.</div>`:''}`;
  return h`<header class="top"><div class="top-in">${brand}${pal}<nav class="nav" aria-label="Main">${navs}</nav></div></header>
  <main><div class="${v==='u'?'':'wrapc'}">${notes}</div>${body}</main>
  <nav class="mtabs" aria-label="Main">${navs}</nav>`;
@@ -892,6 +944,13 @@ function vAuth(){
    ${mode==='in'?(S.forgot?h`<div class="balloon" style="margin:0"><span class="grow">Ask the site owner to reset your password. They'll send you a temporary one, and you can change it in Edit profile.</span></div>`:h`<button class="link" style="align-self:center" data-a="forgot">Forgot password?</button>`):h`<div class="xs mu">Next you'll choose the name people see.</div>`}
   </div></div>`;
 }
+function pushSection(){const P=(window.NEST_RUNTIME||window.claude).push;if(S.pushSt==null&&!S.pushChecking){S.pushChecking=1;P.status().then(v=>{S.pushSt=v;S.pushChecking=0;render()})}
+ const st=S.pushSt;
+ if(st==='install')return h`<div class="xs mu">On iPhone, notifications work only in the installed app: tap <b>Share</b> ⬆︎ → <b>Add to Home Screen</b>, open parlour from the new icon, then come back here.</div>`;
+ if(st==='unsupported')return h`<div class="xs mu">This browser can't show notifications.</div>`;
+ if(st==='denied')return h`<div class="xs mu">Notifications are blocked for parlour. Turn them on in your phone's Settings → Notifications → parlour.</div>`;
+ return h`<div class="xs mu">Get a notification on this phone for messages, nudges, comments, likes and mentions, even when parlour is closed. Turn it on separately on each phone you use.</div>
+  ${st==='on'?h`<div class="row"><span class="grow">✓ On for this phone</span><button class="btn gh sm" data-a="pushoff">Turn off</button></div>`:h`<button class="btn" style="align-self:flex-start" data-a="pushon" ${S.busy?'disabled':''}>🔔 Turn on notifications</button>`}`}
 function vAdmin(D){
  const AD=(window.NEST_RUNTIME||window.claude)?.admin;
  if(!S.isAdmin||!AD)return h`<div class="empty">This page is for the site owner.</div>`;
@@ -905,6 +964,10 @@ function vAdmin(D){
     <button class="btn gh" data-a="adrand">Random</button><button class="btn" data-a="adcreate">Create</button></div>
    <div class="list">${a.invites.length?a.invites.map(v=>h`<div class="frow" style="min-height:58px;flex-wrap:wrap;gap:8px 12px"><span style="flex:1 1 100%;min-width:0"><b style="font-family:var(--fp);font-size:20px;letter-spacing:.06em;white-space:nowrap">${v.code}</b><span class="xs mu" style="display:block">Used ${v.uses} of ${v.max_uses}${v.uses>=v.max_uses?' · full':''}</span></span><span class="grow"></span><button class="btn gh sm" data-a="adcopy" data-c="${v.code}">${svg('copy')} Copy invite</button><button class="link" data-a="addel" data-c="${v.code}">Delete</button></div>`):h`<div class="empty">No codes yet.</div>`}</div>
   </section>
+  ${AD.backup?h`<section class="card stack"><h3>Backup</h3>
+   <div class="xs mu">Download everything (profiles, posts, chats, groups, invite codes) as one file and keep it somewhere safe, like Google Drive. Photos stay in Supabase; the file keeps their links. The free plan has no automatic backups, so do this every week or two.</div>
+   ${(()=>{let t=0;try{t=Number(localStorage.getItem('parlour-last-backup'))||0}catch(e){}return t?h`<div class="xs mu">Last backup on this phone: ${new Date(t).toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'})}</div>`:''})()}
+   <button class="btn" style="align-self:flex-start" data-a="backup" ${S.busy?'disabled':''}>${S.busy?'Preparing…':'⬇ Download backup'}</button></section>`:''}
   <section class="card stack"><h3>Members</h3>
    <div class="xs mu">If someone forgets their password, tap Reset password. You'll get a temporary password to send them; they can change it in Edit profile.</div>
    <div class="list">${a.members.length?a.members.map(m=>h`<div class="frow" style="min-height:62px">${avatar(m.uid,40)}<span class="grow" style="min-width:0"><b class="ell" style="display:block">${prof(m.uid)?.name||'(no profile yet)'} <span class="handle">${handle(m.uid)}</span></b><span class="xs mu ell" style="display:block">@${m.username} · code ${m.code||'—'} · ${new Date(m.at).toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'})}</span></span>${isMe(m.uid)?'':h`<button class="btn gh sm" data-a="adreset" data-id="${m.uid}" data-u="${m.username}">Reset password</button>`}</div>`):h`<div class="empty">Loading…</div>`}</div>
@@ -964,14 +1027,17 @@ function pollHtml(D,p){
  return h`<div class="poll">${opts.map((o,i)=>{const pc=total?Math.round(counts[i]/total*100):0;return h`<button class="popt ${my===i?'mine':''}" data-a="vote" data-pk="${p.pk}" data-o="${i}" data-to="${p.by}" ${S.canWrite?'':'disabled'}>${show?h`<i style="${R('width:'+pc+'%')}"></i>`:''}<span class="grow">${my===i?'✓ ':''}${o}</span>${show?h`<b>${pc}%</b>`:''}</button>`})}
   <div class="xs mu">${total} vote${total===1?'':'s'}${my!=null?' · tap your choice again to undo':''}</div></div>`;
 }
-function postCard(D,p,full){
+const PIN_MAX=3;const pinsOf=u=>(prof(u)?.pins||[]).filter(Boolean).slice(0,PIN_MAX);
+function postCard(D,p,full,pinned){
  const lk=D.likes[p.pk]||[],cms=D.cms[p.pk]||[];const liked=lk.includes(S.me);const mine=isMe(p.by);
  const open=full||S.openCm[p.pk];const editing=S.editing[p.pk];
  let text=p.text||'';const long=!full&&text.length>420&&!S.expand[p.pk];if(long)text=text.slice(0,420)+'…';
  const imgs=(p.imgs||[]).map(safeUrl).filter(Boolean);
  return h`<article class="card post" data-key="${'p:'+p.pk}">
+  ${pinned?h`<div class="pinned">📌 Pinned</div>`:''}
   <div class="row"><button class="me-btn" data-a="go" data-v="u" data-id="${p.by}" aria-label="${name(p.by)}">${avatar(p.by,42)}</button>
    <div class="grow" style="min-width:0;line-height:1.35"><b>${name(p.by)}</b> <span class="handle">${handle(p.by)}</span><div class="xs mu">${ago(p.at)}${p.edited?' · edited':''}</div></div>${lateChip(p.at)}
+   ${mine&&!editing&&p.k!=='story'?h`<button class="link" data-a="pin" data-pk="${p.pk}">${pinsOf(S.me).includes(p.pk)?'Unpin':'Pin'}</button>`:''}
    ${mine&&!editing?h`${p.k!=='rel'&&p.k!=='lvl'?h`<button class="link" data-a="editpost" data-pk="${p.pk}">Edit</button>`:''}<button class="link" data-a="delpost" data-pk="${p.pk}">Delete</button>`:''}</div>
   ${p.k==='lvl'?h`<div class="relp"><div class="avs">${avatar(p.by,64)}<span class="h">✦</span>${avatar(p.with,64)}</div><b class="big">${name(p.by)} & ${name(p.with)} are now ${LVL_PL[p.lvl]||'close'}</b><span class="xs mu">${pips(LEVELS[p.lvl]?LEVELS[p.lvl][0]:0)}</span></div>`:''}
   ${p.k==='rel'?h`<div class="relp"><div class="avs">${avatar(p.by,64)}<span class="h">${p.s==='bff'||p.s==='sib'?'🤝':'💞'}</span>${avatar(p.with,64)}</div><b class="big">${name(p.by)} ${p.s==='bff'?'and '+name(p.with)+' are now Best friends':p.s==='sib'?'and '+name(p.with)+' are now Sworn siblings':'is now '+relName(p.s).replace(/^I/,'i').replace(/^E/,'e').replace(/^M/,'m')+' '+relWith(p.s)+' '+name(p.with)}</b>${p.since?h`<span class="xs mu">Since ${new Date(p.since).toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'})}</span>`:''}</div>`:''}
@@ -1214,9 +1280,31 @@ function nudgeDialog(u){
   <div class="ngrid">${NUDGES.filter(n=>n.lov).map(n=>{const ok=loversMutual(S.me,u);return h`<button class="nb ${ok?'':'locked'}" data-n="${n.id}" ${left&&ok?'':'disabled'}><b>${ok?n.e:'🔒'}</b>${n.l}<small>${ok?'“'+name(S.me)+' '+n.m+'”':'You both have to agree to be lovers'}</small></button>`})}</div>
   <div class="xs mu" style="margin-top:10px">Their screen shakes and they get the line above.</div>
   <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn gh" data-close>Close</button></div>`);
- m.w.onclick=async e=>{if(!e.target.closest('.ngrid'))return;const b=e.target.closest('[data-n]');if(!b||b.disabled)return;m.close();if(await addAct({t:'ndg',to:u,n:b.dataset.n})){const n=nudgeOf(b.dataset.n);toast(n.e+' Sent to '+name(u))}};
+ m.w.onclick=async e=>{if(!e.target.closest('.ngrid'))return;{const b=e.target.closest('[data-n]');if(b&&!b.disabled)sfx(nudgeOf(b.dataset.n).lov?'love':'nudge')}const b=e.target.closest('[data-n]');if(!b||b.disabled)return;m.close();if(await addAct({t:'ndg',to:u,n:b.dataset.n})){const n=nudgeOf(b.dataset.n);toast(n.e+' Sent to '+name(u))}};
 }
-function nudgeFx(a){const n=nudgeOf(a.n);document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),700);
+let AC=null;
+const sndOn=()=>{try{return localStorage.getItem('parlour-sound')!=='off'}catch(e){return true}};
+function ac(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function tone(f,d,o={}){const c=ac();if(!c)return;const t=c.currentTime+(o.at||0);const os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);
+ const v=(o.vol??.16)*(S.sndVol??1);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(v,0.0002),t+.008);g.gain.exponentialRampToValueAtTime(0.0001,t+d);os.connect(g).connect(c.destination);os.start(t);os.stop(t+d+.02)}
+const SND={
+ tap:()=>tone(1400,.035,{type:'triangle',vol:.05}),
+ send:()=>{tone(520,.09,{to:980,vol:.12});tone(1320,.08,{at:.07,vol:.08,type:'triangle'})},
+ msg:()=>{tone(880,.14,{vol:.16});tone(1320,.22,{at:.12,vol:.14})},
+ group:()=>{tone(660,.1,{type:'triangle'});tone(880,.1,{type:'triangle',at:.09});tone(1320,.16,{type:'triangle',at:.18})},
+ nudge:()=>{for(let i=0;i<3;i++)tone(240,.09,{type:'square',to:360,vol:.07,at:i*.1})},
+ love:()=>{tone(523,.22,{vol:.12});tone(659,.22,{vol:.12,at:.16});tone(784,.4,{vol:.12,at:.32})},
+ like:()=>tone(320,.09,{to:1100,vol:.14}),
+ comment:()=>{tone(1047,.25,{type:'triangle',vol:.12});tone(1568,.3,{type:'triangle',vol:.08,at:.05})},
+ mention:()=>{[1319,1568,1976,2637].forEach((f,i)=>tone(f,.12,{type:'triangle',vol:.08,at:i*.06}))},
+ care:()=>{tone(420,.12,{to:820,vol:.12});tone(520,.12,{to:1000,vol:.1,at:.13})},
+ level:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.18,{type:'square',vol:.05,at:i*.1}))},
+ react:()=>tone(1760,.07,{type:'sine',vol:.08}),
+ sticker:()=>{tone(700,.07,{to:400,vol:.12});tone(900,.1,{at:.07,vol:.1})},
+};
+function sfx(k){if(!sndOn())return;try{SND[k]&&SND[k]()}catch(e){}}
+document.addEventListener('pointerdown',()=>{if(sndOn())ac()},{passive:true,capture:true});
+function nudgeFx(a){sfx(nudgeOf(a.n).lov?'love':'nudge');const n=nudgeOf(a.n);document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),700);
  const f=document.createElement('div');f.className='nfx';f.textContent=n.e;document.body.append(f);setTimeout(()=>f.remove(),1700);try{navigator.vibrate?.([80,60,80])}catch(e){}
  toast(n.e+' '+name(a.by)+' '+n.m)}
 
@@ -1241,8 +1329,8 @@ function vNotif(D){
 
 // ================= profile =================
 function loverBtn(u){const me=loversOf(S.me).includes(u),them=loversOf(u).includes(S.me);
- if(me&&them)return h`<button class="btn gh lov on" data-a="lovend" data-id="${u}" title="Lovers">💗 Lovers</button>`;
- if(me)return h`<button class="btn gh lov" data-a="lovend" data-id="${u}">💗 Asked</button>`;
+ if(me&&them)return h`<button class="btn gh lov on" data-a="lovend" data-id="${u}" title="Lovers" aria-label="Lovers">💗</button>`;
+ if(me)return h`<button class="btn gh lov" data-a="lovend" data-id="${u}" title="Asked">💗…</button>`;
  if(them)return h`<button class="btn gh lov" data-a="lovok" data-id="${u}">💗 Accept</button>`;
  return h`<button class="btn gh lov" data-a="lovask" data-id="${u}" title="Ask to be lovers">💗</button>`}
 function bestPals(D,u){const top=Object.keys(S.profiles).filter(x=>x!==u).map(x=>[x,D.pairOf(u,x)]).filter(x=>x[1]>=LEVELS[1][0]).sort((a,b)=>b[1]-a[1]).slice(0,3);
@@ -1257,19 +1345,16 @@ function vProfile(D,u){
  const saved=mine?(S.priv.saved||[]).map(pk=>D.posts.find(x=>x.pk===pk)).filter(Boolean):[];
  return h`<div class="prof">${backBtn()}
   <div class="cover" style="${img?R('--pimg:url(&quot;'+esc(img)+'&quot;)'):''}"></div>
-  <header class="ph">${avatar(u,124)}
-   <div class="row wrap" style="justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:4px">
-    <div style="min-width:0"><h1 class="pname">${p.name}${isBday(u)?h`<span class="bdtag">🎂 Birthday</span>`:''}</h1><div class="handle">${handle(u)}${online(u)?h` · <span class="dot"></span> online`:''}</div></div>
-    <div class="row wrap">${mine?h`${S.isAdmin?h`<button class="btn gh" data-a="go" data-v="admin">${svg('lock')} Admin</button>`:''}<button class="btn gh" data-a="chars">⇄ Characters</button><button class="btn gh" data-a="go" data-v="edit">Edit profile</button>`:h`${S.canWrite?h`${loverBtn(u)}<button class="btn gh" data-a="nudge" data-id="${u}">${svg('bell')} Nudge</button>`:''}<button class="btn" data-a="go" data-v="chat" data-id="${u}">Message</button>`}</div>
-   </div>
+  <header class="ph2">${avatar(u,112)}
+   <div class="pact">${mine?h`<button class="btn gh" data-a="chars" title="Characters" aria-label="Characters">⇄</button><button class="btn gh" data-a="go" data-v="edit">Edit profile</button>`:h`${S.canWrite?h`${loverBtn(u)}<button class="btn gh ico" data-a="nudge" data-id="${u}" title="Nudge" aria-label="Nudge">${svg('bell')}</button>`:''}<button class="btn" data-a="go" data-v="chat" data-id="${u}">Message</button>`}</div>
   </header>
+  <div class="pid"><h1 class="pname">${p.name}${isBday(u)?h`<span class="bdtag">🎂 Birthday</span>`:''}</h1><div class="handle">${handle(u)}${online(u)?h` · <span class="dot"></span> online`:''}</div></div>
   <div class="pinfo">
    ${p.bio?h`<div class="ugc" style="overflow-wrap:anywhere">${rich(p.bio)}</div>`:''}
    ${rels.map(rel=>h`<div class="rel">${rel.s==='bff'||rel.s==='sib'?'🤝':'💞'} ${relName(rel.s)} ${relWith(rel.s)||'·'} <button class="link" style="font-weight:600" data-a="go" data-v="u" data-id="${rel.w}">${handle(rel.w)||name(rel.w)}</button>${rel.since?h`<span class="mu"> · since ${new Date(rel.since).toLocaleDateString(LOC(),{month:'short',year:'numeric'})}</span>`:''}</div>`)}
    ${song?h`<div class="song">${svg('music')}<span><b>${song.t}</b>${song.a?' — '+song.a:''}</span></div>`:''}
    <div class="pstats"><span><b>${posts.length}</b> posts</span><span><b>${photos.length}</b> photos</span></div>
    ${petCard(D,u)}
-   ${bestPals(D,u)}
    ${!mine?h`<div class="clbox">${pips(pts)}<span><b>${L.name}</b> <span class="mu">· ${pts} pts</span></span>${L.i>=1&&S.canWrite&&!D.posts.some(x=>x.k==='lvl'&&x.lvl===L.i&&((x.by===S.me&&x.with===u)||(x.by===u&&x.with===S.me)))?h`<button class="btn gh xs" data-a="celebrate" data-id="${u}" data-l="${L.i}">🎉 Share</button>`:''}${L.next?h`<span class="clbar" title="${L.next-pts} pts to ${LEVELS[L.i+1][1]}"><i style="${R('width:'+Math.round((pts-L.from)/(L.next-L.from)*100)+'%')}"></i></span>`:''}</div>`:''}
   </div>
   <nav class="ptabs" role="tablist">${tabs.map(([id,lab])=>h`<button role="tab" aria-selected="${tab===id}" class="${tab===id?'on':''}" data-a="ptab" data-id="${u}" data-t="${id}">${lab}</button>`)}</nav>
@@ -1281,7 +1366,7 @@ function vProfile(D,u){
       ${p.bd?h`<div>🎂 Birthday · <b>${bdText(p.bd)}</b></div>`:''}
       ${link?h`<a class="btn gh" style="align-self:flex-start;text-decoration:none" href="${link}" target="_blank" rel="noopener">${svg('doc')} Open Docs ↗</a>`:''}
       <div class="xs mu">Member since ${new Date(p.at||Date.now()).toLocaleDateString(LOC(),{month:'long',year:'numeric'})}</div></div>`
-    :(posts.length?posts.map(x=>postCard(D,x)):h`<div class="empty">No posts yet.</div>`)}
+    :(()=>{const pins=pinsOf(u).map(pk=>all.find(x=>x.pk===pk)).filter(Boolean);const rest=posts.filter(x=>!pins.includes(x));return pins.length||rest.length?h`${pins.map(x=>postCard(D,x,false,true))}${rest.map(x=>postCard(D,x))}`:h`<div class="empty">No posts yet.</div>`})()}
   </div></div>`;
 }
 
@@ -1318,6 +1403,12 @@ function vEdit(D){
    <div class="xs mu">Quick picks</div>
    <div class="row wrap" style="gap:6px">${PETS.map(([v,e,l])=>h`<button class="qp ${d.petE===e?'on':''}" data-a="dpet" data-v="${e}" title="${l}" aria-label="${l}">${e}</button>`)}${['🦄','🐙','🦖','🐧','🐼','🦦','🐢','🦋','🐝','🐌','🦔','🐳'].map(e=>h`<button class="qp ${d.petE===e?'on':''}" data-a="dpet" data-v="${e}">${e}</button>`)}${d.petE?h`<button class="qp" data-a="dpet" data-v="" title="No pet" aria-label="No pet">✕</button>`:''}</div>
    ${d.petE?h`<label class="f">Pet's name<input class="in" data-k="e-petname" data-e="petName" maxlength="24" value="${d.petName}" placeholder="e.g. Nugget"></label>`:''}
+  </section>
+  ${(window.NEST_RUNTIME||window.claude)?.push?h`<section class="card stack"><h3>Notifications</h3>${pushSection()}</section>`:''}
+  <section class="card stack"><h3>Sounds</h3>
+   <div class="row"><span class="grow">Sounds in the app</span><button class="btn gh sm" data-a="sndtog">${sndOn()?'🔊 On':'🔇 Off'}</button></div>
+   <div class="xs mu">Each thing has its own sound while parlour is open. Tap to listen. (Notifications when the app is closed use your phone's normal sound. If your iPhone is on silent, you won't hear these.)</div>
+   <div class="row wrap" style="gap:6px">${[['msg','💬 Message'],['group','👥 Group'],['nudge','👉 Nudge'],['love','💗 Lovers'],['like','♥ Like'],['comment','💭 Comment'],['mention','@ Mention'],['care','🐾 Pet'],['react','✨ React'],['sticker','🐔 Sticker'],['send','📤 Send'],['level','🎉 Level up']].map(([k,l])=>h`<button class="btn gh xs" data-a="sndtest" data-k="${k}">${l}</button>`)}</div>
   </section>
   <section class="card stack"><h3>Your nudges</h3>
    <div class="xs mu">Pick ${NUDGE_SET} nudges for your menu (${d.nudges.length}/${NUDGE_SET}). Everyone can send ${NUDGE_DAY} a day.</div>
@@ -1415,6 +1506,17 @@ const A={
  async copymsg(el){const m=derive().msgBy[el.dataset.mk];S.msgAct=null;render();if(!m?.text)return;
   try{await navigator.clipboard.writeText(m.text)}catch(e){const ta=document.createElement('textarea');ta.value=m.text;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}toast('Copied')},
  newgroup(){groupDialog()},
+ async pin(el){const pk=el.dataset.pk;const cur=pinsOf(S.me);if(cur.includes(pk)){await saveProfile({pins:cur.filter(x=>x!==pk)});toast('Unpinned');return}
+  if(cur.length>=PIN_MAX)return toast('You can pin up to '+PIN_MAX+' posts. Unpin one first.',true);if(await saveProfile({pins:[pk,...cur]}))toast('Pinned to your profile 📌')},
+ async backup(){const AD=(window.NEST_RUNTIME||window.claude).admin;if(!AD?.backup)return;S.busy=true;render();
+  try{const data=await AD.backup();const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});const d=new Date();const nm='parlour-backup-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+   try{localStorage.setItem('parlour-last-backup',String(Date.now()))}catch(e){}toast('Backup downloaded ('+data.docs.length+' items)')}catch(e){toast(e.message||'Backup failed',true)}S.busy=false;render()},
+ sndtog(){const on=!sndOn();try{localStorage.setItem('parlour-sound',on?'on':'off')}catch(e){}if(on)setTimeout(()=>sfx('msg'),50);render()},
+ sndtest(el){setTimeout(()=>{const was=sndOn();if(!was)return toast('Sounds are off. Turn them on first.');SND[el.dataset.k]()},60)},
+ async pushon(){const P=(window.NEST_RUNTIME||window.claude).push;S.busy=true;render();try{await P.enable();S.pushSt='on';toast('Notifications on 🔔')}catch(e){toast(e.message||'Could not turn on notifications',true);S.pushSt=await P.status()}S.busy=false;render()},
+ async pushoff(){const P=(window.NEST_RUNTIME||window.claude).push;await P.disable();S.pushSt='off';toast('Notifications off');render()},
+ hidepush(){S.hidePush=1;try{localStorage.setItem('parlour-push-hint','1')}catch(e){}render()},
  async lovask(el){const u=el.dataset.id;if(!await ask('Ask '+name(u)+' to be lovers? Three special nudges unlock when you both agree. Only the two of you see this.','Ask'))return;if(await saveProfile({lovers:{[u]:Date.now()}}))toast('Asked 💗')},
  async lovok(el){const u=el.dataset.id;if(await saveProfile({lovers:{[u]:Date.now()}}))toast('You are now lovers 💗')},
  async lovend(el){const u=el.dataset.id;const mutual=loversMutual(S.me,u);if(!await ask(mutual?'End lovers with '+name(u)+'?':'Cancel your request to '+name(u)+'?',mutual?'End':'Cancel request'))return;await saveProfile({lovers:{[u]:null}})},
@@ -1502,7 +1604,7 @@ document.addEventListener('pointermove',e=>{if(LP.t&&Math.hypot(e.clientX-LP.x,e
 document.addEventListener('contextmenu',e=>{const b=e.target.closest('[data-lp]');if(!b)return;e.preventDefault();if(!e.pointerType||e.pointerType==='mouse'){LP.fired=Date.now();S.msgAct=b.dataset.lp;render()}});
 document.addEventListener('click',e=>{if(Date.now()-LP.fired<600&&!e.target.closest('.mact')){e.preventDefault();e.stopImmediatePropagation();return}
  if(S.msgAct&&!e.target.closest('.mact')){S.msgAct=null;render()}},true);
-document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const ln=e.target.closest('a[href]');if(ln&&el.contains(ln)&&ln!==el)return;const f=A[el.dataset.a];if(f){e.preventDefault();e.stopPropagation();f(el,e)}});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;{const k=el.dataset.a;sfx(k==='sendmsg'?'send':k==='like'?'like':k==='react'?'react':k==='stksend'?'sticker':k==='care'?'care':k==='celebrate'?'level':k==='vote'?'react':'tap')}const ln=e.target.closest('a[href]');if(ln&&el.contains(ln)&&ln!==el)return;const f=A[el.dataset.a];if(f){e.preventDefault();e.stopPropagation();f(el,e)}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.target.dataset?.enter){if(e.target.tagName==='TEXTAREA'&&matchMedia('(pointer:coarse)').matches)return;e.preventDefault();A[e.target.dataset.enter]?.(e.target)}
  if(e.key==='Escape'&&S.view==='chat'&&S.vid&&!document.querySelector('.modal,.story-v'))go('chat')});
@@ -1568,12 +1670,16 @@ function bump(){S.ver++;render()}
 function subUser(u){
  if(S.subs[u])return;S.subs[u]=[];
  const onErr=e=>console.warn('sub',u,e);
- S.subs[u].push(S.db.collection('u/'+u+'/posts').orderBy('at','desc').limit(300).onSnapshot(s=>{S.posts[u]=s.docs.map(d=>({...d.data(),id:d.id,by:u,pk:u+'~'+d.id}));bump()},onErr));
+ S.subs[u].push(S.db.collection('u/'+u+'/posts').orderBy('at','desc').limit(300).onSnapshot(s=>{const first=!S.posts[u];S.posts[u]=s.docs.map(d=>({...d.data(),id:d.id,by:u,pk:u+'~'+d.id}));
+  if(!first&&u!==S.me)for(const ch of s.docChanges()){if(ch.type!=='added')continue;const p=ch.doc.data();if(p.at>S.bootAt&&Date.now()-p.at<60000&&mentions(p.text,prof(S.me)?.handle)){sfx('mention');toast(name(u)+' mentioned you')}}
+  bump()},onErr));
  S.subs[u].push(S.db.collection('u/'+u+'/groups').orderBy('at','desc').limit(50).onSnapshot(s=>{S.groups[u]=s.docs.map(d=>({...d.data(),id:d.id}));bump()},onErr));
  S.subs[u].push(S.db.collection('u/'+u+'/acts').orderBy('at','desc').limit(800).onSnapshot(s=>{
   const first=!S.acts[u];S.acts[u]=s.docs.map(d=>({...d.data(),id:d.id,by:u}));
   if(!first&&u!==S.me)for(const ch of s.docChanges()){if(ch.type!=='added')continue;const a={...ch.doc.data(),id:ch.doc.id,by:u};
-   if(a.at>S.bootAt&&Date.now()-a.at<60000){if(a.t==='ndg'&&a.to===S.me)nudgeFx(a);else if(a.t==='gm'&&!(S.view==='chat'&&S.vid==='g:'+a.g)){const g=derive().gset[a.g];if(g)toast((g.name||'Group')+' · '+name(u)+': '+(a.text||(a.stk?'sent a sticker':'sent a photo')))}else if(a.t==='dm'&&a.to===S.me&&!(S.view==='chat'&&S.vid===u))toast(name(u)+': '+(a.text||(a.stk?'sent a sticker':'sent a photo')));
+   if(a.at>S.bootAt&&Date.now()-a.at<60000){const myH=prof(S.me)?.handle;
+    if(a.t==='gm'&&derive().gset[a.g])sfx('group');else if(a.t==='dm'&&a.to===S.me)sfx(a.stk?'sticker':'msg');else if(a.t==='like'&&a.to===S.me)sfx('like');else if(a.t==='cm'&&(a.to===S.me||a.reTo===S.me))sfx('comment');else if(a.t==='cm'&&mentions(a.text,myH))sfx('mention');else if(a.t==='care'&&a.to===S.me)sfx('care');else if(a.t==='rx'&&a.to===S.me)sfx('react');
+    if(a.t==='ndg'&&a.to===S.me)nudgeFx(a);else if(a.t==='gm'&&!(S.view==='chat'&&S.vid==='g:'+a.g)){const g=derive().gset[a.g];if(g)toast((g.name||'Group')+' · '+name(u)+': '+(a.text||(a.stk?'sent a sticker':'sent a photo')))}else if(a.t==='dm'&&a.to===S.me&&!(S.view==='chat'&&S.vid===u))toast(name(u)+': '+(a.text||(a.stk?'sent a sticker':'sent a photo')));
     else if((a.t==='like'&&a.to===S.me)||(a.t==='cm'&&(a.to===S.me||a.reTo===S.me)))toast(notifText(a))}}
   bump()},onErr));
 }
@@ -1615,7 +1721,7 @@ const TH={
 'Your note':'โน้ตของคุณ','+ Note':'+ โน้ต','Notes':'โน้ต','Share a thought…':'แชร์ความคิด…','Friends see it above your picture in Chats for 24 hours.':'เพื่อนจะเห็นเหนือรูปคุณในหน้าแชทเป็นเวลา 24 ชั่วโมง','Delete note':'ลบโน้ต',
 'Say hello':'ทักทายเลย','No messages yet. Say hello.':'ยังไม่มีข้อความ ทักทายกันเลย','Message…':'ข้อความ…','Edit message…':'แก้ไขข้อความ…','Editing message':'กำลังแก้ไขข้อความ','Send a photo':'ส่งรูป','Send a nudge':'ส่งการสะกิด',
 'Replied to your story':'ตอบกลับสตอรี่ของคุณ','Replied to their story':'ตอบกลับสตอรี่ของเขา','Replied to a story':'ตอบกลับสตอรี่','Photo':'รูปภาพ','Message unavailable':'ข้อความนี้ไม่มีแล้ว',
-'Group settings':'ตั้งค่ากลุ่ม','💗 Lovers only':'💗 เฉพาะคนรัก','You both have to agree to be lovers':'ต้องยินยอมเป็นคนรักกันทั้งคู่ก่อน','Stars':'ดาว','💗 Lovers':'💗 คนรัก','💗 Asked':'💗 ขอแล้ว','💗 Accept':'💗 ตอบรับ','Ask to be lovers':'ขอเป็นคนรัก','Accept':'ตอบรับ','Ask':'ขอ','End':'เลิก','Cancel request':'ยกเลิกคำขอ','Asked 💗':'ส่งคำขอแล้ว 💗','You are now lovers 💗':'เป็นคนรักกันแล้ว 💗','If you both agree, three lovers-only nudges unlock between you. Nobody else sees this.':'ถ้ายินยอมกันทั้งคู่ จะปลดล็อกสะกิดพิเศษ 3 แบบ คนอื่นไม่เห็นเรื่องนี้','Best pals':'คู่หูคนสนิท','🎉 Share':'🎉 แชร์','Shared to the feed 🎉':'แชร์ลงฟีดแล้ว 🎉','Close friends only':'เฉพาะเพื่อนสนิท','Only people at Confidant or closer will see it.':'เฉพาะคนที่สนิทระดับ Confidant ขึ้นไปจะเห็น','✦ Close friends':'✦ เพื่อนสนิท','Chat theme':'ธีมแชท','Chat theme updated':'เปลี่ยนธีมแชทแล้ว','Default':'ค่าเริ่มต้น','Sky':'ฟ้า','Apple':'แอปเปิล','Bubblegum':'บับเบิลกัม','Stardust':'ละอองดาว','Night':'กลางคืน','Chat streak':'สตรีคแชท','Hug':'กอด','Letter':'จดหมาย','Wish':'ดาวตก','Any emoji':'อีโมจิอะไรก็ได้','Type or paste one, e.g. 🦄 🐙 🦖':'พิมพ์หรือวางอีโมจิ เช่น 🦄 🐙 🦖','Quick picks':'เลือกเร็ว','Stickers':'สติกเกอร์','Edit mine':'แก้ของฉัน','Done':'เสร็จ','Add a sticker':'เพิ่มสติกเกอร์','No stickers yet. Tap ＋ to add a PNG or GIF. Everyone in the club can use them.':'ยังไม่มีสติกเกอร์ กด ＋ เพื่อเพิ่ม PNG หรือ GIF ทุกคนในคลับใช้ได้','Sticker':'สติกเกอร์','Adding sticker…':'กำลังเพิ่มสติกเกอร์…','Sticker added ✦':'เพิ่มสติกเกอร์แล้ว ✦','Pet':'สัตว์เลี้ยง','No pet':'ไม่เลี้ยง',"Pet's name":'ชื่อสัตว์เลี้ยง','Adopt a pet for your profile. Friends can feed, pet and play with it; it gets hungry and lonely if nobody visits.':'รับเลี้ยงสัตว์ไว้บนโปรไฟล์ เพื่อนมาให้อาหาร ลูบหัว และเล่นด้วยได้ ถ้าไม่มีใครมาหาจะหิวและเหงา','Full':'อิ่ม','Happy':'สุข','pip pip! ✦':'ปิ๊บ ปิ๊บ! ✦','hi hi':'หวัดดี','so hungry…':'หิวจัง…','play with me?':'เล่นด้วยกันหน่อย?','Chick':'ลูกเจี๊ยบ','Cat':'แมว','Puppy':'ลูกหมา','Bunny':'กระต่าย','Hamster':'แฮมสเตอร์','Fox':'จิ้งจอก','Frog':'กบ','Dragon':'มังกร','🍙 Feed':'🍙 ให้อาหาร','🤚 Pet':'🤚 ลูบหัว','🎾 Play':'🎾 เล่นด้วย','Install parlour: tap':'ติดตั้ง parlour: แตะ','then':'แล้วเลือก','Add to Home Screen':'เพิ่มไปยังหน้าจอโฮม','. It opens full screen like an app.':' จะเปิดเต็มจอเหมือนแอป','Search':'ค้นหา','People, posts or #tags':'คน โพสต์ หรือ #แท็ก','Popular tags':'แท็กยอดนิยม','Type a name, a word or a #tag.':'พิมพ์ชื่อ คำ หรือ #แท็ก','Saved':'ที่บันทึกไว้','🔖 Saved':'🔖 บันทึกแล้ว','Saved 🔖':'บันทึกแล้ว 🔖','Removed from Saved':'เอาออกจากที่บันทึกแล้ว','Tap 🔖 on any post to keep it here.':'กด 🔖 ที่โพสต์ไหนก็ได้เพื่อเก็บไว้ที่นี่','Add a poll':'เพิ่มโพล','+ Add option':'+ เพิ่มตัวเลือก','Remove poll':'เอาโพลออก','A poll needs at least 2 options':'โพลต้องมีอย่างน้อย 2 ตัวเลือก','Write your question first':'เขียนคำถามก่อนนะ','Remove option':'ลบตัวเลือก','Your characters':'ตัวละครของคุณ','Each character has its own profile, posts and chats. You sign in once with the same username and password.':'แต่ละตัวมีโปรไฟล์ โพสต์ และแชทของตัวเอง ล็อกอินครั้งเดียวด้วยชื่อผู้ใช้และรหัสผ่านเดิม','✓ Using':'✓ ใช้อยู่','⇄ Characters':'⇄ ตัวละคร','New character':'ตัวละครใหม่','Give your new character a name and their own @username.':'ตั้งชื่อและ @ชื่อผู้ใช้ของตัวละครใหม่','Create character':'สร้างตัวละคร','Character created ✦':'สร้างตัวละครแล้ว ✦','Choose photo':'เลือกรูป','Stories are 9:16. Drag the photo to choose which part shows.':'สตอรี่เป็นขนาด 9:16 ลากรูปเพื่อเลือกส่วนที่จะโชว์','+ Add relationship':'+ เพิ่มความสัมพันธ์','Remove':'ลบ','your username':'ชื่อผู้ใช้ของคุณ','choose a username':'ตั้งชื่อผู้ใช้',"Letters, numbers, dots and underscores. 3–20 characters. You'll use it to sign in.":'ตัวอักษร ตัวเลข จุด ขีดล่าง 3–20 ตัว ใช้สำหรับเข้าสู่ระบบ',"Ask the site owner to reset your password. They'll send you a temporary one, and you can change it in Edit profile.":'ทักเจ้าของเว็บให้รีเซ็ตรหัสผ่าน จะได้รหัสชั่วคราวมา แล้วไปเปลี่ยนเองได้ที่แก้ไขโปรไฟล์',"Next you'll choose the name people see.":'ขั้นต่อไปจะให้ตั้งชื่อที่คนอื่นเห็น','Name people see':'ชื่อที่คนอื่นเห็น',"(used to sign in, can't be changed)":'(ใช้เข้าสู่ระบบ เปลี่ยนไม่ได้)','New password':'รหัสผ่านใหม่','Type it again':'พิมพ์อีกครั้ง','Change password':'เปลี่ยนรหัสผ่าน','Password changed':'เปลี่ยนรหัสผ่านแล้ว',"The two passwords don't match":'รหัสผ่านสองช่องไม่ตรงกัน','Reset password':'รีเซ็ตรหัสผ่าน','Temporary password':'รหัสผ่านชั่วคราว','Copy message':'คัดลอกข้อความ','Reset':'รีเซ็ต','Please enter your username':'กรุณาใส่ชื่อผู้ใช้','Wrong username or password':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','That username is taken':'ชื่อผู้ใช้นี้มีคนใช้แล้ว',"If someone forgets their password, tap Reset password. You'll get a temporary password to send them; they can change it in Edit profile.":'ถ้าเพื่อนลืมรหัสผ่าน กดรีเซ็ตรหัสผ่าน จะได้รหัสชั่วคราวไว้ส่งให้เพื่อน แล้วเพื่อนไปเปลี่ยนเองได้ที่แก้ไขโปรไฟล์','Admin':'แอดมิน','Open Admin':'เปิดหน้าแอดมิน','Invite codes':'รหัสเชิญ','Make a code, then send it with the link. Each code works for the number of sign-ups you choose.':'สร้างรหัส แล้วส่งให้เพื่อนพร้อมลิงก์ แต่ละรหัสใช้สมัครได้ตามจำนวนครั้งที่ตั้งไว้','Code':'รหัส','Sign-ups':'จำนวนครั้ง','Random':'สุ่ม','Copy invite':'คัดลอกคำเชิญ','No codes yet.':'ยังไม่มีรหัส','If someone forgets their password, send them a reset link. It goes to the email they signed up with.':'ถ้าเพื่อนลืมรหัสผ่าน กดส่งลิงก์ตั้งรหัสใหม่ ลิงก์จะไปที่อีเมลที่เขาใช้สมัคร','Send reset link':'ส่งลิงก์ตั้งรหัสใหม่','Loading…':'กำลังโหลด…','Code created':'สร้างรหัสแล้ว','Code deleted':'ลบรหัสแล้ว','Reset link sent':'ส่งลิงก์แล้ว','Invite copied. Paste it to your friend.':'คัดลอกคำเชิญแล้ว วางส่งให้เพื่อนได้เลย','Use at least 4 letters or numbers':'ใช้ตัวอักษรหรือตัวเลขอย่างน้อย 4 ตัว','This page is for the site owner.':'หน้านี้สำหรับเจ้าของเว็บเท่านั้น','(no profile yet)':'(ยังไม่ตั้งโปรไฟล์)','Group photo':'รูปกลุ่ม','Group name':'ชื่อกลุ่ม','e.g. The Sunday Club':'เช่น ชมรมวันอาทิตย์','Members':'สมาชิก','Create group':'สร้างกลุ่ม','Leave group':'ออกจากกลุ่ม','Delete group':'ลบกลุ่ม','You':'คุณ',
+'Group settings':'ตั้งค่ากลุ่ม','Pin':'ปักหมุด','Unpin':'เลิกปักหมุด','📌 Pinned':'📌 ปักหมุด','Pinned to your profile 📌':'ปักหมุดไว้บนโปรไฟล์แล้ว 📌','Unpinned':'เลิกปักหมุดแล้ว','Backup':'สำรองข้อมูล','⬇ Download backup':'⬇ ดาวน์โหลดไฟล์สำรอง','Preparing…':'กำลังเตรียม…','Backup failed':'สำรองข้อมูลไม่สำเร็จ','Download everything (profiles, posts, chats, groups, invite codes) as one file and keep it somewhere safe, like Google Drive. Photos stay in Supabase; the file keeps their links. The free plan has no automatic backups, so do this every week or two.':'ดาวน์โหลดข้อมูลทั้งหมด (โปรไฟล์ โพสต์ แชท กลุ่ม รหัสเชิญ) เป็นไฟล์เดียว แล้วเก็บไว้ที่ปลอดภัย เช่น Google Drive รูปยังอยู่ใน Supabase ในไฟล์เก็บลิงก์รูปไว้ แพ็กเกจฟรีไม่มีสำรองอัตโนมัติ ควรกดทุก 1–2 สัปดาห์','Sounds':'เสียง','Sounds in the app':'เสียงในแอป','🔊 On':'🔊 เปิด','🔇 Off':'🔇 ปิด',"Each thing has its own sound while parlour is open. Tap to listen. (Notifications when the app is closed use your phone's normal sound. If your iPhone is on silent, you won't hear these.)":'แต่ละเรื่องมีเสียงของตัวเองตอนเปิดแอปอยู่ กดฟังได้ (แจ้งเตือนตอนปิดแอปจะใช้เสียงปกติของมือถือ และถ้าเปิดโหมดเงียบอยู่จะไม่ได้ยิน)','💬 Message':'💬 ข้อความ','👥 Group':'👥 กลุ่ม','👉 Nudge':'👉 สะกิด','💗 Lovers':'💗 คนรัก','♥ Like':'♥ ไลก์','💭 Comment':'💭 คอมเมนต์','@ Mention':'@ แท็ก','🐾 Pet':'🐾 สัตว์เลี้ยง','✨ React':'✨ รีแอค','🐔 Sticker':'🐔 สติกเกอร์','📤 Send':'📤 ส่ง','🎉 Level up':'🎉 เลเวลอัป','Sounds are off. Turn them on first.':'ปิดเสียงอยู่ เปิดก่อนนะ','Notifications on 🔔':'เปิดแจ้งเตือนแล้ว 🔔','Notifications off':'ปิดแจ้งเตือนแล้ว','🔔 Turn on notifications':'🔔 เปิดแจ้งเตือน','Turn off':'ปิด','Turn on':'เปิด','Later':'ไว้ก่อน','✓ On for this phone':'✓ เปิดอยู่ในเครื่องนี้','🔔 Get notified about messages and nudges even when parlour is closed.':'🔔 รับแจ้งเตือนข้อความและการสะกิด แม้ตอนปิดแอปอยู่','Get a notification on this phone for messages, nudges, comments, likes and mentions, even when parlour is closed. Turn it on separately on each phone you use.':'รับแจ้งเตือนบนเครื่องนี้เมื่อมีข้อความ สะกิด คอมเมนต์ ไลก์ และการแท็ก แม้ตอนปิดแอป ต้องเปิดแยกในแต่ละเครื่องที่ใช้',"This browser can't show notifications.":'เบราว์เซอร์นี้แสดงแจ้งเตือนไม่ได้','Install parlour on your Home Screen first, then open it from there.':'เพิ่ม parlour ไปยังหน้าจอโฮมก่อน แล้วเปิดจากไอคอนนั้น','Notifications are blocked. Allow them in your phone settings.':'แจ้งเตือนถูกปิดอยู่ ไปอนุญาตในการตั้งค่าของมือถือ',"Couldn't save this phone. Has parlour-update-2 been run in Supabase?":'บันทึกเครื่องนี้ไม่ได้ รัน parlour-update-2 ใน Supabase แล้วหรือยัง?','💗 Lovers only':'💗 เฉพาะคนรัก','You both have to agree to be lovers':'ต้องยินยอมเป็นคนรักกันทั้งคู่ก่อน','Stars':'ดาว','💗 Lovers':'💗 คนรัก','💗 Asked':'💗 ขอแล้ว','💗 Accept':'💗 ตอบรับ','Ask to be lovers':'ขอเป็นคนรัก','Accept':'ตอบรับ','Ask':'ขอ','End':'เลิก','Cancel request':'ยกเลิกคำขอ','Asked 💗':'ส่งคำขอแล้ว 💗','You are now lovers 💗':'เป็นคนรักกันแล้ว 💗','If you both agree, three lovers-only nudges unlock between you. Nobody else sees this.':'ถ้ายินยอมกันทั้งคู่ จะปลดล็อกสะกิดพิเศษ 3 แบบ คนอื่นไม่เห็นเรื่องนี้','Best pals':'คู่หูคนสนิท','🎉 Share':'🎉 แชร์','Shared to the feed 🎉':'แชร์ลงฟีดแล้ว 🎉','Close friends only':'เฉพาะเพื่อนสนิท','Only people at Confidant or closer will see it.':'เฉพาะคนที่สนิทระดับ Confidant ขึ้นไปจะเห็น','✦ Close friends':'✦ เพื่อนสนิท','Chat theme':'ธีมแชท','Chat theme updated':'เปลี่ยนธีมแชทแล้ว','Default':'ค่าเริ่มต้น','Sky':'ฟ้า','Apple':'แอปเปิล','Bubblegum':'บับเบิลกัม','Stardust':'ละอองดาว','Night':'กลางคืน','Chat streak':'สตรีคแชท','Hug':'กอด','Letter':'จดหมาย','Wish':'ดาวตก','Any emoji':'อีโมจิอะไรก็ได้','Type or paste one, e.g. 🦄 🐙 🦖':'พิมพ์หรือวางอีโมจิ เช่น 🦄 🐙 🦖','Quick picks':'เลือกเร็ว','Stickers':'สติกเกอร์','Edit mine':'แก้ของฉัน','Done':'เสร็จ','Add a sticker':'เพิ่มสติกเกอร์','No stickers yet. Tap ＋ to add a PNG or GIF. Everyone in the club can use them.':'ยังไม่มีสติกเกอร์ กด ＋ เพื่อเพิ่ม PNG หรือ GIF ทุกคนในคลับใช้ได้','Sticker':'สติกเกอร์','Adding sticker…':'กำลังเพิ่มสติกเกอร์…','Sticker added ✦':'เพิ่มสติกเกอร์แล้ว ✦','Pet':'สัตว์เลี้ยง','No pet':'ไม่เลี้ยง',"Pet's name":'ชื่อสัตว์เลี้ยง','Adopt a pet for your profile. Friends can feed, pet and play with it; it gets hungry and lonely if nobody visits.':'รับเลี้ยงสัตว์ไว้บนโปรไฟล์ เพื่อนมาให้อาหาร ลูบหัว และเล่นด้วยได้ ถ้าไม่มีใครมาหาจะหิวและเหงา','Full':'อิ่ม','Happy':'สุข','pip pip! ✦':'ปิ๊บ ปิ๊บ! ✦','hi hi':'หวัดดี','so hungry…':'หิวจัง…','play with me?':'เล่นด้วยกันหน่อย?','Chick':'ลูกเจี๊ยบ','Cat':'แมว','Puppy':'ลูกหมา','Bunny':'กระต่าย','Hamster':'แฮมสเตอร์','Fox':'จิ้งจอก','Frog':'กบ','Dragon':'มังกร','🍙 Feed':'🍙 ให้อาหาร','🤚 Pet':'🤚 ลูบหัว','🎾 Play':'🎾 เล่นด้วย','Install parlour: tap':'ติดตั้ง parlour: แตะ','then':'แล้วเลือก','Add to Home Screen':'เพิ่มไปยังหน้าจอโฮม','. It opens full screen like an app.':' จะเปิดเต็มจอเหมือนแอป','Search':'ค้นหา','People, posts or #tags':'คน โพสต์ หรือ #แท็ก','Popular tags':'แท็กยอดนิยม','Type a name, a word or a #tag.':'พิมพ์ชื่อ คำ หรือ #แท็ก','Saved':'ที่บันทึกไว้','🔖 Saved':'🔖 บันทึกแล้ว','Saved 🔖':'บันทึกแล้ว 🔖','Removed from Saved':'เอาออกจากที่บันทึกแล้ว','Tap 🔖 on any post to keep it here.':'กด 🔖 ที่โพสต์ไหนก็ได้เพื่อเก็บไว้ที่นี่','Add a poll':'เพิ่มโพล','+ Add option':'+ เพิ่มตัวเลือก','Remove poll':'เอาโพลออก','A poll needs at least 2 options':'โพลต้องมีอย่างน้อย 2 ตัวเลือก','Write your question first':'เขียนคำถามก่อนนะ','Remove option':'ลบตัวเลือก','Your characters':'ตัวละครของคุณ','Each character has its own profile, posts and chats. You sign in once with the same username and password.':'แต่ละตัวมีโปรไฟล์ โพสต์ และแชทของตัวเอง ล็อกอินครั้งเดียวด้วยชื่อผู้ใช้และรหัสผ่านเดิม','✓ Using':'✓ ใช้อยู่','⇄ Characters':'⇄ ตัวละคร','New character':'ตัวละครใหม่','Give your new character a name and their own @username.':'ตั้งชื่อและ @ชื่อผู้ใช้ของตัวละครใหม่','Create character':'สร้างตัวละคร','Character created ✦':'สร้างตัวละครแล้ว ✦','Choose photo':'เลือกรูป','Stories are 9:16. Drag the photo to choose which part shows.':'สตอรี่เป็นขนาด 9:16 ลากรูปเพื่อเลือกส่วนที่จะโชว์','+ Add relationship':'+ เพิ่มความสัมพันธ์','Remove':'ลบ','your username':'ชื่อผู้ใช้ของคุณ','choose a username':'ตั้งชื่อผู้ใช้',"Letters, numbers, dots and underscores. 3–20 characters. You'll use it to sign in.":'ตัวอักษร ตัวเลข จุด ขีดล่าง 3–20 ตัว ใช้สำหรับเข้าสู่ระบบ',"Ask the site owner to reset your password. They'll send you a temporary one, and you can change it in Edit profile.":'ทักเจ้าของเว็บให้รีเซ็ตรหัสผ่าน จะได้รหัสชั่วคราวมา แล้วไปเปลี่ยนเองได้ที่แก้ไขโปรไฟล์',"Next you'll choose the name people see.":'ขั้นต่อไปจะให้ตั้งชื่อที่คนอื่นเห็น','Name people see':'ชื่อที่คนอื่นเห็น',"(used to sign in, can't be changed)":'(ใช้เข้าสู่ระบบ เปลี่ยนไม่ได้)','New password':'รหัสผ่านใหม่','Type it again':'พิมพ์อีกครั้ง','Change password':'เปลี่ยนรหัสผ่าน','Password changed':'เปลี่ยนรหัสผ่านแล้ว',"The two passwords don't match":'รหัสผ่านสองช่องไม่ตรงกัน','Reset password':'รีเซ็ตรหัสผ่าน','Temporary password':'รหัสผ่านชั่วคราว','Copy message':'คัดลอกข้อความ','Reset':'รีเซ็ต','Please enter your username':'กรุณาใส่ชื่อผู้ใช้','Wrong username or password':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','That username is taken':'ชื่อผู้ใช้นี้มีคนใช้แล้ว',"If someone forgets their password, tap Reset password. You'll get a temporary password to send them; they can change it in Edit profile.":'ถ้าเพื่อนลืมรหัสผ่าน กดรีเซ็ตรหัสผ่าน จะได้รหัสชั่วคราวไว้ส่งให้เพื่อน แล้วเพื่อนไปเปลี่ยนเองได้ที่แก้ไขโปรไฟล์','Admin':'แอดมิน','Open Admin':'เปิดหน้าแอดมิน','Invite codes':'รหัสเชิญ','Make a code, then send it with the link. Each code works for the number of sign-ups you choose.':'สร้างรหัส แล้วส่งให้เพื่อนพร้อมลิงก์ แต่ละรหัสใช้สมัครได้ตามจำนวนครั้งที่ตั้งไว้','Code':'รหัส','Sign-ups':'จำนวนครั้ง','Random':'สุ่ม','Copy invite':'คัดลอกคำเชิญ','No codes yet.':'ยังไม่มีรหัส','If someone forgets their password, send them a reset link. It goes to the email they signed up with.':'ถ้าเพื่อนลืมรหัสผ่าน กดส่งลิงก์ตั้งรหัสใหม่ ลิงก์จะไปที่อีเมลที่เขาใช้สมัคร','Send reset link':'ส่งลิงก์ตั้งรหัสใหม่','Loading…':'กำลังโหลด…','Code created':'สร้างรหัสแล้ว','Code deleted':'ลบรหัสแล้ว','Reset link sent':'ส่งลิงก์แล้ว','Invite copied. Paste it to your friend.':'คัดลอกคำเชิญแล้ว วางส่งให้เพื่อนได้เลย','Use at least 4 letters or numbers':'ใช้ตัวอักษรหรือตัวเลขอย่างน้อย 4 ตัว','This page is for the site owner.':'หน้านี้สำหรับเจ้าของเว็บเท่านั้น','(no profile yet)':'(ยังไม่ตั้งโปรไฟล์)','Group photo':'รูปกลุ่ม','Group name':'ชื่อกลุ่ม','e.g. The Sunday Club':'เช่น ชมรมวันอาทิตย์','Members':'สมาชิก','Create group':'สร้างกลุ่ม','Leave group':'ออกจากกลุ่ม','Delete group':'ลบกลุ่ม','You':'คุณ',
 'No one to chat with yet.':'ยังไม่มีใครให้คุย','Nothing new yet.':'ยังไม่มีอะไรใหม่','Send wishes':'ส่งคำอวยพร',
 'No friends here yet. Send them the link to join.':'ยังไม่มีเพื่อน ส่งลิงก์ชวนมาเลย','Acquaintance':'คนรู้จัก','Companion':'เพื่อนร่วมทาง','Confidant':'คนสนิท','Kindred spirit':'เพื่อนรู้ใจ','Inseparable':'ตัวติดกัน',
 '🎂 Birthday':'🎂 วันเกิด','Birthday':'วันเกิด','Open Docs ↗':'เปิด Docs ↗',
@@ -1678,6 +1784,8 @@ const THR=[
  [/^Lv (\d+) · (.+)$/,(m,n,sp)=>'Lv '+n+' · '+(TH[sp]||sp)],[/^Again in (\d+) min$/,'อีก $1 นาที'],[/^Last (fed|petted|played with|visited) by (.+) · (.+)$/,(m,v,b,t)=>({fed:'ให้อาหารล่าสุด',petted:'ลูบหัวล่าสุด','played with':'เล่นด้วยล่าสุด',visited:'มาหาล่าสุด'})[v]+'โดย '+(b==='you'?'คุณ':b)+' · '+t],[/^(.+) (ate happily!|loved that!|had fun!)$/,(m,n,x)=>n+' '+({'ate happily!':'กินอย่างมีความสุข!','loved that!':'ชอบมาก!','had fun!':'สนุกมาก!'})[x]],[/^(\S+) (.+) (fed|petted|played with) (.+)$/,(m,e,b,v,n)=>e+' '+b+' '+({fed:'ให้อาหาร',petted:'ลูบหัว','played with':'เล่นกับ'})[v]+' '+n],
  [/^✦ You and (.+) are now (.+)$/,(m,n,l)=>'✦ คุณกับ '+n+' เป็น'+({acquaintances:'คนรู้จัก',companions:'เพื่อนร่วมทาง',confidants:'คนสนิท','kindred spirits':'เพื่อนรู้ใจ',inseparable:'คู่ตัวติดกัน'}[l]||l)+'กันแล้ว'],[/^(.+) & (.+) are now (.+)$/,(m,a,b,l)=>a+' & '+b+' เป็น'+({companions:'เพื่อนร่วมทาง',confidants:'คนสนิท','kindred spirits':'เพื่อนรู้ใจ',inseparable:'คู่ตัวติดกัน'}[l]||l)+'กันแล้ว ✦'],[/^Unlocked by closeness with (.+)$/,'ปลดล็อกจากความสนิทกับ $1'],[/^Reach (.+)$/,(m,l)=>'ถึงระดับ '+(TH[l]||l)],[/^Pick a look for your chat with (.+)\. You both see it\.$/,'เลือกธีมห้องแชทกับ $1 ทั้งคู่จะเห็นเหมือนกัน'],[/^Reach Kindred spirit with (.+) to unlock chat themes \((\d+) pts to go\)\.$/,'สนิทกับ $1 ถึงระดับเพื่อนรู้ใจเพื่อปลดล็อกธีมแชท (อีก $2 แต้ม)'],
  [/^wants to be lovers 💗$/,'อยากเป็นคนรักกับคุณ 💗'],[/^Ask (.+) to be lovers\? Three special nudges unlock when you both agree\. Only the two of you see this\.$/,'ขอ $1 เป็นคนรัก? ถ้ายินยอมกันทั้งคู่จะปลดล็อกสะกิดพิเศษ 3 แบบ เห็นกันแค่สองคน'],[/^End lovers with (.+)\?$/,'เลิกเป็นคนรักกับ $1?'],[/^Cancel your request to (.+)\?$/,'ยกเลิกคำขอที่ส่งให้ $1?'],
+ [/^(.+) mentioned you$/,'$1 แท็กคุณ'],
+ [/^You can pin up to (\d+) posts\. Unpin one first\.$/,'ปักหมุดได้สูงสุด $1 โพสต์ เลิกปักหมุดก่อน 1 โพสต์'],[/^Backup downloaded \((\d+) items\)$/,'ดาวน์โหลดไฟล์สำรองแล้ว ($1 รายการ)'],[/^Last backup on this phone: (.+)$/,'สำรองล่าสุดในเครื่องนี้: $1'],
  [/^Choose who you are (.+) with$/,'เลือกคนที่คุณ$1ด้วย'],[/^(.+) Sent to (.+)$/,'$1 ส่งให้ $2 แล้ว'],[/^Welcome, (.+)$/,'ยินดีต้อนรับ $1'],
 ];
 for(const n of NUDGES){const t=TH_N[n.id];if(!t)continue;TH[n.l]=t[0];THR.push([new RegExp('^(.*?)'+reEsc(n.m)+'$','s'),'$1'+t[1]]);THR.push([new RegExp('^“…'+reEsc(n.m)+'”$'),'“…'+t[1]+'”']);THR.push([new RegExp('^“(.+) '+reEsc(n.m)+'”$'),'“$1 '+t[1]+'”'])}
