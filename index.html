@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>parlour ✦</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="parlour">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#EEF9E3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,12 +163,14 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:50
 .lrow:hover{background:var(--sf)}.lrow.unread b{font-weight:700}
 @media(max-width:760px){.chatw{height:calc(100vh - 190px)}}
 /* story viewer */
-.story-v{position:fixed;inset:0;z-index:220;background:rgba(0,0,0,.94);display:grid;place-items:center;color:#fff}
-.story-v .in2{width:min(100vw,430px);height:min(100vh,780px);display:flex;flex-direction:column;position:relative}
+.story-v{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:220;background:#06070A;display:flex;justify-content:center;color:#fff}
+.story-v .in2{width:min(100vw,480px);height:100%;display:flex;flex-direction:column;position:relative;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 .sbars{display:flex;gap:4px;padding:10px}.sbars span{flex:1;height:2px;background:rgba(255,255,255,.3);overflow:hidden;border-radius:2px}.sbars i{display:block;height:100%;width:0;background:#fff}
 .sbars .done i{width:100%}.sbars .run i{animation:sv 5s linear forwards}@keyframes sv{to{width:100%}}
-.sstage{flex:1;margin:0 6px;border-radius:var(--r);overflow:hidden;display:grid;place-items:center;position:relative;background:#1A1B15}
-.sstage img{width:100%;height:100%;object-fit:contain}.stext{font:700 28px/1.3 var(--fd);letter-spacing:-.02em;text-align:center;padding:24px;white-space:pre-wrap}
+.sstage{flex:1;min-height:0;margin:0 8px;display:flex;align-items:center;justify-content:center;position:relative;container-type:size}
+.sframe{width:100%;width:min(100cqw,calc(100cqh * 9 / 16));aspect-ratio:9/16;max-height:100%;border-radius:16px;overflow:hidden;position:relative;background:linear-gradient(160deg,#FF71DA,#5794FF 55%,#5FF2EE);display:grid;place-items:center}
+.scap{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.65));text-align:center;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}.stext{font:700 28px/1.3 var(--fd);letter-spacing:-.02em;text-align:center;padding:24px;white-space:pre-wrap}
 .stap{position:absolute;top:0;bottom:0;width:30%;background:none;border:0;-webkit-tap-highlight-color:transparent}.stap.r{right:0;width:70%}.stap.l{left:0}
 </style>
 
@@ -192,8 +201,11 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:50
 .cbar{display:flex;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid var(--ln);font-size:13.5px;color:var(--mu)}
 .chat-f .in{border-radius:22px}
 /* story reply */
-.sreply{display:flex;gap:8px;padding:10px}.sreply input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:22px;padding:10px 16px;font-size:16px}
+.sreply{display:flex;gap:8px;padding:10px 10px 12px;flex:none}.sreply input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:22px;padding:10px 16px;font-size:16px}
 .sreply input::placeholder{color:rgba(255,255,255,.6)}
+.story-v .btn.gh{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:none!important;text-shadow:none!important}
+.sprev{width:120px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;position:relative;flex:none;border:2px solid var(--edge,var(--ln));background:linear-gradient(160deg,#FFD1F3,#CCF6FF);display:grid;place-items:center;color:var(--mu);font:400 20px var(--fp,monospace);touch-action:none;cursor:grab}
+.sprev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .paused .sbars .run i{animation-play-state:paused}
 </style>
 <style>
@@ -252,6 +264,50 @@ body.shake #app{animation:shake .6s}
 .opts{display:flex;gap:6px;flex-wrap:wrap}.opts button{border:1px solid var(--ln);background:var(--sf2);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px}.opts button.on{border-color:var(--ac);background:var(--ac);color:var(--on)}
 .bdtag{font-size:13px;border:1px solid var(--ac);border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle;font-family:inherit;font-style:normal;font-variant:normal;letter-spacing:0}
 select.in{appearance:auto}
+.pals{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pal1{display:inline-flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;color:var(--ink)}
+.nb.locked{opacity:.55}
+.lov.on{border-color:#FF71DA!important;color:#C2399F!important}
+.cfr{gap:10px;align-items:flex-start;cursor:pointer}.cfr input{width:20px;height:20px;accent-color:#2BB673;margin-top:3px}
+.sb .ring.close{background:conic-gradient(#2BB673,#C7EF8E,#2BB673)!important}
+.cfchip{font-size:11.5px;background:#2BB673;color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px}
+.streak{font:600 14px var(--f);white-space:nowrap}.streak.sm{font-size:12.5px}
+.chat-b.ct-sky{background:linear-gradient(180deg,#CCF6FF,#EAF6FF)}
+.chat-b.ct-apple{background:radial-gradient(circle at 20% 20%,#E8F9C9 0,transparent 40%),linear-gradient(180deg,#F1FBE3,#DDF5B8)}
+.chat-b.ct-gum{background:repeating-linear-gradient(45deg,#FFF0FB 0 14px,#FFE1F6 14px 28px)}
+.chat-b.ct-stars{background:radial-gradient(#fff 1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(180deg,#B9A4FF,#FFB8E8)}
+.chat-b.ct-night{background:radial-gradient(rgba(255,255,255,.7) 1px,transparent 1.5px) 0 0/26px 26px,linear-gradient(180deg,#0B1450,#2B2A8C)}
+.chat-b.ct-night .tstamp,.chat-b.ct-night .rcpt,.chat-b.ct-night .sender,.chat-b.ct-night .typing,.chat-b.ct-night .ed{color:#E8ECFF!important}
+.chat-b.ct-stars .tstamp,.chat-b.ct-stars .rcpt{color:#fff!important}
+.nb.ctp{min-height:70px}.nb.ctp.ct-sky{background:linear-gradient(180deg,#CCF6FF,#EAF6FF)}.nb.ctp.ct-apple{background:#DDF5B8}.nb.ctp.ct-gum{background:repeating-linear-gradient(45deg,#FFF0FB 0 8px,#FFE1F6 8px 16px)}.nb.ctp.ct-stars{background:linear-gradient(180deg,#B9A4FF,#FFB8E8)}.nb.ctp.ct-night{background:linear-gradient(180deg,#0B1450,#2B2A8C);color:#fff}
+.top{padding-top:env(safe-area-inset-top)}
+@media(max-width:760px){.mtabs{padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}}
+.stray{border-top:1.5px solid var(--ln);padding:8px 10px;max-height:220px;overflow:auto;background:var(--sf)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.stile{position:relative;aspect-ratio:1;border-radius:12px;background:var(--sf2);display:block}.stile>button:first-child{width:100%;height:100%;border:0;background:none;padding:4px}
+.stile img{width:100%;height:100%;object-fit:contain}.stile.add{border:1.5px dashed var(--ln);font-size:26px;color:var(--mu)}
+.sx{position:absolute;top:-4px;right:-4px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:11px;padding:0}
+.msg.sticker{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}.msg.sticker img{width:132px;height:132px;object-fit:contain;border-radius:0!important}
+.petc{border:2px solid var(--edge,var(--ln));border-radius:var(--rs);overflow:hidden;background:var(--sf);max-width:520px}
+.pbar{display:flex;height:26px;align-items:center;padding:0 10px;background:linear-gradient(90deg,var(--bar1,var(--sf2)),var(--bar2,var(--sf2)));color:var(--barT,var(--mu));font:400 17px/26px var(--fp,monospace);letter-spacing:.06em;white-space:nowrap}.pbar .x{margin-left:auto;letter-spacing:.3em}
+.pbody{display:flex;gap:14px;padding:12px 14px;align-items:flex-start}
+.pfig{position:relative;width:86px;flex:none;text-align:center;padding-top:26px}
+.pemo{font-size:56px;line-height:1;display:inline-block;animation:pbounce 1.6s ease-in-out infinite}
+.pfig.great .pemo{animation-duration:.9s}.pfig.hungry .pemo,.pfig.sad .pemo{animation:pwob 2.6s ease-in-out infinite;filter:saturate(.6)}
+@keyframes pbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pwob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.pbub{position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--sf2);border:1.5px solid var(--ln);border-radius:10px;padding:1px 8px;font:400 15px var(--fp,monospace)}
+.pname2{font-size:17px}
+.petpick{width:64px;height:64px;flex:none;border-radius:16px;border:2px solid var(--edge,var(--ln));background:var(--sf2);display:grid;place-items:center;font-size:40px}
+.qp{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--ln);background:var(--sf);font-size:22px;padding:0}.qp.on{border-color:var(--ac);background:var(--sf2)}
+.pmeter{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mu);margin-top:5px}.pmeter span{width:44px}.pmeter i{flex:1;height:8px;border-radius:8px;background:var(--ln);overflow:hidden}.pmeter b{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2,var(--ac)))}
+.mention,.tag{background:none;border:0;padding:0;font:inherit;color:var(--ac2,var(--ac));font-weight:600;cursor:pointer}
+.msg.me .mention,.msg.me .tag{color:inherit;text-decoration:underline}
+.tag.pill{border:1.5px solid var(--ln);border-radius:999px;padding:4px 12px;background:var(--sf)}
+.poll{display:flex;flex-direction:column;gap:6px}
+.popt{position:relative;display:flex;align-items:center;gap:8px;text-align:left;border:1.5px solid var(--ln);border-radius:12px;background:var(--sf);padding:9px 12px;overflow:hidden;color:var(--ink);min-height:42px}
+.popt i{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--ac) 22%,transparent);z-index:0;transition:width .3s}.popt span,.popt b{position:relative;z-index:1}
+.popt.mine{border-color:var(--ac)}.ibtn.on{border-color:var(--ac);color:var(--ac)}
+.acts .bmb{margin-left:auto}.acts .bmb.on{color:var(--ac2,var(--ac))}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (pointer:coarse){input,textarea,select{font-size:16px!important}}
 .late{font-size:11.5px;background:var(--glow);color:var(--ac);padding:2px 9px;border-radius:999px;margin-left:auto;white-space:nowrap;font-weight:500}
@@ -619,7 +675,13 @@ const ago=t=>{const s=(Date.now()-t)/1000;if(s<60)return'just now';if(s<3600)ret
 const clockT=t=>new Date(t).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'});
 const safeUrl=u=>typeof u==='string'&&(/^https:\/\//.test(u)||/^\/_blob\/[\w.-]+$/.test(u)||(window.NEST_DEMO&&/^(data:image\/(svg\+xml|jpeg|webp|png|gif)[;,]|blob:)/.test(u)))?u:'';
 const linkUrl=u=>typeof u==='string'&&/^https:\/\/[^\s]+$/.test(u.trim())?u.trim():'';
-const rich=t=>R(esc(t).replace(/(https:\/\/[^\s<]+)/g,m=>'<a href="'+m+'" target="_blank" rel="noopener">'+m+'</a>').replace(/\n/g,'<br>'));
+let hmapV=-1,hmap={};const uidByHandle=hd=>{if(hmapV!==S.ver){hmap={};for(const u in S.profiles){const x=S.profiles[u].handle;if(x)hmap[x]=u}hmapV=S.ver}return hmap[hd]};
+const rich=t=>R(esc(t).replace(/(https:\/\/[^\s<]+)/g,m=>'<a href="'+m+'" target="_blank" rel="noopener">'+m+'</a>')
+ .replace(/(^|[\s(>])@([a-zA-Z0-9._]{3,20})/g,(m,pre,hd)=>{const u=uidByHandle(hd.toLowerCase().replace(/\.+$/,''));return u?pre+'<button class="mention" data-a="go" data-v="u" data-id="'+esc(u)+'">@'+hd+'</button>':m})
+ .replace(/(^|[\s(>])#([\p{L}\p{N}_]{1,40})/gu,(m,pre,tg)=>pre+'<button class="tag" data-a="tag" data-t="'+tg+'">#'+tg+'</button>')
+ .replace(/\n/g,'<br>'));
+const mentions=(t,hd)=>!!hd&&new RegExp('(^|[\\s(])@'+hd.replace(/[.]/g,'\\.')+'(?![a-z0-9_]|\\.[a-z0-9_])','i').test(String(t||''));
+const tagsIn=t=>[...String(t||'').matchAll(/(^|\s)#([\p{L}\p{N}_]{1,40})/gu)].map(m=>m[2].toLowerCase());
 const IC={
  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.7.2 4.6 2 5.5 5.4"/>',
@@ -631,6 +693,8 @@ const IC={
  grid:'<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>',
  doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>'};
 IC.lock='<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';IC.copy='<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>';
+IC.poll='<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';IC.search='<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>';IC.smile='<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><circle cx="9" cy="10" r=".8" fill="currentColor"/><circle cx="15" cy="10" r=".8" fill="currentColor"/>';
+IC.palette='<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-.9-.7-1.2-.7-2s.6-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/>';
 const svg=k=>R('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>');
 const EMO=['😊','😂','🥲','😌','🤍','✨','👀','🌹','☕','🍷'];
 const ROUTES=['feed','friends','chat','notifications','edit','admin'];
@@ -651,12 +715,16 @@ const NUDGES=[
  {id:'alarm',e:'⏰',l:'Alarm',m:'says WAKE UUUP!!!!!!!'},
  {id:'summon',e:'🕯️',l:'Summon',m:'lit incense and is summoning you.'},
  {id:'stare',e:'👀',l:'Stare',m:'is staring at you.'},
+ {id:'hug',e:'🫂',l:'Hug',m:'asks for a hug, pretty please~',lov:1},
+ {id:'letter',e:'💌',l:'Letter',m:'secretly sent you a letter to say they miss you.',lov:1},
+ {id:'star',e:'🌠',l:'Stars',m:'whispers: there are a million stars tonight, but in my heart there is only you…',lov:1},
  {id:'hi',e:'📣',l:'HELLO?',m:'HELLO? HELLOO?? ANYONE THERE??? HELLOOO???'}];
 const NUDGE_DEF=['poke','chicken','bell','glove','duck','hi'];
 const nudgeOf=id=>NUDGES.find(n=>n.id===id)||NUDGES[0];
-const nudgeSet=u=>{const a=(prof(u)?.nudges||[]).filter(id=>NUDGES.some(n=>n.id===id)).slice(0,NUDGE_SET);return a.length?a:NUDGE_DEF};
+const nudgeSet=u=>{const a=(prof(u)?.nudges||[]).filter(id=>NUDGES.some(n=>n.id===id&&!n.lov)).slice(0,NUDGE_SET);return a.length?a:NUDGE_DEF};
 // closeness
 const LEVELS=[[0,'Acquaintance'],[15,'Companion'],[40,'Confidant'],[90,'Kindred spirit'],[180,'Inseparable']];
+const LVL_PL=['acquaintances','companions','confidants','kindred spirits','inseparable'];
 const levelOf=pts=>{let i=0;for(let k=0;k<LEVELS.length;k++)if(pts>=LEVELS[k][0])i=k;const nx=LEVELS[i+1];return{i,name:LEVELS[i][1],next:nx?nx[0]:null,from:LEVELS[i][0]}};
 const pips=pts=>{const L=levelOf(pts);return h`<span class="pips" aria-hidden="true">${LEVELS.map((_,k)=>h`<i class="${k<=L.i?'on':''}"></i>`)}</span>`};
 // relationship + profile decoration
@@ -664,6 +732,8 @@ const RELS=[['','None'],['rel','In a relationship'],['eng','Engaged'],['mar','Ma
 const relName=k=>(RELS.find(r=>r[0]===k)||['',''])[1];
 const relWith=k=>k==='bff'||k==='sib'?'':'with';
 const REL_MAX=4;
+const loversOf=u=>{const o=prof(u)?.lovers||{};return Object.keys(o).filter(k=>o[k])};
+const loversMutual=(a,b)=>loversOf(a).includes(b)&&loversOf(b).includes(a);
 const relsOf=u=>{const p=prof(u);if(!p)return[];const a=Array.isArray(p.rels)?p.rels:(p.rel&&p.rel.s?[p.rel]:[]);return a.filter(r=>r&&r.s&&r.w).slice(0,REL_MAX)};
 const ACCS=[['','Default'],['#1F3B2D','Racing green'],['#5A1F24','Claret'],['#1B2A41','Navy'],['#5B4632','Tweed'],['#3E2A3F','Plum'],['#3A4148','Slate'],['#7A6128','Ochre'],['#6E5C4E','Camel']];
 const FONTS=[['','Clean'],['serif','Serif'],['italic','Serif italic'],['caps','Small caps']];
@@ -700,7 +770,11 @@ function derive(){
  const me=S.me,rd=prof(me)?.rd||{};
  const likes={},cms={};
  const rx={};for(const a of acts){if(a.t==='like')(likes[a.pk]=likes[a.pk]||[]).push(a.by);if(a.t==='cm')(cms[a.pk]=cms[a.pk]||[]).unshift(a);if(a.t==='rx'&&a.mk&&a.e){const r=rx[a.mk]=rx[a.mk]||{};(r[a.e]=r[a.e]||[]).push(a.by)}}
- const notifs=acts.filter(a=>a.by!==me&&((a.t==='like'&&a.to===me)||(a.t==='ndg'&&a.to===me)||(a.t==='cm'&&(a.to===me||a.reTo===me)))).slice(0,150);
+ const myH=prof(me)?.handle;
+ const men=[];for(const p of posts)if(p.by!==me&&p.k!=='story'&&mentions(p.text,myH))men.push({t:'men',by:p.by,pk:p.pk,at:p.at,text:p.text,id:'men~'+p.pk});
+ for(const a of acts)if(a.t==='cm'&&a.by!==me&&a.to!==me&&a.reTo!==me&&mentions(a.text,myH))men.push({t:'men',by:a.by,pk:a.pk,at:a.at,text:a.text,id:'menc~'+a.id});
+ const notifs=acts.filter(a=>a.by!==me&&((a.t==='like'&&a.to===me)||(a.t==='ndg'&&a.to===me)||(a.t==='care'&&a.to===me)||(a.t==='cm'&&(a.to===me||a.reTo===me)))).concat(men).sort((x,y)=>y.at-x.at).slice(0,150);
+ const votes={};for(const a of acts)if(a.t==='vote'&&a.pk!=null)(votes[a.pk]=votes[a.pk]||{})[a.by]=a.o;
  // groups
  const left={};for(const a of acts)if(a.t==='gleave'&&a.g)(left[a.g]=left[a.g]||{})[a.by]=1;
  const groups=[];for(const u in S.groups)for(const g of S.groups[u]){const gk=u+'~'+g.id;const mem=(g.members||[]).filter(x=>x===u||!(left[gk]||{})[x]);if(mem.includes(me))groups.push({...g,gk,by:u,members:mem})}
@@ -708,16 +782,23 @@ function derive(){
  const gms=acts.filter(a=>a.t==='gm'&&gset[a.g]);
  const unG={};for(const m of gms)if(m.by!==me&&m.at>(rd['g:'+m.g]||0))unG[m.g]=(unG[m.g]||0)+1;
  // closeness: everything two people do together adds up
- const W={like:2,cm:3,dm:1,rx:1,sview:1,ndg:1,gm:0};const cl={};
- for(const a of acts){const w=W[a.t];if(!w)continue;let o=null;if(a.by===me&&a.to&&a.to!==me)o=a.to;else if(a.to===me&&a.by!==me)o=a.by;else if(a.t==='cm'&&a.by===me&&a.reTo&&a.reTo!==me)o=a.reTo;else if(a.t==='cm'&&a.reTo===me&&a.by!==me)o=a.by;if(o)cl[o]=(cl[o]||0)+w}
+ const W={like:2,cm:3,dm:1,rx:1,sview:1,ndg:1,care:1,vote:1,gm:0};const cl={},pair={},lvlEv=[];const pk2=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+ for(let i=acts.length-1;i>=0;i--){const a=acts[i];const w=W[a.t];if(!w)continue;const o=a.to&&a.to!==a.by&&S.profiles[a.to]?a.to:(a.reTo&&a.reTo!==a.by?a.reTo:null);if(!o)continue;
+  const k=pk2(a.by,o);const b0=pair[k]||0;pair[k]=b0+w;
+  if(a.by===me||o===me){const other=a.by===me?o:a.by;const l0=levelOf(b0).i,l1=levelOf(b0+w).i;if(l1>l0)lvlEv.push({t:'lvl',by:other,lvl:l1,at:a.at,id:'lvl~'+other+'~'+l1})}}
+ for(const u in S.profiles)if(u!==me)cl[u]=pair[pk2(me,u)]||0;
+ const pairOf=(a,b)=>pair[pk2(a,b)]||0;
  const relMutual=(a,b,st)=>{const x=relsOf(a).find(r=>r.w===b&&(!st||r.s===st));return!!(x&&relsOf(b).some(r=>r.w===a&&r.s===x.s))};
+ const loverReq=Object.keys(S.profiles).filter(u=>u!==me&&loversOf(u).includes(me)&&!loversOf(me).includes(u)&&!(S.priv.loverDecl||[]).includes(u+'@'+(prof(u).lovers||{})[me]));
  const relReq=[];for(const u of Object.keys(S.profiles)){if(u===me)continue;for(const r of relsOf(u))if(r.w===me&&!relMutual(u,me,r.s)&&!(S.priv.relDecl||[]).includes(u+'@'+r.at))relReq.push({u,r})}
- const unNotif=notifs.filter(n=>n.at>(S.priv.lastNotif||0)).length;
+
  const dms=acts.filter(a=>a.t==='dm'&&(a.by===me||a.to===me));
  const unDm={};for(const m of dms)if(m.to===me&&m.at>(rd[m.by]||0))unDm[m.by]=(unDm[m.by]||0)+1;
- const stories=posts.filter(p=>p.k==='story'&&Date.now()-p.at<864e5);
+ for(const e of lvlEv)notifs.push(e);notifs.sort((x,y)=>y.at-x.at);
+ const unNotif=notifs.filter(n=>n.at>(S.priv.lastNotif||0)).length;
+ const stories=posts.filter(p=>p.k==='story'&&Date.now()-p.at<864e5&&(p.by===me||p.aud!=='close'||levelOf(cl[p.by]||0).i>=2));
  const msgBy={};for(const m of dms)msgBy[m.by+'~'+m.id]=m;for(const m of gms)msgBy[m.by+'~'+m.id]=m;
- S.D={acts,posts,likes,cms,rx,notifs,unNotif:unNotif+relReq.length,dms,unDm,unG,groups,gset,gms,msgBy,cl,relMutual,relReq,unDmTotal:Object.values(unDm).reduce((a,b)=>a+b,0)+Object.values(unG).reduce((a,b)=>a+b,0),stories,
+ S.D={acts,posts,likes,cms,rx,votes,pairOf,notifs,unNotif:unNotif+relReq.length+loverReq.length,loverReq,dms,unDm,unG,groups,gset,gms,msgBy,cl,relMutual,relReq,unDmTotal:Object.values(unDm).reduce((a,b)=>a+b,0)+Object.values(unG).reduce((a,b)=>a+b,0),stories,
   postsOf:u=>posts.filter(p=>p.by===u&&p.k!=='story'),seen:pk=>acts.some(a=>a.t==='sview'&&a.by===me&&a.pk===pk)};
  S.dver=S.ver;return S.D;
 }
@@ -778,8 +859,9 @@ function shell(body){
  if(!S.ready||!prof(S.me))return h`<header class="top"><div class="top-in">${brand}${pal}</div></header><main><div class="wrapc" style="max-width:520px">${body}</div></main>`;
  const D=derive();const v=S.view;const meOn=(v==='u'&&S.vid===S.me)||v==='edit';
  const tab=(id,lab,ic,n,on)=>{const act=on??(v===id);return h`<button class="${act?'on':''}" data-a="go" data-v="${id}" ${id==='u'?R('data-id="'+esc(S.me)+'"'):''} ${act?R('aria-current="page"'):''}>${svg(ic)}${lab}${n?h`<span class="badge">${n}</span>`:''}</button>`};
- const navs=h`${tab('feed','Feed','home',0,v==='feed'||v==='post')}${tab('friends','Friends','users')}${tab('chat','Chats','chat',D.unDmTotal)}${tab('notifications','Notifications','bell',D.unNotif)}${tab('u','Me','me',0,meOn)}`;
- const notes=h`${window.NEST_DEMO&&!S.hideDemo?h`<div class="balloon"><span class="grow"><i>Demo mode</i> — everything here is sample content. Play freely; nothing is saved.</span><button class="btn gh xs" data-a="hidedemo">Dismiss</button></div>`:''}${S.slow?h`<div class="balloon">Can't reach the database yet — what you see may be out of date.</div>`:''}${!S.canWrite?h`<div class="balloon">You can only view for now. Ask the owner to give you posting access.</div>`:''}`;
+ const navs=h`${tab('feed','Feed','home',0,v==='feed'||v==='post')}${tab('friends','Friends','users')}${tab('chat','Chats','chat',D.unDmTotal)}${tab('notifications','Notifications','bell',D.unNotif)}${tab('u',(myChars().length>1?name(S.me).split(' ')[0]:'Me'),'me',0,meOn)}`;
+ const a2hs=!window.NEST_DEMO&&!S.hideA2hs&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&(()=>{try{return!localStorage.getItem('parlour-a2hs')}catch(e){return true}})();
+ const notes=h`${a2hs?h`<div class="balloon"><span class="grow">Install parlour: tap <b>Share</b> ⬆︎ then <b>Add to Home Screen</b>. It opens full screen like an app.</span><button class="btn gh xs" data-a="hidea2hs">Dismiss</button></div>`:''}${window.NEST_DEMO&&!S.hideDemo?h`<div class="balloon"><span class="grow"><i>Demo mode</i> — everything here is sample content. Play freely; nothing is saved.</span><button class="btn gh xs" data-a="hidedemo">Dismiss</button></div>`:''}${S.slow?h`<div class="balloon">Can't reach the database yet — what you see may be out of date.</div>`:''}${!S.canWrite?h`<div class="balloon">You can only view for now. Ask the owner to give you posting access.</div>`:''}`;
  return h`<header class="top"><div class="top-in">${brand}${pal}<nav class="nav" aria-label="Main">${navs}</nav></div></header>
  <main><div class="${v==='u'?'':'wrapc'}">${notes}</div>${body}</main>
  <nav class="mtabs" aria-label="Main">${navs}</nav>`;
@@ -790,7 +872,7 @@ function viewHtml(){
  if(!prof(S.me))return vSetup();
  const D=derive();
  switch(S.view){case'friends':return vFriends(D);case'u':return vProfile(D,S.vid);case'post':return vPost(D,S.vid);
-  case'chat':return S.vid?vChat(D,S.vid):vChatList(D);case'notifications':return vNotif(D);case'edit':return vEdit(D);case'admin':return vAdmin(D);default:return vFeed(D)}
+  case'chat':return S.vid?vChat(D,S.vid):vChatList(D);case'notifications':return vNotif(D);case'edit':return vEdit(D);case'search':return vSearch(D);case'admin':return vAdmin(D);default:return vFeed(D)}
 }
 const backBtn=()=>S.hist.length?h`<button class="btn gh sm" style="margin-bottom:14px;align-self:flex-start" data-a="back">← Back</button>`:'';
 
@@ -830,11 +912,13 @@ function vAdmin(D){
 }
 async function loadAdmin(){const AD=(window.NEST_RUNTIME||window.claude).admin;try{const[invites,members]=await Promise.all([AD.listInvites(),AD.listMembers()]);S.adm={invites,members}}catch(e){toast(e.message||"Couldn't load admin data",true);S.adm={invites:[],members:[]}}S.admLoading=false;render()}
 function vSetup(){
- return h`<div class="stack" style="margin-top:20px"><h1>Welcome to the Parlour</h1><p class="mu" style="margin:0">Choose how you'll appear. You can change this later.</p>
+ const extra=S.acct&&S.me!==S.acct;
+ return h`<div class="stack" style="margin-top:20px"><h1>${extra?'New character':'Welcome to the Parlour'}</h1><p class="mu" style="margin:0">${extra?'Give your new character a name and their own @username.':"Choose how you'll appear. You can change this later."}</p>
  <div class="card stack">
   <label class="f">Name people see<input class="in" data-k="s-name" maxlength="40" placeholder="e.g. Amir Kurt"></label>
-  <label class="f">Username<input class="in" data-k="s-handle" maxlength="20" value="${S.newHandle||''}" readonly style="opacity:.75"></label>
-  <button class="btn" data-a="setup">Enter</button>
+  ${extra?h`<label class="f">Username<div class="row" style="gap:6px"><span class="mu">@</span><input class="in grow" data-k="s-handle" maxlength="20" autocapitalize="off" spellcheck="false" placeholder="e.g. amir.alt"></div></label>`
+   :h`<label class="f">Username<input class="in" data-k="s-handle" maxlength="20" value="${S.newHandle||''}" readonly style="opacity:.75"></label>`}
+  <div class="row" style="justify-content:flex-end">${extra&&S.prevChar?h`<button class="btn gh" data-a="cancelchar">Cancel</button>`:''}<button class="btn" data-a="setup">${extra?'Create character':'Enter'}</button></div>
  </div></div>`;
 }
 const HANDLE_RE=/^[a-z0-9._]{3,20}$/;
@@ -847,19 +931,39 @@ function composer(){
  return h`<div class="card composer">
   <div class="row" style="align-items:flex-start">${avatar(S.me,42)}<textarea class="in grow" data-k="c-text" rows="2" maxlength="8000" placeholder="What's on your mind, ${name(S.me)}?"></textarea></div>
   ${c.files.length?h`<div class="thumbs">${c.files.map((f,i)=>h`<span><img src="${f.url}" alt=""><button data-a="rmfile" data-i="${i}" aria-label="Remove image">✕</button></span>`)}</div>`:''}
-  <div class="ctool"><button class="ibtn" data-a="pickimg" ${S.assets?'':'disabled'} title="Add images" aria-label="Add images">${svg('img')}</button><span class="xs mu">${c.files.length?c.files.length+' / 4 images':'Add up to 4 images or GIFs'}</span><span class="grow"></span><button class="btn sm" data-a="post" ${S.busy?'disabled':''}>${S.busy?'Posting…':'Post'}</button></div></div>`;
+  ${c.poll?h`<div class="pollin stack" style="gap:8px">${c.poll.map((o,i)=>h`<div class="row"><input class="in grow" data-k="${'poll-'+i}" data-poll="${i}" maxlength="80" placeholder="${'Option '+(i+1)}" value="${o}">${c.poll.length>2?h`<button class="link" data-a="pollrm" data-i="${i}" aria-label="Remove option">✕</button>`:''}</div>`)}
+   <div class="row">${c.poll.length<4?h`<button class="link" data-a="polladd">+ Add option</button>`:''}<span class="grow"></span><button class="link" data-a="polloff">Remove poll</button></div></div>`:''}
+  <div class="ctool"><button class="ibtn" data-a="pickimg" ${S.assets?'':'disabled'} title="Add images" aria-label="Add images">${svg('img')}</button><button class="ibtn ${c.poll?'on':''}" data-a="pollon" title="Add a poll" aria-label="Add a poll">${svg('poll')}</button><span class="xs mu">${c.files.length?c.files.length+' / 4 images':'Add up to 4 images or GIFs'}</span><span class="grow"></span><button class="btn sm" data-a="post" ${S.busy?'disabled':''}>${S.busy?'Posting…':'Post'}</button></div></div>`;
+}
+function vSearch(D){
+ const q=String(S.q||'').trim().toLowerCase();const tag=q.startsWith('#')?q.slice(1):'';
+ const people=q&&!tag?Object.keys(S.profiles).filter(u=>{const p=prof(u);return (p.name||'').toLowerCase().includes(q.replace(/^@/,''))||(p.handle||'').includes(q.replace(/^@/,''))}):[];
+ const ps=q?D.posts.filter(p=>p.k!=='story'&&(tag?tagsIn(p.text).includes(tag):String(p.text||'').toLowerCase().includes(q))).slice(0,40):[];
+ const tc={};if(!q)for(const p of D.posts)for(const t of tagsIn(p.text))tc[t]=(tc[t]||0)+1;const top=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,16);
+ return h`<div class="wrapc stack" style="gap:16px">${backBtn()}<h1>Search</h1>
+  <div class="row"><span class="mu">${svg('search')}</span><input class="in grow" data-k="search-q" type="search" autocomplete="off" autocapitalize="off" placeholder="People, posts or #tags" value="${S.q||''}"></div>
+  ${!q?(top.length?h`<div class="stack" style="gap:8px"><div class="xs mu">Popular tags</div><div class="row wrap">${top.map(([t,n])=>h`<button class="tag pill" data-a="tag" data-t="${t}">#${t} <span class="mu">${n}</span></button>`)}</div></div>`:h`<div class="empty">Type a name, a word or a #tag.</div>`)
+   :h`${people.length?h`<div class="list">${people.map(u=>h`<button class="lrow" data-a="go" data-v="u" data-id="${u}" data-key="${'sp:'+u}">${avatar(u,44)}<span class="grow"><b>${name(u)}</b> <span class="handle">${handle(u)}</span></span></button>`)}</div>`:''}
+    ${ps.length?ps.map(p=>postCard(D,p)):(people.length?'':h`<div class="empty">Nothing found for “${S.q}”.</div>`)}`}
+ </div>`;
 }
 function vFeed(D){
  const photo=S.fmode==='photos';
- const ps=D.posts.filter(p=>photo?p.k==='photo':(p.k==='post'||p.k==='blog'||p.k==='rel'));
+ const ps=D.posts.filter(p=>photo?p.k==='photo':(p.k==='post'||p.k==='blog'||p.k==='rel'||p.k==='lvl'));
  return h`<div class="wrapc stack" style="gap:18px">
   ${storiesBar(D)}
-  <div class="row wrap"><h1 class="grow">Feed</h1><div class="seg" role="tablist" aria-label="Feed mode"><button role="tab" aria-selected="${!photo}" class="${photo?'':'on'}" data-a="fmode" data-m="posts">Posts</button><button role="tab" aria-selected="${photo}" class="${photo?'on':''}" data-a="fmode" data-m="photos">Photos</button></div></div>
+  <div class="row wrap"><h1 class="grow">Feed</h1><button class="ibtn" data-a="go" data-v="search" title="Search" aria-label="Search">${svg('search')}</button><div class="seg" role="tablist" aria-label="Feed mode"><button role="tab" aria-selected="${!photo}" class="${photo?'':'on'}" data-a="fmode" data-m="posts">Posts</button><button role="tab" aria-selected="${photo}" class="${photo?'on':''}" data-a="fmode" data-m="photos">Photos</button></div></div>
   ${photo?h`${ps.length?h`<div class="grid3">${ps.map(tileHtml)}</div>`:h`<div class="empty">No photos yet. Tap <b>+</b> at the top to share one.</div>`}`
    :h`${S.canWrite?composer():''}${ps.length?ps.slice(0,80).map(p=>postCard(D,p)):h`<div class="empty">No posts yet. Start the conversation.</div>`}`}
  </div>`;
 }
 function tileHtml(p){const src=safeUrl((p.imgs||[])[0]);return h`<button class="tile" data-a="go" data-v="post" data-id="${p.pk}" data-key="${'t:'+p.pk}" aria-label="Open photo by ${name(p.by)}">${src?h`<img src="${src}" alt="" loading="lazy">`:''}${(p.imgs||[]).length>1?h`<span class="n">1/${p.imgs.length}</span>`:''}</button>`}
+function pollHtml(D,p){
+ const v=D.votes[p.pk]||{};const opts=p.poll.opts.slice(0,4);const counts=opts.map((_,i)=>Object.values(v).filter(x=>x===i).length);const total=counts.reduce((a,b)=>a+b,0);
+ const my=v[S.me];const show=my!=null||isMe(p.by);
+ return h`<div class="poll">${opts.map((o,i)=>{const pc=total?Math.round(counts[i]/total*100):0;return h`<button class="popt ${my===i?'mine':''}" data-a="vote" data-pk="${p.pk}" data-o="${i}" data-to="${p.by}" ${S.canWrite?'':'disabled'}>${show?h`<i style="${R('width:'+pc+'%')}"></i>`:''}<span class="grow">${my===i?'✓ ':''}${o}</span>${show?h`<b>${pc}%</b>`:''}</button>`})}
+  <div class="xs mu">${total} vote${total===1?'':'s'}${my!=null?' · tap your choice again to undo':''}</div></div>`;
+}
 function postCard(D,p,full){
  const lk=D.likes[p.pk]||[],cms=D.cms[p.pk]||[];const liked=lk.includes(S.me);const mine=isMe(p.by);
  const open=full||S.openCm[p.pk];const editing=S.editing[p.pk];
@@ -868,14 +972,16 @@ function postCard(D,p,full){
  return h`<article class="card post" data-key="${'p:'+p.pk}">
   <div class="row"><button class="me-btn" data-a="go" data-v="u" data-id="${p.by}" aria-label="${name(p.by)}">${avatar(p.by,42)}</button>
    <div class="grow" style="min-width:0;line-height:1.35"><b>${name(p.by)}</b> <span class="handle">${handle(p.by)}</span><div class="xs mu">${ago(p.at)}${p.edited?' · edited':''}</div></div>${lateChip(p.at)}
-   ${mine&&!editing&&p.k!=='rel'?h`<button class="link" data-a="editpost" data-pk="${p.pk}">Edit</button><button class="link" data-a="delpost" data-pk="${p.pk}">Delete</button>`:''}</div>
+   ${mine&&!editing?h`${p.k!=='rel'&&p.k!=='lvl'?h`<button class="link" data-a="editpost" data-pk="${p.pk}">Edit</button>`:''}<button class="link" data-a="delpost" data-pk="${p.pk}">Delete</button>`:''}</div>
+  ${p.k==='lvl'?h`<div class="relp"><div class="avs">${avatar(p.by,64)}<span class="h">✦</span>${avatar(p.with,64)}</div><b class="big">${name(p.by)} & ${name(p.with)} are now ${LVL_PL[p.lvl]||'close'}</b><span class="xs mu">${pips(LEVELS[p.lvl]?LEVELS[p.lvl][0]:0)}</span></div>`:''}
   ${p.k==='rel'?h`<div class="relp"><div class="avs">${avatar(p.by,64)}<span class="h">${p.s==='bff'||p.s==='sib'?'🤝':'💞'}</span>${avatar(p.with,64)}</div><b class="big">${name(p.by)} ${p.s==='bff'?'and '+name(p.with)+' are now Best friends':p.s==='sib'?'and '+name(p.with)+' are now Sworn siblings':'is now '+relName(p.s).replace(/^I/,'i').replace(/^E/,'e').replace(/^M/,'m')+' '+relWith(p.s)+' '+name(p.with)}</b>${p.since?h`<span class="xs mu">Since ${new Date(p.since).toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'})}</span>`:''}</div>`:''}
   ${p.k==='photo'&&imgs.length?h`<div class="imgs n${Math.min(imgs.length,4)}">${imgs.slice(0,4).map(s=>h`<img src="${s}" alt="" data-a="zoom" loading="lazy">`)}</div>`:''}
   ${editing?h`<div class="stack" style="gap:8px"><textarea class="in" data-k="ed-${p.pk}" rows="4" maxlength="8000">${p.text||''}</textarea><div class="row" style="justify-content:flex-end"><button class="btn gh sm" data-a="canceledit" data-pk="${p.pk}">Cancel</button><button class="btn sm" data-a="saveedit" data-pk="${p.pk}">Save</button></div></div>`
    :h`${p.title?h`<h3 class="blogt">${p.title}</h3>`:''}${text?h`<div class="ugc" style="overflow-wrap:anywhere">${rich(text)}</div>`:''}${long?h`<button class="link" style="align-self:flex-start" data-a="expand" data-pk="${p.pk}">Read more</button>`:''}`}
+  ${p.poll&&Array.isArray(p.poll.opts)?pollHtml(D,p):''}
   ${p.k!=='photo'&&imgs.length?h`<div class="imgs n${Math.min(imgs.length,4)}">${imgs.slice(0,4).map(s=>h`<img src="${s}" alt="" data-a="zoom" loading="lazy">`)}</div>`:''}
   <div class="acts"><button class="${liked?'on':''}" data-a="like" data-pk="${p.pk}" aria-pressed="${liked}">${liked?'♥':'♡'} ${lk.length?lk.length:'Like'}</button>
-   ${full?h`<span class="xs mu" style="padding:9px 6px">${cms.length} comment${cms.length===1?'':'s'}</span>`:h`<button data-a="togcm" data-pk="${p.pk}" aria-expanded="${!!open}">💬 ${open?'Hide comments':cms.length?cms.length+' comment'+(cms.length===1?'':'s'):'Comment'}</button>`}</div>
+   ${full?h`<span class="xs mu" style="padding:9px 6px">${cms.length} comment${cms.length===1?'':'s'}</span>`:h`<button data-a="togcm" data-pk="${p.pk}" aria-expanded="${!!open}">💬 ${open?'Hide comments':cms.length?cms.length+' comment'+(cms.length===1?'':'s'):'Comment'}</button>`}<button class="bmb ${(S.priv.saved||[]).includes(p.pk)?'on':''}" data-a="bm" data-pk="${p.pk}" title="Save" aria-label="Save post">${(S.priv.saved||[]).includes(p.pk)?'🔖 Saved':'🔖'}</button></div>
   ${open?thread(D,p):''}
  </article>`;
 }
@@ -904,7 +1010,7 @@ function storiesBar(D){
  return h`<div class="stories" aria-label="Stories">
   ${S.canWrite?h`<button class="sb" data-a="create"><span class="ring seen" style="position:relative">${avatar(S.me,60)}<span class="plus">+</span></span>Create</button>`:''}
   ${mine?h`<button class="sb" data-a="story" data-id="${S.me}"><span class="ring">${avatar(S.me,60)}</span>Your story</button>`:''}
-  ${us.map(u=>h`<button class="sb" data-a="story" data-id="${u}" data-key="${'s:'+u}"><span class="ring ${g[u].every(p=>D.seen(p.pk))?'seen':''}">${avatar(u,60)}</span><span class="ell" style="max-width:74px">${name(u)}</span></button>`)}
+  ${us.map(u=>h`<button class="sb" data-a="story" data-id="${u}" data-key="${'s:'+u}"><span class="ring ${g[u].every(p=>D.seen(p.pk))?'seen':''} ${g[u].some(p=>p.aud==='close'&&!D.seen(p.pk))?'close':''}">${avatar(u,60)}</span><span class="ell" style="max-width:74px">${name(u)}</span></button>`)}
  </div>`;
 }
 function occasions(D){
@@ -946,16 +1052,25 @@ function photoDialog(){
   await meCol('posts').add({k:'photo',text:m.w.querySelector('[data-cap]').value.trim().slice(0,2200),imgs,at:Date.now()});m.close();toast('Photo shared');S.fmode='photos';render()}catch(er){fail(er);go.disabled=false;go.textContent='Share'}};
 }
 function storyDialog(){
- let file=null,url='';
+ let file=null,url='',pos=[50,50];
  const m=modal(h`<h2 style="margin-bottom:12px">New story</h2><div class="stack">
-  <button class="drop" data-pick>${svg('img')}<div style="margin-top:6px">Choose a photo or GIF (optional)</div></button>
-  <textarea class="in" data-st rows="3" maxlength="300" placeholder="Say something…"></textarea>
+  <div class="row" style="align-items:flex-start;gap:14px"><div class="sprev" data-prev><span>9:16</span></div>
+   <div class="stack grow" style="gap:8px"><button class="btn gh sm" data-pick>${svg('img')} Choose photo</button><div class="xs mu" data-hint>Stories are 9:16. Drag the photo to choose which part shows.</div></div></div>
+  <textarea class="in" data-st rows="2" maxlength="300" placeholder="Say something…"></textarea>
+  <label class="row cfr"><input type="checkbox" data-cf> <span><b>Close friends only</b><span class="xs mu" style="display:block">Only people at Confidant or closer will see it.</span></span></label>
   <div class="xs mu">Stories disappear after 24 hours.</div>
   <div class="row" style="justify-content:flex-end"><button class="btn gh" data-close>Cancel</button><button class="btn" data-go>Share story</button></div></div>`);
- const pickBtn=m.w.querySelector('[data-pick]');
- pickBtn.onclick=async()=>{const[f]=await pick();if(!f)return;file=f;url=URL.createObjectURL(f);pickBtn.innerHTML='<img src="'+esc(url)+'" alt="" style="max-height:220px;margin:0 auto;border-radius:12px">'};
+ const prev=m.w.querySelector('[data-prev]');
+ const draw=()=>{prev.innerHTML=url?'<img alt="" draggable="false" src="'+esc(url)+'" style="object-position:'+pos[0]+'% '+pos[1]+'%">':'<span>9:16</span>'};
+ m.w.querySelector('[data-pick]').onclick=async()=>{const[f]=await pick();if(!f)return;file=f;url=URL.createObjectURL(f);pos=[50,50];draw()};
+ let drag=null;
+ prev.addEventListener('pointerdown',e=>{if(!url)return;const im=prev.querySelector('img');if(!im)return;prev.setPointerCapture(e.pointerId);
+  const r=prev.getBoundingClientRect(),k=Math.max(r.width/im.naturalWidth,r.height/im.naturalHeight);drag={x:e.clientX,y:e.clientY,p:pos.slice(),ox:im.naturalWidth*k-r.width,oy:im.naturalHeight*k-r.height}});
+ prev.addEventListener('pointermove',e=>{if(!drag)return;const nx=drag.ox>1?drag.p[0]-(e.clientX-drag.x)/drag.ox*100:50,ny=drag.oy>1?drag.p[1]-(e.clientY-drag.y)/drag.oy*100:50;
+  pos=[Math.max(0,Math.min(100,nx)),Math.max(0,Math.min(100,ny))];const im=prev.querySelector('img');if(im)im.style.objectPosition=pos[0]+'% '+pos[1]+'%'});
+ const end=()=>{drag=null};prev.addEventListener('pointerup',end);prev.addEventListener('pointercancel',end);
  m.w.querySelector('[data-go]').onclick=async e=>{const text=m.w.querySelector('[data-st]').value.trim();if(!file&&!text)return toast('Add a photo or some words first');
-  e.target.disabled=true;try{const imgs=file?[await upload(file)]:[];await meCol('posts').add({k:'story',text:text.slice(0,300),imgs,at:Date.now()});m.close();toast('Story shared')}catch(er){fail(er);e.target.disabled=false}};
+  e.target.disabled=true;try{const imgs=file?[await upload(file)]:[];await meCol('posts').add({k:'story',text:text.slice(0,300),imgs,pos:pos.map(v=>Math.round(v*10)/10),...(m.w.querySelector('[data-cf]').checked?{aud:'close'}:{}),at:Date.now()});m.close();toast('Story shared')}catch(er){fail(er);e.target.disabled=false}};
 }
 
 // ================= chat + notes =================
@@ -966,14 +1081,14 @@ function vChatList(D){
  const gl=g=>D.gms.find(m=>m.g===g.gk);
  const rows=[...us.map(u=>({k:'u',u,m:last(u),at:last(u)?.at||0})),...D.groups.map(g=>({k:'g',g,m:gl(g),at:gl(g)?.at||g.at||0}))].sort((a,b)=>b.at-a.at);
  const myNote=noteOf(S.me);const withNotes=us.filter(noteOf);
- const snip=m=>m?(isMe(m.by)?'You: ':m.t==='gm'?name(m.by)+': ':'')+(m.st&&!m.text?'Replied to a story':(m.text||'Photo')):'';
+ const snip=m=>m?(isMe(m.by)?'You: ':m.t==='gm'?name(m.by)+': ':'')+(m.st&&!m.text?'Replied to a story':(m.text||(m.stk?'Sticker':'Photo'))):'';
  return h`<div class="wrapc stack" style="gap:8px"><div class="row"><h1 class="grow">Chats</h1>${S.canWrite?h`<button class="btn gh sm" data-a="newgroup">${svg('users')} New group</button>`:''}</div>
   <div class="notes" aria-label="Notes">
    <button class="nt" data-a="notedlg"><span class="bub ${myNote?'':'add'}">${myNote?noteBub(myNote):'+ Note'}</span>${avatar(S.me,60)}<span>Your note</span></button>
    ${withNotes.map(u=>h`<button class="nt" data-a="go" data-v="chat" data-id="${u}" data-key="${'n:'+u}"><span class="bub">${noteBub(noteOf(u))}</span>${avatar(u,60)}<span class="ell" style="max-width:84px">${name(u)}</span></button>`)}
   </div>
   <div class="list">${rows.map(r=>{if(r.k==='g'){const g=r.g;const n=D.unG[g.gk];return h`<button class="lrow ${n?'unread':''}" data-a="go" data-v="chat" data-id="${'g:'+g.gk}" data-key="${'g:'+g.gk}">${gAvatar(g,50)}<div class="grow" style="min-width:0"><div class="row" style="gap:8px"><b class="grow ell">${g.name||'Group'}</b><span class="xs mu">${r.m?ago(r.m.at):''}</span></div><div class="sm mu ell">${r.m?snip(r.m):g.members.length+' members'}</div></div>${n?h`<span class="badge">${n}</span>`:''}</button>`}
-   const u=r.u,m=r.m;const n=D.unDm[u];return h`<button class="lrow ${n?'unread':''}" data-a="go" data-v="chat" data-id="${u}" data-key="${'u:'+u}">${avatar(u,50)}<div class="grow" style="min-width:0"><div class="row" style="gap:8px"><b class="grow ell">${name(u)}</b>${online(u)?h`<span class="dot"></span>`:''}<span class="xs mu">${m?ago(m.at):''}</span></div><div class="sm mu ell">${m?snip(m):'Say hello'}</div></div>${n?h`<span class="badge">${n}</span>`:''}</button>`})}
+   const u=r.u,m=r.m;const n=D.unDm[u];return h`<button class="lrow ${n?'unread':''}" data-a="go" data-v="chat" data-id="${u}" data-key="${'u:'+u}">${avatar(u,50)}<div class="grow" style="min-width:0"><div class="row" style="gap:8px"><b class="grow ell">${name(u)}${streakOf(D,u)>=2?h` <span class="streak sm">🔥${streakOf(D,u)}</span>`:''}</b>${online(u)?h`<span class="dot"></span>`:''}<span class="xs mu">${m?ago(m.at):''}</span></div><div class="sm mu ell">${m?snip(m):'Say hello'}</div></div>${n?h`<span class="badge">${n}</span>`:''}</button>`})}
   ${rows.length?'':h`<div class="empty">No one to chat with yet.</div>`}</div></div>`;
 }
 function groupDialog(g){
@@ -1012,6 +1127,16 @@ function noteDialog(){
  m.w.querySelector('[data-del]')?.addEventListener('click',async()=>{m.close();if(await saveProfile({note:null}))toast('Note deleted')});
 }
 const RXE=['❤️','😂','😮','😢','😡','👍'];
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
+function streakOf(D,t){const a=new Set(),b=new Set();for(const m of D.dms){if(m.by===S.me&&m.to===t)a.add(dayKey(m.at));else if(m.by===t&&m.to===S.me)b.add(dayKey(m.at))}
+ const both=k=>a.has(k)&&b.has(k);const d=new Date();if(!both(dayKey(d)))d.setDate(d.getDate()-1);let n=0;while(both(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
+const CTS=[['','Default'],['sky','Sky'],['apple','Apple'],['gum','Bubblegum'],['stars','Stardust'],['night','Night']];
+function chatTheme(t){const a=prof(S.me)?.ct?.[t],b=prof(t)?.ct?.[S.me];const x=[a,b].filter(Boolean).sort((p,q)=>(q.at||0)-(p.at||0))[0];return x?x.k:''}
+function themeDialog(t){const D=derive();const pts=D.cl[t]||0;const ok=levelOf(pts).i>=3;const cur=chatTheme(t);
+ const m=modal(h`<h2 style="margin-bottom:4px">Chat theme</h2><div class="xs mu" style="margin-bottom:12px">${ok?'Pick a look for your chat with '+name(t)+'. You both see it.':'Reach Kindred spirit with '+name(t)+' to unlock chat themes ('+Math.max(0,LEVELS[3][0]-pts)+' pts to go).'}</div>
+  <div class="ngrid">${CTS.map(([k,l])=>h`<button class="nb ctp ct-${k||'none'} ${cur===k?'on':''}" data-ct="${k}" ${ok?'':'disabled'}><b>${cur===k?'✓':' '}</b>${l}</button>`)}</div>
+  <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn gh" data-close>Close</button></div>`);
+ m.w.onclick=async e=>{const b=e.target.closest('[data-ct]');if(!b||b.disabled)return;m.close();if(await saveProfile({ct:{[t]:{k:b.dataset.ct,at:Date.now()}}}))toast('Chat theme updated')}}
 function vChat(D,t){
  const isG=t.startsWith('g:');const g=isG?D.gset[t.slice(2)]:null;
  if(isG?!g:!prof(t))return h`<div class="empty">${isG?"This group isn't available.":"This person isn't here."}</div>`;
@@ -1021,7 +1146,7 @@ function vChat(D,t){
  let rcpt='';if(lastMine){if(isG){const seen=g.members.filter(u=>!isMe(u)&&(prof(u)?.rd?.['g:'+g.gk]||0)>=lastMine.at);rcpt=seen.length?(seen.length===g.members.length-1?'Seen by everyone':'Seen by '+seen.map(name).join(', ')):'Sent'}else rcpt=(prof(t).rd?.[S.me]||0)>=lastMine.at?'Seen':'Sent'}
  const typers=Object.values(S.online).filter(p=>!isMe(p.uid)&&Date.now()-(p.tat||0)<6000&&(isG?p.ty===t:(p.ty===S.me&&p.uid===t)));
  const rp=(S.replyMsg||{})[t];const rpm=rp&&byKey[rp];const ed=S.editMsg&&byKey[S.editMsg]&&S.editMsg.startsWith(S.me+'~')?byKey[S.editMsg]:null;
- const snip=m=>m?(m.text?String(m.text).slice(0,80):'Photo'):'Message unavailable';
+ const snip=m=>m?(m.text?String(m.text).slice(0,80):m.stk?'Sticker':'Photo'):'Message unavailable';
  let prev=null;
  const one=m=>{const gap=!prev||m.at-prev.at>6e5;const newSender=isG&&!isMe(m.by)&&(gap||!prev||prev.by!==m.by);prev=m;const img=safeUrl(m.img);const mine=isMe(m.by);const mk=m.by+'~'+m.id;
   const q=m.rp?byKey[m.rp]:null;const st=m.st;const sti=st&&safeUrl(st.img);
@@ -1031,29 +1156,65 @@ function vChat(D,t){
   <div class="mw ${mine?'me':'th'}" data-key="${'m:'+mk}">
    ${m.rp?h`<div class="quote">↩ ${q?(isMe(q.by)?'You':name(q.by))+': '+snip(q):'Message unavailable'}</div>`:''}
    ${st?h`<div class="sref">${sti?h`<img src="${sti}" alt="">`:''}<span>${mine?'Replied to their story':'Replied to your story'}${!sti&&st.text?h`<br><i>“${String(st.text).slice(0,60)}”</i>`:''}</span></div>`:''}
-   <div class="msg ${mine?'me':'th'} ${S.msgAct===mk?'lp':''}" title="${clockT(m.at)} · hold for options" data-lp="${mk}">${img?h`<img src="${img}" alt="" data-a="zoom">`:''}${m.text?rich(m.text):''}</div>
+   <div class="msg ${mine?'me':'th'} ${safeUrl(m.stk)?'sticker':''} ${S.msgAct===mk?'lp':''}" title="${clockT(m.at)} · hold for options" data-lp="${mk}">${safeUrl(m.stk)?h`<img src="${safeUrl(m.stk)}" alt="sticker" loading="lazy">`:''}${img?h`<img src="${img}" alt="" data-a="zoom">`:''}${m.text?rich(m.text):''}</div>
    ${rxk.length?h`<div class="rx">${rxk.map(e=>h`<button class="${rx[e].includes(S.me)?'mine':''}" data-a="react" data-mk="${mk}" data-e="${e}" data-to="${m.by}" title="${rx[e].map(name).join(', ')}">${e}${rx[e].length>1?' '+rx[e].length:''}</button>`)}</div>`:''}
    ${m.edited?h`<span class="ed">edited</span>`:''}
    ${S.msgAct===mk&&S.canWrite?h`<div class="mact" role="menu"><div class="er">${RXE.map(e=>h`<button data-a="react" data-mk="${mk}" data-e="${e}" data-to="${m.by}" aria-label="React ${e}">${e}</button>`)}</div><div class="tr">${m.text?h`<button class="t" data-a="copymsg" data-mk="${mk}">Copy</button>`:''}<button class="t" data-a="replymsg" data-mk="${mk}" data-id="${t}">Reply</button>${mine&&m.text?h`<button class="t" data-a="editmsg" data-mk="${mk}" data-id="${t}">Edit</button>`:''}${mine?h`<button class="t" data-a="delmsg" data-mk="${mk}">Delete</button>`:''}</div></div>`:''}
   </div>${m===lastMine?h`<div class="rcpt">${rcpt}</div>`:''}`};
  const head=isG?h`<button class="row grow" style="background:none;border:0;padding:0;gap:10px;text-align:left;min-width:0;color:inherit" data-a="gmembers" data-id="${g.gk}">${gAvatar(g,38)}<span style="min-width:0"><b class="ell" style="display:block">${g.name||'Group'}</b><span class="xs mu ell" style="display:block">${g.members.map(u=>isMe(u)?'You':name(u)).join(', ')}</span></span></button>`
-  :h`<button class="row grow" style="background:none;border:0;padding:0;gap:10px;text-align:left;min-width:0;color:inherit" data-a="go" data-v="u" data-id="${t}">${avatar(t,38)}<span style="min-width:0"><b class="ell" style="display:block">${name(t)}</b><span class="xs mu">${online(t)?'Online':handle(t)}</span></span></button>${S.canWrite?h`<button class="ibtn" data-a="nudge" data-id="${t}" title="Send a nudge" aria-label="Send a nudge">${svg('bell')}</button>`:''}`;
+  :h`<button class="row grow" style="background:none;border:0;padding:0;gap:10px;text-align:left;min-width:0;color:inherit" data-a="go" data-v="u" data-id="${t}">${avatar(t,38)}<span style="min-width:0"><b class="ell" style="display:block">${name(t)}</b><span class="xs mu">${online(t)?'Online':handle(t)}</span></span></button>${streakOf(D,t)>=2?h`<span class="streak" title="Chat streak">🔥${streakOf(D,t)}</span>`:''}${S.canWrite?h`<button class="ibtn" data-a="chattheme" data-id="${t}" title="Chat theme" aria-label="Chat theme">${svg('palette')}</button><button class="ibtn" data-a="nudge" data-id="${t}" title="Send a nudge" aria-label="Send a nudge">${svg('bell')}</button>`:''}`;
  return h`<div class="wrapc"><div class="chatw">
   <div class="chat-h"><button class="btn gh sm" data-a="go" data-v="chat">← Chats</button>${head}</div>
-  <div class="chat-b" data-scroll="chat-${t}">${ms.length?ms.map(one):h`<div class="empty">No messages yet. Say hello.</div>`}
+  <div class="chat-b ${isG?'':'ct-'+(chatTheme(t)||'none')}" data-scroll="chat-${t}">${ms.length?ms.map(one):h`<div class="empty">No messages yet. Say hello.</div>`}
    ${typers.length?h`<div class="typing">${typers.map(p=>name(p.uid)).join(', ')} ${typers.length>1?'are':'is'} typing…</div>`:''}</div>
   ${S.canWrite?h`${ed?h`<div class="cbar"><span class="grow ell">Editing message</span><button class="btn gh xs" data-a="cancelmsg" data-id="${t}" aria-label="Cancel">✕</button></div>`:rpm?h`<div class="cbar"><span class="grow ell">Replying to <b>${isMe(rpm.by)?'yourself':name(rpm.by)}</b>: ${snip(rpm)}</span><button class="btn gh xs" data-a="cancelmsg" data-id="${t}" aria-label="Cancel">✕</button></div>`:''}
-  <div class="chat-f">${ed?'':h`<button class="ibtn" data-a="pickchatimg" data-id="${t}" ${S.assets?'':'disabled'} title="Send a photo" aria-label="Send a photo">${svg('img')}</button>`}<textarea class="in grow" rows="1" data-k="msg-${t}" maxlength="2000" placeholder="${ed?'Edit message…':'Message…'}" data-enter="sendmsg" data-id="${t}" data-typing="${t}"></textarea><button class="btn" data-a="sendmsg" data-id="${t}">${ed?'Save':'Send'}</button></div>`:''}
+  ${S.stk===t&&!ed?stickerTray(t):''}
+  <div class="chat-f">${ed?'':h`<button class="ibtn" data-a="pickchatimg" data-id="${t}" ${S.assets?'':'disabled'} title="Send a photo" aria-label="Send a photo">${svg('img')}</button><button class="ibtn ${S.stk===t?'on':''}" data-a="stktog" data-id="${t}" title="Stickers" aria-label="Stickers">${svg('smile')}</button>`}<textarea class="in grow" rows="1" data-k="msg-${t}" maxlength="2000" placeholder="${ed?'Edit message…':'Message…'}" data-enter="sendmsg" data-id="${t}" data-typing="${t}"></textarea><button class="btn" data-a="sendmsg" data-id="${t}">${ed?'Save':'Send'}</button></div>`:''}
  </div></div>`;
 }
+const STK_MAX=30;
+const PETS=[['chick','🐥','Chick'],['cat','🐱','Cat'],['dog','🐶','Puppy'],['bunny','🐰','Bunny'],['hamster','🐹','Hamster'],['fox','🦊','Fox'],['frog','🐸','Frog'],['dragon','🐲','Dragon']];
+const firstEmoji=t=>{t=String(t||'').trim();if(!t)return'';let g=t;try{g=[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(t)][0].segment}catch(e){g=[...t][0]}return/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(g)?g:''};
+const petEmoji=pt=>pt?(pt.e||(PETS.find(x=>x[0]===pt.sp)||[])[1]||''):'';
+const CARE={feed:{e:'🍙',l:'Feed',v:'fed'},pet:{e:'🤚',l:'Pet',v:'petted'},play:{e:'🎾',l:'Play',v:'played with'}};
+const CARE_WAIT=20*60000;
+function petState(D,u){const pt=prof(u)?.pet;const pe=petEmoji(pt);if(!pe)return null;const since=pt.at||0;
+ const cs=D.acts.filter(a=>a.t==='care'&&a.to===u&&a.at>=since);const last=k=>Math.max(since,...cs.filter(a=>k.includes(a.k)).map(a=>a.at));
+ const hrs=t=>(Date.now()-t)/36e5;const full=Math.max(0,Math.min(100,Math.round(100-hrs(last(['feed']))*5))),happy=Math.max(0,Math.min(100,Math.round(100-hrs(last(['pet','play']))*4)));
+ const mood=full<25?'hungry':happy<25?'sad':full>70&&happy>70?'great':'ok';const kind=PETS.find(x=>x[1]===pe);const sp=[kind?kind[0]:'custom',pe,kind?kind[2]:'Pet'];
+ return{pt,sp,full,happy,mood,level:1+Math.floor(cs.length/8),count:cs.length,recent:cs[0]}}
+const PET_LINE={great:'pip pip! ✦',ok:'hi hi',hungry:'so hungry…',sad:'play with me?'};
+function petCard(D,u){const st=petState(D,u);if(!st)return'';const mineLast=k=>D.acts.find(a=>a.t==='care'&&a.to===u&&a.by===S.me&&a.k===k);
+ const wait=k=>{const a=mineLast(k);return a?Math.max(0,a.at+CARE_WAIT-Date.now()):0};
+ return h`<div class="petc"><div class="pbar">● ●  pet.exe<span class="x">_ □ ×</span></div><div class="pbody">
+  <div class="pfig ${st.mood}"><span class="pbub">${PET_LINE[st.mood]}</span><span class="pemo">${st.sp[1]}</span></div>
+  <div class="grow" style="min-width:0"><b class="pname2">${st.pt.name||st.sp[2]}</b> <span class="xs mu">Lv ${st.level} · ${st.sp[2]}</span>
+   <div class="pmeter"><span>Full</span><i><b style="${R('width:'+st.full+'%')}"></b></i></div><div class="pmeter"><span>Happy</span><i><b style="${R('width:'+st.happy+'%')}"></b></i></div>
+   ${S.canWrite?h`<div class="row wrap" style="gap:6px;margin-top:8px">${Object.entries(CARE).map(([k,c])=>{const w=wait(k);return h`<button class="btn gh sm" data-a="care" data-id="${u}" data-k="${k}" ${w?'disabled':''} title="${w?'Again in '+Math.ceil(w/60000)+' min':''}">${c.e} ${c.l}</button>`})}</div>`:''}
+   ${st.recent?h`<div class="xs mu" style="margin-top:6px">Last ${CARE[st.recent.k]?.v||'visited'} by ${isMe(st.recent.by)?'you':name(st.recent.by)} · ${ago(st.recent.at)}</div>`:''}</div></div></div>`}
+
+function stickerTray(t){
+ const mine=(prof(S.me)?.stickers||[]).map(safeUrl).filter(Boolean);const seen=new Set(mine);const others=[];
+ for(const u in S.profiles)if(!isMe(u))for(const x of (S.profiles[u].stickers||[])){const v=safeUrl(x);if(v&&!seen.has(v)){seen.add(v);others.push(v)}}
+ return h`<div class="stray"><div class="row" style="padding:0 2px 6px"><b class="xs grow">Stickers</b>${mine.length?h`<button class="link xs" data-a="stkedit">${S.stkEdit?'Done':'Edit mine'}</button>`:''}</div>
+  <div class="sgrid">${S.canWrite&&mine.length<STK_MAX?h`<button class="stile add" data-a="stkadd" ${S.assets?'':'disabled'} aria-label="Add a sticker">＋</button>`:''}
+   ${mine.map((u,i)=>h`<span class="stile" data-key="${'sk:'+u}"><button data-a="stksend" data-id="${t}" data-u="${u}" aria-label="Send sticker"><img src="${u}" alt="" loading="lazy"></button>${S.stkEdit?h`<button class="sx" data-a="stkdel" data-i="${i}" aria-label="Remove sticker">✕</button>`:''}</span>`)}
+   ${others.map(u=>h`<span class="stile" data-key="${'sk:'+u}"><button data-a="stksend" data-id="${t}" data-u="${u}" aria-label="Send sticker"><img src="${u}" alt="" loading="lazy"></button></span>`)}</div>
+  ${!mine.length&&!others.length?h`<div class="xs mu" style="padding:6px 2px">No stickers yet. Tap ＋ to add a PNG or GIF. Everyone in the club can use them.</div>`:''}</div>`;
+}
+async function stickerBlob(file){if(file.type==='image/gif')return file;const im=await loadImg(file);const w=im.width||im.naturalWidth,hh=im.height||im.naturalHeight;const k=Math.min(1,512/Math.max(w,hh));
+ const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(hh*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ let b=await new Promise(r=>c.toBlob(r,'image/webp',.9));if(!b||b.type!=='image/webp')b=await new Promise(r=>c.toBlob(r,'image/png'));return b}
 function nudgeDialog(u){
  const D=derive();const day=new Date();day.setHours(0,0,0,0);
  const used=D.acts.filter(a=>a.t==='ndg'&&a.by===S.me&&a.at>=day.getTime()).length;const left=Math.max(0,NUDGE_DAY-used);
  const m=modal(h`<h2 style="margin-bottom:4px">Nudge ${name(u)}</h2><div class="xs mu" style="margin-bottom:14px">${left} of ${NUDGE_DAY} nudges left today · change your set in Edit profile</div>
   <div class="ngrid">${nudgeSet(S.me).map(id=>{const n=nudgeOf(id);return h`<button class="nb" data-n="${id}" ${left?'':'disabled'}><b>${n.e}</b>${n.l}<small>“${name(S.me)} ${n.m}”</small></button>`})}</div>
+  <div class="xs mu" style="margin:14px 0 8px">💗 Lovers only</div>
+  <div class="ngrid">${NUDGES.filter(n=>n.lov).map(n=>{const ok=loversMutual(S.me,u);return h`<button class="nb ${ok?'':'locked'}" data-n="${n.id}" ${left&&ok?'':'disabled'}><b>${ok?n.e:'🔒'}</b>${n.l}<small>${ok?'“'+name(S.me)+' '+n.m+'”':'You both have to agree to be lovers'}</small></button>`})}</div>
   <div class="xs mu" style="margin-top:10px">Their screen shakes and they get the line above.</div>
   <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn gh" data-close>Close</button></div>`);
- m.w.querySelector('.ngrid').onclick=async e=>{const b=e.target.closest('[data-n]');if(!b||b.disabled)return;m.close();if(await addAct({t:'ndg',to:u,n:b.dataset.n})){const n=nudgeOf(b.dataset.n);toast(n.e+' Sent to '+name(u))}};
+ m.w.onclick=async e=>{if(!e.target.closest('.ngrid'))return;const b=e.target.closest('[data-n]');if(!b||b.disabled)return;m.close();if(await addAct({t:'ndg',to:u,n:b.dataset.n})){const n=nudgeOf(b.dataset.n);toast(n.e+' Sent to '+name(u))}};
 }
 function nudgeFx(a){const n=nudgeOf(a.n);document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),700);
  const f=document.createElement('div');f.className='nfx';f.textContent=n.e;document.body.append(f);setTimeout(()=>f.remove(),1700);try{navigator.vibrate?.([80,60,80])}catch(e){}
@@ -1063,31 +1224,43 @@ function nudgeFx(a){const n=nudgeOf(a.n);document.body.classList.remove('shake')
 function notifText(n){const s=String(n.text||'').slice(0,60);
  if(n.t==='like')return name(n.by)+' liked your post';
  if(n.t==='ndg'){const x=nudgeOf(n.n);return x.e+' '+name(n.by)+' '+x.m}
+ if(n.t==='men')return name(n.by)+' mentioned you: “'+s+'”';
+ if(n.t==='lvl')return '✦ You and '+name(n.by)+' are now '+LVL_PL[n.lvl];
+ if(n.t==='care'){const pt=prof(S.me)?.pet;return(CARE[n.k]||CARE.pet).e+' '+name(n.by)+' '+(CARE[n.k]||CARE.pet).v+' '+(pt?.name||'your pet')}
  if(n.reTo===S.me)return name(n.by)+' replied to your comment: “'+s+'”';
  return name(n.by)+' commented on your post: “'+s+'”'}
 function vNotif(D){
  const last=S.nlast??(S.priv.lastNotif||0);
  return h`<div class="wrapc stack"><h1>Notifications</h1>
+  ${D.loverReq.map(u=>h`<div class="reqc">${avatar(u,44)}<div class="grow"><b>${name(u)}</b> wants to be lovers 💗<div class="xs mu">If you both agree, three lovers-only nudges unlock between you. Nobody else sees this.</div></div><span class="ra"><button class="btn gh sm" data-a="lovdecl" data-id="${u}">Decline</button><button class="btn sm" data-a="lovok" data-id="${u}">Accept</button></span></div>`)}
   ${D.relReq.map(({u,r})=>{return h`<div class="reqc">${avatar(u,44)}<div class="grow"><b>${name(u)}</b> says you are <b>${relName(r.s)}</b>${relWith(r.s)?' with them':''}.<div class="xs mu">Confirm to show it on both profiles and share it on the feed.</div></div><span class="ra"><button class="btn gh sm" data-a="reldecl" data-id="${u}" data-at="${r.at}">Decline</button><button class="btn sm" data-a="relok" data-id="${u}" data-s="${r.s}">Confirm</button></span></div>`})}
   <div class="list">
-  ${D.notifs.length?D.notifs.map(n=>h`<button class="lrow ${n.at>last?'unread':''}" data-a="go" data-v="${n.t==='ndg'?'chat':'post'}" data-id="${n.t==='ndg'?n.by:n.pk}">${avatar(n.by,44)}<div class="grow"><div>${n.at>last?h`<b>${notifText(n)}</b>`:notifText(n)}</div><div class="xs mu">${ago(n.at)}</div></div></button>`):h`<div class="empty">Nothing new yet.</div>`}
+  ${D.notifs.length?D.notifs.map(n=>h`<button class="lrow ${n.at>last?'unread':''}" data-a="go" data-v="${n.t==='ndg'?'chat':n.t==='care'?'u':n.t==='lvl'?'u':'post'}" data-id="${n.t==='ndg'?n.by:n.t==='care'?S.me:n.t==='lvl'?n.by:n.pk}" data-key="${'n:'+(n.id||n.at)}">${avatar(n.by,44)}<div class="grow"><div>${n.at>last?h`<b>${notifText(n)}</b>`:notifText(n)}</div><div class="xs mu">${ago(n.at)}</div></div></button>`):h`<div class="empty">Nothing new yet.</div>`}
  </div></div>`;
 }
 
 // ================= profile =================
+function loverBtn(u){const me=loversOf(S.me).includes(u),them=loversOf(u).includes(S.me);
+ if(me&&them)return h`<button class="btn gh lov on" data-a="lovend" data-id="${u}" title="Lovers">💗 Lovers</button>`;
+ if(me)return h`<button class="btn gh lov" data-a="lovend" data-id="${u}">💗 Asked</button>`;
+ if(them)return h`<button class="btn gh lov" data-a="lovok" data-id="${u}">💗 Accept</button>`;
+ return h`<button class="btn gh lov" data-a="lovask" data-id="${u}" title="Ask to be lovers">💗</button>`}
+function bestPals(D,u){const top=Object.keys(S.profiles).filter(x=>x!==u).map(x=>[x,D.pairOf(u,x)]).filter(x=>x[1]>=LEVELS[1][0]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ return top.length?h`<div class="pals"><span class="xs mu">Best pals</span>${top.map(([x,n])=>h`<button class="pal1" data-a="go" data-v="u" data-id="${x}" title="${name(x)} · ${levelOf(n).name}">${avatar(x,30)}<span class="xs">${name(x).split(' ')[0]}</span></button>`)}</div>`:''}
 function vProfile(D,u){
  const p=prof(u);if(!p)return h`<div class="empty">This person isn't here.</div>`;
  const mine=isMe(u);const tab=S.ptab[u]||'posts';const img=safeUrl(p.theme?.img);const th=p.theme||{};const acc='';
  const rels=relsOf(u).filter(r=>D.relMutual(u,r.w,r.s));const pts=D.cl[u]||0;const L=levelOf(pts);
  const all=D.postsOf(u);const posts=all.filter(x=>x.k!=='photo'),photos=all.filter(x=>x.k==='photo');
  const song=p.song?.t?p.song:null;const link=linkUrl(p.link);
- const tabs=[['posts','Posts'],['photos','Photos'],['about','About']];
+ const tabs=[['posts','Posts'],['photos','Photos'],['about','About'],...(mine?[['saved','Saved']]:[])];
+ const saved=mine?(S.priv.saved||[]).map(pk=>D.posts.find(x=>x.pk===pk)).filter(Boolean):[];
  return h`<div class="prof">${backBtn()}
   <div class="cover" style="${img?R('--pimg:url(&quot;'+esc(img)+'&quot;)'):''}"></div>
   <header class="ph">${avatar(u,124)}
    <div class="row wrap" style="justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:4px">
     <div style="min-width:0"><h1 class="pname">${p.name}${isBday(u)?h`<span class="bdtag">🎂 Birthday</span>`:''}</h1><div class="handle">${handle(u)}${online(u)?h` · <span class="dot"></span> online`:''}</div></div>
-    <div class="row wrap">${mine?h`${S.isAdmin?h`<button class="btn gh" data-a="go" data-v="admin">${svg('lock')} Admin</button>`:''}<button class="btn gh" data-a="go" data-v="edit">Edit profile</button>`:h`${S.canWrite?h`<button class="btn gh" data-a="nudge" data-id="${u}">${svg('bell')} Nudge</button>`:''}<button class="btn" data-a="go" data-v="chat" data-id="${u}">Message</button>`}</div>
+    <div class="row wrap">${mine?h`${S.isAdmin?h`<button class="btn gh" data-a="go" data-v="admin">${svg('lock')} Admin</button>`:''}<button class="btn gh" data-a="chars">⇄ Characters</button><button class="btn gh" data-a="go" data-v="edit">Edit profile</button>`:h`${S.canWrite?h`${loverBtn(u)}<button class="btn gh" data-a="nudge" data-id="${u}">${svg('bell')} Nudge</button>`:''}<button class="btn" data-a="go" data-v="chat" data-id="${u}">Message</button>`}</div>
    </div>
   </header>
   <div class="pinfo">
@@ -1095,11 +1268,14 @@ function vProfile(D,u){
    ${rels.map(rel=>h`<div class="rel">${rel.s==='bff'||rel.s==='sib'?'🤝':'💞'} ${relName(rel.s)} ${relWith(rel.s)||'·'} <button class="link" style="font-weight:600" data-a="go" data-v="u" data-id="${rel.w}">${handle(rel.w)||name(rel.w)}</button>${rel.since?h`<span class="mu"> · since ${new Date(rel.since).toLocaleDateString(LOC(),{month:'short',year:'numeric'})}</span>`:''}</div>`)}
    ${song?h`<div class="song">${svg('music')}<span><b>${song.t}</b>${song.a?' — '+song.a:''}</span></div>`:''}
    <div class="pstats"><span><b>${posts.length}</b> posts</span><span><b>${photos.length}</b> photos</span></div>
-   ${!mine?h`<div class="clbox">${pips(pts)}<span><b>${L.name}</b> <span class="mu">· ${pts} pts</span></span>${L.next?h`<span class="clbar" title="${L.next-pts} pts to ${LEVELS[L.i+1][1]}"><i style="${R('width:'+Math.round((pts-L.from)/(L.next-L.from)*100)+'%')}"></i></span>`:''}</div>`:''}
+   ${petCard(D,u)}
+   ${bestPals(D,u)}
+   ${!mine?h`<div class="clbox">${pips(pts)}<span><b>${L.name}</b> <span class="mu">· ${pts} pts</span></span>${L.i>=1&&S.canWrite&&!D.posts.some(x=>x.k==='lvl'&&x.lvl===L.i&&((x.by===S.me&&x.with===u)||(x.by===u&&x.with===S.me)))?h`<button class="btn gh xs" data-a="celebrate" data-id="${u}" data-l="${L.i}">🎉 Share</button>`:''}${L.next?h`<span class="clbar" title="${L.next-pts} pts to ${LEVELS[L.i+1][1]}"><i style="${R('width:'+Math.round((pts-L.from)/(L.next-L.from)*100)+'%')}"></i></span>`:''}</div>`:''}
   </div>
   <nav class="ptabs" role="tablist">${tabs.map(([id,lab])=>h`<button role="tab" aria-selected="${tab===id}" class="${tab===id?'on':''}" data-a="ptab" data-id="${u}" data-t="${id}">${lab}</button>`)}</nav>
   <div class="wrapc stack" style="padding:24px 0;gap:16px">
-   ${tab==='photos'?(photos.length?h`<div class="grid3">${photos.map(tileHtml)}</div>`:h`<div class="empty">No photos yet.</div>`)
+   ${tab==='saved'?(saved.length?saved.map(x=>postCard(D,x)):h`<div class="empty">Tap 🔖 on any post to keep it here.</div>`)
+    :tab==='photos'?(photos.length?h`<div class="grid3">${photos.map(tileHtml)}</div>`:h`<div class="empty">No photos yet.</div>`)
     :tab==='about'?h`<div class="stack">
       ${p.more?h`<div class="ugc" style="overflow-wrap:anywhere">${rich(p.more)}</div>`:h`<div class="empty">${mine?'Nothing here yet — add more about yourself in Edit profile.':'Nothing here yet.'}</div>`}
       ${p.bd?h`<div>🎂 Birthday · <b>${bdText(p.bd)}</b></div>`:''}
@@ -1110,7 +1286,7 @@ function vProfile(D,u){
 }
 
 // ================= edit profile =================
-function draftFrom(p){const t=p.theme||{};const bd=(p.bd||'').split('-');return JSON.parse(JSON.stringify({name:p.name||'',handle:p.handle||'',bio:p.bio||'',av:p.av||'',img:t.img||'',acc:t.acc||'',font:t.font&&FONTS.some(f=>f[0]===t.font)?t.font:'',frame:t.frame||'',pat:t.pat||'',songT:p.song?.t||'',songA:p.song?.a||'',more:p.more||'',link:p.link||'',bdM:bd[0]||'',bdD:bd[1]||'',rels:relsOf(S.me).map(r=>({s:r.s,w:r.w,since:r.since||'',at:r.at})),nudges:nudgeSet(S.me).slice()}))}
+function draftFrom(p){const t=p.theme||{};const bd=(p.bd||'').split('-');return JSON.parse(JSON.stringify({name:p.name||'',handle:p.handle||'',bio:p.bio||'',av:p.av||'',img:t.img||'',acc:t.acc||'',font:t.font&&FONTS.some(f=>f[0]===t.font)?t.font:'',frame:t.frame||'',pat:t.pat||'',songT:p.song?.t||'',songA:p.song?.a||'',more:p.more||'',link:p.link||'',bdM:bd[0]||'',bdD:bd[1]||'',rels:relsOf(S.me).map(r=>({s:r.s,w:r.w,since:r.since||'',at:r.at})),nudges:nudgeSet(S.me).slice(),petE:petEmoji(p.pet),petName:p.pet?.name||''}))}
 function vEdit(D){
  if(!S.draft)S.draft=draftFrom(prof(S.me));const d=S.draft;const img=safeUrl(d.img);const av=safeUrl(d.av);
  return h`<div class="wrapc stack" style="gap:18px">${backBtn()}<div class="row"><h1 class="grow">Edit profile</h1><button class="btn" data-a="save" ${S.busy?'disabled':''}>${S.busy?'Saving…':'Save'}</button></div>
@@ -1135,10 +1311,18 @@ function vEdit(D){
      <label class="f" style="display:block">Since<input class="in date" type="date" data-r="${i}" data-rf="since" value="${r.since}"></label>${st?h`<div class="xs mu">${st}</div>`:''}</div>`})}
    ${d.rels.length<REL_MAX?h`<button class="btn gh sm" style="align-self:flex-start" data-a="reladd">+ Add relationship</button>`:''}
   </section>
+  <section class="card stack"><h3>Pet</h3>
+   <div class="xs mu">Adopt a pet for your profile. Friends can feed, pet and play with it; it gets hungry and lonely if nobody visits.</div>
+   <div class="row" style="align-items:center;gap:14px"><div class="petpick">${d.petE||'?'}</div>
+    <label class="f grow">Any emoji<input class="in" data-k="e-petemo" data-pe="1" maxlength="16" value="${d.petE}" placeholder="Type or paste one, e.g. 🦄 🐙 🦖" autocomplete="off"></label></div>
+   <div class="xs mu">Quick picks</div>
+   <div class="row wrap" style="gap:6px">${PETS.map(([v,e,l])=>h`<button class="qp ${d.petE===e?'on':''}" data-a="dpet" data-v="${e}" title="${l}" aria-label="${l}">${e}</button>`)}${['🦄','🐙','🦖','🐧','🐼','🦦','🐢','🦋','🐝','🐌','🦔','🐳'].map(e=>h`<button class="qp ${d.petE===e?'on':''}" data-a="dpet" data-v="${e}">${e}</button>`)}${d.petE?h`<button class="qp" data-a="dpet" data-v="" title="No pet" aria-label="No pet">✕</button>`:''}</div>
+   ${d.petE?h`<label class="f">Pet's name<input class="in" data-k="e-petname" data-e="petName" maxlength="24" value="${d.petName}" placeholder="e.g. Nugget"></label>`:''}
+  </section>
   <section class="card stack"><h3>Your nudges</h3>
    <div class="xs mu">Pick ${NUDGE_SET} nudges for your menu (${d.nudges.length}/${NUDGE_SET}). Everyone can send ${NUDGE_DAY} a day.</div>
    <div class="xs mu">A nudge shakes your friend's screen, pops up a big emoji and leaves a cheeky line in their notifications. Each one says something different:</div>
-   <div class="ngrid">${NUDGES.map(n=>h`<button class="nb ${d.nudges.includes(n.id)?'on':''}" data-a="dnudge" data-v="${n.id}" aria-pressed="${d.nudges.includes(n.id)}"><b>${n.e}</b>${n.l}<small>“…${n.m}”</small></button>`)}</div>
+   <div class="ngrid">${NUDGES.filter(n=>!n.lov).map(n=>h`<button class="nb ${d.nudges.includes(n.id)?'on':''}" data-a="dnudge" data-v="${n.id}" aria-pressed="${d.nudges.includes(n.id)}"><b>${n.e}</b>${n.l}<small>“…${n.m}”</small></button>`)}</div>
   </section>
   <section class="card stack"><h3>More about you</h3>
    <label class="f">Write anything you like<textarea class="in" data-k="e-more" data-e="more" rows="6" maxlength="3000">${d.more}</textarea></label>
@@ -1180,16 +1364,28 @@ const A={
  go(el){go(el.dataset.v,el.dataset.id||null)},
  back(){const p=S.hist.pop();if(p)go(p[0],p[1],true);else go('feed')},
  hidedemo(){S.hideDemo=1;render()},
+ hidea2hs(){S.hideA2hs=1;try{localStorage.setItem('parlour-a2hs','1')}catch(e){}render()},
  pal(el){try{localStorage.setItem('parlour-pal4',el.dataset.p)}catch(e){}document.documentElement.dataset.pal=el.dataset.p;render()},
  async setup(){const n=val('s-name'),hd=val('s-handle').toLowerCase();if(!n)return toast('Please enter a name');const er=handleError(hd,S.me);if(er)return toast(er,true);
-  S.busy=true;render();await saveProfile({name:n.slice(0,40),handle:hd,bio:'',theme:{},at:Date.now(),rd:{}});S.busy=false;go('feed')},
+  S.busy=true;render();const ok=await saveProfile({name:n.slice(0,40),handle:hd,bio:'',theme:{},at:Date.now(),rd:{}});S.busy=false;if(ok&&S.creatingChar){const id=S.me;S.me=S.prevChar||S.acct;S.creatingChar=false;switchChar(id);toast('Character created ✦');return}go('feed')},
+ cancelchar(){S.me=S.prevChar||S.acct;S.creatingChar=false;S.dver=-1;S.ver++;lastView='';loadPriv();render()},
+ chars(){charDialog()},
  fmode(el){S.fmode=el.dataset.m;render()},
  async pickimg(){const fs=await pick(true);const max=4;S.compose.files=[...S.compose.files,...fs.map(f=>({f,url:URL.createObjectURL(f)}))].slice(0,max);render()},
+ pollon(){S.compose.poll=S.compose.poll||['',''];render()},
+ polloff(){S.compose.poll=null;render()},
+ polladd(){if(S.compose.poll&&S.compose.poll.length<4){S.compose.poll.push('');render()}},
+ pollrm(el){S.compose.poll.splice(Number(el.dataset.i),1);render()},
+ async vote(el){const pk=el.dataset.pk,o=Number(el.dataset.o);const cur=((derive().votes[pk]||{})[S.me]);
+  if(cur===o){try{await meCol('acts').doc('V~'+pk).delete()}catch(e){fail(e)}}else await setAct('V~'+pk,{t:'vote',to:el.dataset.to,pk,o})},
+ tag(el){S.q='#'+el.dataset.t;go('search')},
+ async bm(el){const pk=el.dataset.pk;const sv=S.priv.saved||[];await savePriv({saved:sv.includes(pk)?sv.filter(x=>x!==pk):[pk,...sv].slice(0,300)});toast(sv.includes(pk)?'Removed from Saved':'Saved 🔖')},
  rmfile(el){S.compose.files.splice(Number(el.dataset.i),1);render()},
  async post(){const c=S.compose;const text=val('c-text');
+  let poll=null;if(c.poll){const opts=c.poll.map(o=>o.trim()).filter(Boolean);if(opts.length<2)return toast('A poll needs at least 2 options');if(!text)return toast('Write your question first');poll={opts:opts.slice(0,4)}}
   if(!text&&!c.files.length)return toast('Write something first');
   S.busy=true;render();try{const imgs=[];for(const x of c.files)imgs.push(await upload(x.f));
-   await meCol('posts').add({k:'post',text,imgs,at:Date.now()});clear('c-text');c.files=[];toast('Posted')}catch(e){fail(e)}S.busy=false;render()},
+   await meCol('posts').add({k:'post',text,imgs,...(poll?{poll}:{}),at:Date.now()});clear('c-text');c.files=[];c.poll=null;toast('Posted')}catch(e){fail(e)}S.busy=false;render()},
  editpost(el){S.editing[el.dataset.pk]=1;render();requestAnimationFrame(()=>document.querySelector('[data-k="ed-'+CSS.escape(el.dataset.pk)+'"]')?.focus())},
  canceledit(el){delete S.editing[el.dataset.pk];render()},
  async saveedit(el){const pk=el.dataset.pk;const text=val('ed-'+pk);try{await meCol('posts').doc(postId(pk)).update({text,edited:Date.now()});delete S.editing[pk];toast('Post updated');render()}catch(e){fail(e)}},
@@ -1219,6 +1415,20 @@ const A={
  async copymsg(el){const m=derive().msgBy[el.dataset.mk];S.msgAct=null;render();if(!m?.text)return;
   try{await navigator.clipboard.writeText(m.text)}catch(e){const ta=document.createElement('textarea');ta.value=m.text;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}toast('Copied')},
  newgroup(){groupDialog()},
+ async lovask(el){const u=el.dataset.id;if(!await ask('Ask '+name(u)+' to be lovers? Three special nudges unlock when you both agree. Only the two of you see this.','Ask'))return;if(await saveProfile({lovers:{[u]:Date.now()}}))toast('Asked 💗')},
+ async lovok(el){const u=el.dataset.id;if(await saveProfile({lovers:{[u]:Date.now()}}))toast('You are now lovers 💗')},
+ async lovend(el){const u=el.dataset.id;const mutual=loversMutual(S.me,u);if(!await ask(mutual?'End lovers with '+name(u)+'?':'Cancel your request to '+name(u)+'?',mutual?'End':'Cancel request'))return;await saveProfile({lovers:{[u]:null}})},
+ async lovdecl(el){const u=el.dataset.id;await savePriv({loverDecl:[...(S.priv.loverDecl||[]),u+'@'+(prof(u).lovers||{})[S.me]].slice(-40)});toast('Declined')},
+ chattheme(el){themeDialog(el.dataset.id)},
+ async celebrate(el){const u=el.dataset.id,l=Number(el.dataset.l);try{await meCol('posts').add({k:'lvl',with:u,lvl:l,text:'',imgs:[],at:Date.now()});toast('Shared to the feed 🎉')}catch(e){fail(e)}},
+ async care(el){const u=el.dataset.id,k=el.dataset.k;if(await addAct({t:'care',to:u,k})){const st=petState(derive(),u);toast(CARE[k].e+' '+(st?.pt?.name||'Pet')+' '+({feed:'ate happily!',pet:'loved that!',play:'had fun!'})[k])}},
+ dpet(el){S.draft.petE=el.dataset.v;const i=document.querySelector('[data-pe]');if(i)i.value=el.dataset.v;render()},
+ stktog(el){S.stk=S.stk===el.dataset.id?null:el.dataset.id;S.stkEdit=false;render()},
+ stkedit(){S.stkEdit=!S.stkEdit;render()},
+ async stksend(el){const t=el.dataset.id;const rp=(S.replyMsg||{})[t];if(rp){delete S.replyMsg[t]}S.stk=null;render();await addAct({...msgTarget(t),text:'',stk:el.dataset.u,...(rp?{rp}:{})});markRead(t)},
+ async stkadd(){const[f]=await pick();if(!f)return;try{toast('Adding sticker…');const r=await S.assets.upload(await stickerBlob(f));const url=r.url||('/_blob/'+r.id);
+  const cur=prof(S.me)?.stickers||[];if(await saveProfile({stickers:[...cur,url].slice(-STK_MAX)}))toast('Sticker added ✦')}catch(e){fail(e)}},
+ async stkdel(el){const cur=(prof(S.me)?.stickers||[]).slice();cur.splice(Number(el.dataset.i),1);await saveProfile({stickers:cur})},
  adrand(){const w=['TEA','CAKE','DUCK','STAR','MOON','PEACH','MINT','BEAN','PLUM','HONEY'];const c=w[Math.random()*w.length|0]+'-'+w[Math.random()*w.length|0]+'-'+(10+Math.random()*90|0);const el=document.querySelector('[data-k="ad-code"]');if(el)el.value=c},
  async adcreate(){const code=val('ad-code').toUpperCase().replace(/[^A-Z0-9-]/g,'');const mx=Math.max(1,Math.min(60,Number(val('ad-max'))||1));if(code.length<4)return toast('Use at least 4 letters or numbers',true);
   try{await (window.NEST_RUNTIME||window.claude).admin.createInvite(code,mx);clear('ad-code');toast('Code created');await loadAdmin()}catch(e){toast(e.message||'Could not create the code',true)}},
@@ -1277,7 +1487,7 @@ const A={
   const bad=d.rels.find(r=>r.s&&!r.w);if(bad)return toast('Choose who you are '+relName(bad.s).toLowerCase()+' with');
   const olds=relsOf(S.me);const seen={};const relsNew=d.rels.filter(r=>r.s&&r.w&&!seen[r.w]&&(seen[r.w]=1)).slice(0,REL_MAX).map(r=>{const o=olds.find(x=>x.w===r.w&&x.s===r.s);return{s:r.s,w:r.w,since:/^\d{4}-\d\d-\d\d$/.test(r.since)?r.since:'',at:o?(o.at||Date.now()):Date.now()}});
   const patch={name:d.name.trim().slice(0,40),handle:hd,bio:d.bio.slice(0,300),av:d.av||'',theme:{img:d.img||''},
-   bd:d.bdM&&d.bdD?d.bdM+'-'+d.bdD:'',rels:relsNew,rel:null,nudges:d.nudges.slice(0,NUDGE_SET),
+   bd:d.bdM&&d.bdD?d.bdM+'-'+d.bdD:'',rels:relsNew,rel:null,nudges:d.nudges.slice(0,NUDGE_SET),pet:d.petE?{e:d.petE,sp:(PETS.find(x=>x[1]===d.petE)||[''])[0],name:(d.petName||'').trim().slice(0,24),at:(p.pet&&petEmoji(p.pet)===d.petE)?(p.pet.at||Date.now()):Date.now()}:null,
    song:d.songT.trim()?{t:d.songT.trim().slice(0,80),a:d.songA.trim().slice(0,80)}:null,more:d.more.slice(0,3000),link:linkUrl(d.link)};
   S.busy=true;render();const ok=await saveProfile(patch);S.busy=false;if(ok){toast('Profile saved');S.draft=null;go('u',S.me)}else render()},
 };
@@ -1296,7 +1506,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.target.dataset?.enter){if(e.target.tagName==='TEXTAREA'&&matchMedia('(pointer:coarse)').matches)return;e.preventDefault();A[e.target.dataset.enter]?.(e.target)}
  if(e.key==='Escape'&&S.view==='chat'&&S.vid&&!document.querySelector('.modal,.story-v'))go('chat')});
-document.addEventListener('input',e=>{const el=e.target;if(el.dataset.r!=null&&S.draft&&S.draft.rels[el.dataset.r])S.draft.rels[el.dataset.r][el.dataset.rf]=el.value;if(el.dataset.typing)typing(el.dataset.typing);if(el.dataset.e&&S.draft)S.draft[el.dataset.e]=el.value});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.pe&&S.draft){S.draft.petE=firstEmoji(el.value);render()}if(el.dataset.poll!=null&&S.compose.poll)S.compose.poll[el.dataset.poll]=el.value;if(el.dataset.k==='search-q'){S.q=el.value;render()}if(el.dataset.r!=null&&S.draft&&S.draft.rels[el.dataset.r])S.draft.rels[el.dataset.r][el.dataset.rf]=el.value;if(el.dataset.typing)typing(el.dataset.typing);if(el.dataset.e&&S.draft)S.draft[el.dataset.e]=el.value});
 document.addEventListener('focusin',e=>{const t=e.target.dataset?.typing;if(t)markRead(t)});
 
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
@@ -1307,6 +1517,7 @@ function modal(content){const w=document.createElement('div');w.className='modal
  w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-close]'))close()});document.addEventListener('keydown',k);document.body.append(w);return{w,close}}
 function ask(q,yes){return new Promise(res=>{const m=modal(h`<p style="margin:0 0 18px;font-size:17px">${q}</p><div class="row" style="justify-content:flex-end"><button class="btn gh" data-close>Cancel</button><button class="btn" data-yes>${yes||'Delete'}</button></div>`);
  m.w.querySelector('[data-yes]').onclick=()=>{m.close();res(true)};m.w.addEventListener('click',e=>{if(e.target===m.w||e.target.closest('[data-close]'))res(false)})})}
+const storyPos=p=>{const a=Array.isArray(p.pos)?p.pos:[50,50];const c=v=>Math.max(0,Math.min(100,Number(v)||0)).toFixed(1)+'%';return c(a[0])+' '+c(a[1])};
 function openStory(u0){
  const D=derive();const g={};for(const p of D.stories.slice().reverse())(g[p.by]=g[p.by]||[]).push(p);
  const order=[...(g[S.me]?[S.me]:[]),...Object.keys(g).filter(x=>!isMe(x))];let pi=order.indexOf(u0);if(pi<0)return;
@@ -1324,9 +1535,8 @@ function openStory(u0){
   const views=D.acts.filter(a=>a.t==='sview'&&a.pk===p.pk).map(a=>name(a.by));
   w.classList.remove('paused');left=DUR;focusP=false;
   w.innerHTML=h`<div class="in2"><div class="sbars">${items.map((_,k)=>h`<span class="${k<i?'done':k===i?'run':''}"><i></i></span>`)}</div>
-   <div class="row" style="padding:0 10px 10px">${avatar(u,32)}<b>${name(u)}</b><span style="opacity:.6;font-size:13px">${ago(p.at)}</span><span class="grow"></span>${isMe(u)?h`<button class="btn gh xs" style="color:#fff;border-color:#555" data-x="del">Delete</button>`:''}<button class="btn gh xs" style="color:#fff;border:0;font-size:22px" data-x="close" aria-label="Close">×</button></div>
-   <div class="sstage" data-hold>${img?h`<img src="${img}" alt="" draggable="false">`:h`<div class="stext">${p.text}</div>`}<button class="stap l" data-x="prev" aria-label="Previous"></button><button class="stap r" data-x="next" aria-label="Next"></button></div>
-   ${img&&p.text?h`<div style="padding:12px 16px;text-align:center">${p.text}</div>`:''}
+   <div class="row" style="padding:0 10px 10px">${avatar(u,32)}<b>${name(u)}</b><span style="opacity:.6;font-size:13px">${ago(p.at)}</span>${p.aud==='close'?h`<span class="cfchip">✦ Close friends</span>`:''}<span class="grow"></span>${isMe(u)?h`<button class="btn gh xs" style="color:#fff;border-color:#555" data-x="del">Delete</button>`:''}<button class="btn gh xs" style="color:#fff;border:0;font-size:22px" data-x="close" aria-label="Close">×</button></div>
+   <div class="sstage" data-hold><div class="sframe">${img?h`<img src="${img}" alt="" draggable="false" style="${R('--pos:'+storyPos(p))}">${p.text?h`<div class="scap">${p.text}</div>`:''}`:h`<div class="stext">${p.text}</div>`}</div><button class="stap l" data-x="prev" aria-label="Previous"></button><button class="stap r" data-x="next" aria-label="Next"></button></div>
    ${isMe(u)?h`<div style="padding:10px 16px 16px;text-align:center;font-size:14px;opacity:.8">Seen by ${views.length?views.join(', '):'no one yet'}</div>`
     :S.canWrite?h`<form class="sreply" data-rf><input data-ri maxlength="1000" placeholder="Reply to ${name(u)}…" enterkeyhint="send" autocomplete="off"><button class="btn sm" type="submit">Send</button></form>`:''}</div>`.s;
   run();
@@ -1363,7 +1573,7 @@ function subUser(u){
  S.subs[u].push(S.db.collection('u/'+u+'/acts').orderBy('at','desc').limit(800).onSnapshot(s=>{
   const first=!S.acts[u];S.acts[u]=s.docs.map(d=>({...d.data(),id:d.id,by:u}));
   if(!first&&u!==S.me)for(const ch of s.docChanges()){if(ch.type!=='added')continue;const a={...ch.doc.data(),id:ch.doc.id,by:u};
-   if(a.at>S.bootAt&&Date.now()-a.at<60000){if(a.t==='ndg'&&a.to===S.me)nudgeFx(a);else if(a.t==='gm'&&!(S.view==='chat'&&S.vid==='g:'+a.g)){const g=derive().gset[a.g];if(g)toast((g.name||'Group')+' · '+name(u)+': '+(a.text||'sent a photo'))}else if(a.t==='dm'&&a.to===S.me&&!(S.view==='chat'&&S.vid===u))toast(name(u)+': '+(a.text||'sent a photo'));
+   if(a.at>S.bootAt&&Date.now()-a.at<60000){if(a.t==='ndg'&&a.to===S.me)nudgeFx(a);else if(a.t==='gm'&&!(S.view==='chat'&&S.vid==='g:'+a.g)){const g=derive().gset[a.g];if(g)toast((g.name||'Group')+' · '+name(u)+': '+(a.text||(a.stk?'sent a sticker':'sent a photo')))}else if(a.t==='dm'&&a.to===S.me&&!(S.view==='chat'&&S.vid===u))toast(name(u)+': '+(a.text||(a.stk?'sent a sticker':'sent a photo')));
     else if((a.t==='like'&&a.to===S.me)||(a.t==='cm'&&(a.to===S.me||a.reTo===S.me)))toast(notifText(a))}}
   bump()},onErr));
 }
@@ -1374,17 +1584,18 @@ async function boot(){
  const timer=setTimeout(()=>{S.slow=true;if(!S.ready){S.err="Can't reach the database yet. Please wait a moment.";render()}},10000);
  const [db,user]=await Promise.all([use('db'),use('user')].map(p=>p.catch(()=>null)));
  if(!db||!user){clearTimeout(timer);S.err='Please sign in to enter.';render();return}
- S.db=db;S.user=user;S.me=await user.id();
+ S.db=db;S.user=user;S.acct=await user.id();S.me=S.acct;try{const c=localStorage.getItem('parlour-char-'+S.acct);if(c&&(c===S.acct||c.startsWith(S.acct+'.')))S.me=c}catch(e){}
  try{S.isAdmin=!!(RT.admin&&await RT.admin.isAdmin())}catch(e){S.isAdmin=false}
  if(!S.me){clearTimeout(timer);S.err="Couldn't identify you. Please sign in again.";render();return}
  try{const cw=await user.can('data.write');if(cw===false){S.canWrite=false;S.canWriteKnown=true}else if(cw===true)S.canWriteKnown=true}catch(e){}
  use('assets').then(a=>{S.assets=a;render()}).catch(()=>{});
  use('room').then(r=>{if(!r)return;S.room=r;presence();r.onPeers(c=>{const o={};for(const p of c.peers){const uid=p.by||p.presence?.uid;if(uid)o[p.peer]={...p.presence,uid}}S.online=o;render()},()=>{})}).catch(()=>{});
- try{const ps=await db.doc('data/users/'+S.me+'/state').get();if(ps.exists)S.priv={...ps.data()}}catch(e){}
+ await loadPriv();
  S.uSub=db.collection('u').limit(60).onSnapshot(s=>{
   clearTimeout(timer);S.slow=false;const seen={};
   for(const d of s.docs){seen[d.id]=1;S.profiles[d.id]={...d.data()};subUser(d.id)}
   for(const u in S.profiles)if(!seen[u]){delete S.profiles[u];(S.subs[u]||[]).forEach(f=>f());delete S.subs[u];delete S.posts[u];delete S.acts[u];delete S.groups[u]}
+  if(S.me!==S.acct&&!S.profiles[S.me]&&!S.creatingChar){S.me=S.acct;loadPriv()}
   S.ready=true;bump()},e=>{clearTimeout(timer);S.err="Couldn't load ("+(e.code||'error')+')';S.ready=false;render()});
  const hv=location.hash.slice(1);if(ROUTES.includes(hv))S.view=hv;
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view==='chat'&&S.vid)markRead(S.vid)});
@@ -1404,7 +1615,7 @@ const TH={
 'Your note':'โน้ตของคุณ','+ Note':'+ โน้ต','Notes':'โน้ต','Share a thought…':'แชร์ความคิด…','Friends see it above your picture in Chats for 24 hours.':'เพื่อนจะเห็นเหนือรูปคุณในหน้าแชทเป็นเวลา 24 ชั่วโมง','Delete note':'ลบโน้ต',
 'Say hello':'ทักทายเลย','No messages yet. Say hello.':'ยังไม่มีข้อความ ทักทายกันเลย','Message…':'ข้อความ…','Edit message…':'แก้ไขข้อความ…','Editing message':'กำลังแก้ไขข้อความ','Send a photo':'ส่งรูป','Send a nudge':'ส่งการสะกิด',
 'Replied to your story':'ตอบกลับสตอรี่ของคุณ','Replied to their story':'ตอบกลับสตอรี่ของเขา','Replied to a story':'ตอบกลับสตอรี่','Photo':'รูปภาพ','Message unavailable':'ข้อความนี้ไม่มีแล้ว',
-'Group settings':'ตั้งค่ากลุ่ม','+ Add relationship':'+ เพิ่มความสัมพันธ์','Remove':'ลบ','your username':'ชื่อผู้ใช้ของคุณ','choose a username':'ตั้งชื่อผู้ใช้',"Letters, numbers, dots and underscores. 3–20 characters. You'll use it to sign in.":'ตัวอักษร ตัวเลข จุด ขีดล่าง 3–20 ตัว ใช้สำหรับเข้าสู่ระบบ',"Ask the site owner to reset your password. They'll send you a temporary one, and you can change it in Edit profile.":'ทักเจ้าของเว็บให้รีเซ็ตรหัสผ่าน จะได้รหัสชั่วคราวมา แล้วไปเปลี่ยนเองได้ที่แก้ไขโปรไฟล์',"Next you'll choose the name people see.":'ขั้นต่อไปจะให้ตั้งชื่อที่คนอื่นเห็น','Name people see':'ชื่อที่คนอื่นเห็น',"(used to sign in, can't be changed)":'(ใช้เข้าสู่ระบบ เปลี่ยนไม่ได้)','New password':'รหัสผ่านใหม่','Type it again':'พิมพ์อีกครั้ง','Change password':'เปลี่ยนรหัสผ่าน','Password changed':'เปลี่ยนรหัสผ่านแล้ว',"The two passwords don't match":'รหัสผ่านสองช่องไม่ตรงกัน','Reset password':'รีเซ็ตรหัสผ่าน','Temporary password':'รหัสผ่านชั่วคราว','Copy message':'คัดลอกข้อความ','Reset':'รีเซ็ต','Please enter your username':'กรุณาใส่ชื่อผู้ใช้','Wrong username or password':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','That username is taken':'ชื่อผู้ใช้นี้มีคนใช้แล้ว',"If someone forgets their password, tap Reset password. You'll get a temporary password to send them; they can change it in Edit profile.":'ถ้าเพื่อนลืมรหัสผ่าน กดรีเซ็ตรหัสผ่าน จะได้รหัสชั่วคราวไว้ส่งให้เพื่อน แล้วเพื่อนไปเปลี่ยนเองได้ที่แก้ไขโปรไฟล์','Admin':'แอดมิน','Open Admin':'เปิดหน้าแอดมิน','Invite codes':'รหัสเชิญ','Make a code, then send it with the link. Each code works for the number of sign-ups you choose.':'สร้างรหัส แล้วส่งให้เพื่อนพร้อมลิงก์ แต่ละรหัสใช้สมัครได้ตามจำนวนครั้งที่ตั้งไว้','Code':'รหัส','Sign-ups':'จำนวนครั้ง','Random':'สุ่ม','Copy invite':'คัดลอกคำเชิญ','No codes yet.':'ยังไม่มีรหัส','If someone forgets their password, send them a reset link. It goes to the email they signed up with.':'ถ้าเพื่อนลืมรหัสผ่าน กดส่งลิงก์ตั้งรหัสใหม่ ลิงก์จะไปที่อีเมลที่เขาใช้สมัคร','Send reset link':'ส่งลิงก์ตั้งรหัสใหม่','Loading…':'กำลังโหลด…','Code created':'สร้างรหัสแล้ว','Code deleted':'ลบรหัสแล้ว','Reset link sent':'ส่งลิงก์แล้ว','Invite copied. Paste it to your friend.':'คัดลอกคำเชิญแล้ว วางส่งให้เพื่อนได้เลย','Use at least 4 letters or numbers':'ใช้ตัวอักษรหรือตัวเลขอย่างน้อย 4 ตัว','This page is for the site owner.':'หน้านี้สำหรับเจ้าของเว็บเท่านั้น','(no profile yet)':'(ยังไม่ตั้งโปรไฟล์)','Group photo':'รูปกลุ่ม','Group name':'ชื่อกลุ่ม','e.g. The Sunday Club':'เช่น ชมรมวันอาทิตย์','Members':'สมาชิก','Create group':'สร้างกลุ่ม','Leave group':'ออกจากกลุ่ม','Delete group':'ลบกลุ่ม','You':'คุณ',
+'Group settings':'ตั้งค่ากลุ่ม','💗 Lovers only':'💗 เฉพาะคนรัก','You both have to agree to be lovers':'ต้องยินยอมเป็นคนรักกันทั้งคู่ก่อน','Stars':'ดาว','💗 Lovers':'💗 คนรัก','💗 Asked':'💗 ขอแล้ว','💗 Accept':'💗 ตอบรับ','Ask to be lovers':'ขอเป็นคนรัก','Accept':'ตอบรับ','Ask':'ขอ','End':'เลิก','Cancel request':'ยกเลิกคำขอ','Asked 💗':'ส่งคำขอแล้ว 💗','You are now lovers 💗':'เป็นคนรักกันแล้ว 💗','If you both agree, three lovers-only nudges unlock between you. Nobody else sees this.':'ถ้ายินยอมกันทั้งคู่ จะปลดล็อกสะกิดพิเศษ 3 แบบ คนอื่นไม่เห็นเรื่องนี้','Best pals':'คู่หูคนสนิท','🎉 Share':'🎉 แชร์','Shared to the feed 🎉':'แชร์ลงฟีดแล้ว 🎉','Close friends only':'เฉพาะเพื่อนสนิท','Only people at Confidant or closer will see it.':'เฉพาะคนที่สนิทระดับ Confidant ขึ้นไปจะเห็น','✦ Close friends':'✦ เพื่อนสนิท','Chat theme':'ธีมแชท','Chat theme updated':'เปลี่ยนธีมแชทแล้ว','Default':'ค่าเริ่มต้น','Sky':'ฟ้า','Apple':'แอปเปิล','Bubblegum':'บับเบิลกัม','Stardust':'ละอองดาว','Night':'กลางคืน','Chat streak':'สตรีคแชท','Hug':'กอด','Letter':'จดหมาย','Wish':'ดาวตก','Any emoji':'อีโมจิอะไรก็ได้','Type or paste one, e.g. 🦄 🐙 🦖':'พิมพ์หรือวางอีโมจิ เช่น 🦄 🐙 🦖','Quick picks':'เลือกเร็ว','Stickers':'สติกเกอร์','Edit mine':'แก้ของฉัน','Done':'เสร็จ','Add a sticker':'เพิ่มสติกเกอร์','No stickers yet. Tap ＋ to add a PNG or GIF. Everyone in the club can use them.':'ยังไม่มีสติกเกอร์ กด ＋ เพื่อเพิ่ม PNG หรือ GIF ทุกคนในคลับใช้ได้','Sticker':'สติกเกอร์','Adding sticker…':'กำลังเพิ่มสติกเกอร์…','Sticker added ✦':'เพิ่มสติกเกอร์แล้ว ✦','Pet':'สัตว์เลี้ยง','No pet':'ไม่เลี้ยง',"Pet's name":'ชื่อสัตว์เลี้ยง','Adopt a pet for your profile. Friends can feed, pet and play with it; it gets hungry and lonely if nobody visits.':'รับเลี้ยงสัตว์ไว้บนโปรไฟล์ เพื่อนมาให้อาหาร ลูบหัว และเล่นด้วยได้ ถ้าไม่มีใครมาหาจะหิวและเหงา','Full':'อิ่ม','Happy':'สุข','pip pip! ✦':'ปิ๊บ ปิ๊บ! ✦','hi hi':'หวัดดี','so hungry…':'หิวจัง…','play with me?':'เล่นด้วยกันหน่อย?','Chick':'ลูกเจี๊ยบ','Cat':'แมว','Puppy':'ลูกหมา','Bunny':'กระต่าย','Hamster':'แฮมสเตอร์','Fox':'จิ้งจอก','Frog':'กบ','Dragon':'มังกร','🍙 Feed':'🍙 ให้อาหาร','🤚 Pet':'🤚 ลูบหัว','🎾 Play':'🎾 เล่นด้วย','Install parlour: tap':'ติดตั้ง parlour: แตะ','then':'แล้วเลือก','Add to Home Screen':'เพิ่มไปยังหน้าจอโฮม','. It opens full screen like an app.':' จะเปิดเต็มจอเหมือนแอป','Search':'ค้นหา','People, posts or #tags':'คน โพสต์ หรือ #แท็ก','Popular tags':'แท็กยอดนิยม','Type a name, a word or a #tag.':'พิมพ์ชื่อ คำ หรือ #แท็ก','Saved':'ที่บันทึกไว้','🔖 Saved':'🔖 บันทึกแล้ว','Saved 🔖':'บันทึกแล้ว 🔖','Removed from Saved':'เอาออกจากที่บันทึกแล้ว','Tap 🔖 on any post to keep it here.':'กด 🔖 ที่โพสต์ไหนก็ได้เพื่อเก็บไว้ที่นี่','Add a poll':'เพิ่มโพล','+ Add option':'+ เพิ่มตัวเลือก','Remove poll':'เอาโพลออก','A poll needs at least 2 options':'โพลต้องมีอย่างน้อย 2 ตัวเลือก','Write your question first':'เขียนคำถามก่อนนะ','Remove option':'ลบตัวเลือก','Your characters':'ตัวละครของคุณ','Each character has its own profile, posts and chats. You sign in once with the same username and password.':'แต่ละตัวมีโปรไฟล์ โพสต์ และแชทของตัวเอง ล็อกอินครั้งเดียวด้วยชื่อผู้ใช้และรหัสผ่านเดิม','✓ Using':'✓ ใช้อยู่','⇄ Characters':'⇄ ตัวละคร','New character':'ตัวละครใหม่','Give your new character a name and their own @username.':'ตั้งชื่อและ @ชื่อผู้ใช้ของตัวละครใหม่','Create character':'สร้างตัวละคร','Character created ✦':'สร้างตัวละครแล้ว ✦','Choose photo':'เลือกรูป','Stories are 9:16. Drag the photo to choose which part shows.':'สตอรี่เป็นขนาด 9:16 ลากรูปเพื่อเลือกส่วนที่จะโชว์','+ Add relationship':'+ เพิ่มความสัมพันธ์','Remove':'ลบ','your username':'ชื่อผู้ใช้ของคุณ','choose a username':'ตั้งชื่อผู้ใช้',"Letters, numbers, dots and underscores. 3–20 characters. You'll use it to sign in.":'ตัวอักษร ตัวเลข จุด ขีดล่าง 3–20 ตัว ใช้สำหรับเข้าสู่ระบบ',"Ask the site owner to reset your password. They'll send you a temporary one, and you can change it in Edit profile.":'ทักเจ้าของเว็บให้รีเซ็ตรหัสผ่าน จะได้รหัสชั่วคราวมา แล้วไปเปลี่ยนเองได้ที่แก้ไขโปรไฟล์',"Next you'll choose the name people see.":'ขั้นต่อไปจะให้ตั้งชื่อที่คนอื่นเห็น','Name people see':'ชื่อที่คนอื่นเห็น',"(used to sign in, can't be changed)":'(ใช้เข้าสู่ระบบ เปลี่ยนไม่ได้)','New password':'รหัสผ่านใหม่','Type it again':'พิมพ์อีกครั้ง','Change password':'เปลี่ยนรหัสผ่าน','Password changed':'เปลี่ยนรหัสผ่านแล้ว',"The two passwords don't match":'รหัสผ่านสองช่องไม่ตรงกัน','Reset password':'รีเซ็ตรหัสผ่าน','Temporary password':'รหัสผ่านชั่วคราว','Copy message':'คัดลอกข้อความ','Reset':'รีเซ็ต','Please enter your username':'กรุณาใส่ชื่อผู้ใช้','Wrong username or password':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','That username is taken':'ชื่อผู้ใช้นี้มีคนใช้แล้ว',"If someone forgets their password, tap Reset password. You'll get a temporary password to send them; they can change it in Edit profile.":'ถ้าเพื่อนลืมรหัสผ่าน กดรีเซ็ตรหัสผ่าน จะได้รหัสชั่วคราวไว้ส่งให้เพื่อน แล้วเพื่อนไปเปลี่ยนเองได้ที่แก้ไขโปรไฟล์','Admin':'แอดมิน','Open Admin':'เปิดหน้าแอดมิน','Invite codes':'รหัสเชิญ','Make a code, then send it with the link. Each code works for the number of sign-ups you choose.':'สร้างรหัส แล้วส่งให้เพื่อนพร้อมลิงก์ แต่ละรหัสใช้สมัครได้ตามจำนวนครั้งที่ตั้งไว้','Code':'รหัส','Sign-ups':'จำนวนครั้ง','Random':'สุ่ม','Copy invite':'คัดลอกคำเชิญ','No codes yet.':'ยังไม่มีรหัส','If someone forgets their password, send them a reset link. It goes to the email they signed up with.':'ถ้าเพื่อนลืมรหัสผ่าน กดส่งลิงก์ตั้งรหัสใหม่ ลิงก์จะไปที่อีเมลที่เขาใช้สมัคร','Send reset link':'ส่งลิงก์ตั้งรหัสใหม่','Loading…':'กำลังโหลด…','Code created':'สร้างรหัสแล้ว','Code deleted':'ลบรหัสแล้ว','Reset link sent':'ส่งลิงก์แล้ว','Invite copied. Paste it to your friend.':'คัดลอกคำเชิญแล้ว วางส่งให้เพื่อนได้เลย','Use at least 4 letters or numbers':'ใช้ตัวอักษรหรือตัวเลขอย่างน้อย 4 ตัว','This page is for the site owner.':'หน้านี้สำหรับเจ้าของเว็บเท่านั้น','(no profile yet)':'(ยังไม่ตั้งโปรไฟล์)','Group photo':'รูปกลุ่ม','Group name':'ชื่อกลุ่ม','e.g. The Sunday Club':'เช่น ชมรมวันอาทิตย์','Members':'สมาชิก','Create group':'สร้างกลุ่ม','Leave group':'ออกจากกลุ่ม','Delete group':'ลบกลุ่ม','You':'คุณ',
 'No one to chat with yet.':'ยังไม่มีใครให้คุย','Nothing new yet.':'ยังไม่มีอะไรใหม่','Send wishes':'ส่งคำอวยพร',
 'No friends here yet. Send them the link to join.':'ยังไม่มีเพื่อน ส่งลิงก์ชวนมาเลย','Acquaintance':'คนรู้จัก','Companion':'เพื่อนร่วมทาง','Confidant':'คนสนิท','Kindred spirit':'เพื่อนรู้ใจ','Inseparable':'ตัวติดกัน',
 '🎂 Birthday':'🎂 วันเกิด','Birthday':'วันเกิด','Open Docs ↗':'เปิด Docs ↗',
@@ -1440,7 +1651,7 @@ const TH={
 };
 const TH_LV={'Acquaintance':'คนรู้จัก','Companion':'เพื่อนร่วมทาง','Confidant':'คนสนิท','Kindred spirit':'เพื่อนรู้ใจ','Inseparable':'ตัวติดกัน'};
 const TH_REL={'in a relationship':'มีแฟนแล้ว','engaged':'หมั้นแล้ว','married':'แต่งงานแล้ว',"it's complicated":'ซับซ้อน'};
-const TH_N={poke:['จิ้ม','จิ้มคุณ จึ้ก ..จึ้กจึ้กจึ้ก!'],chicken:['ไก่','ส่งไก่มาให้ กุ๊กๆ กุ๊กกุ๊ก!'],bell:['กริ่ง','กดกริ่งเรียกคุณ ดิ๊งด่อง!'],knock:['เคาะประตู','เคาะประตู ก๊อก ก๊อก ก๊อก!'],
+const TH_N={hug:['กอด','ขอกอดหน่อยน้า'],letter:['จดหมาย','แอบส่งจดหมายมาบอกคิดถึง'],star:['ดาว','กระซิบบอกคุณว่าคืนนี้มีดาว เป็นล้านดวง แต่ใจฉันมีเธอ… แค่เพียงดวงเดียว'],poke:['จิ้ม','จิ้มคุณ จึ้ก ..จึ้กจึ้กจึ้ก!'],chicken:['ไก่','ส่งไก่มาให้ กุ๊กๆ กุ๊กกุ๊ก!'],bell:['กริ่ง','กดกริ่งเรียกคุณ ดิ๊งด่อง!'],knock:['เคาะประตู','เคาะประตู ก๊อก ก๊อก ก๊อก!'],
  glove:['ตบถุงมือ','ท้าคุณตี มาดวลกัน!!'],duck:['เป็ดยาง','ส่งเป็ดยางมาให้ ก้าบบบ ก้าบบ'],mosq:['ยุง','ปล่อยยุงข้างหูคุณ หึ่งงงง หึ่งงงง'],
 snail:['หอยทาก','คิดว่าคุณตอบช้าเหมือนหอยทาก'],alarm:['นาฬิกาปลุก','ตื่นนนน!!!!!!!'],
  summon:['อัญเชิญ','จุดธูปอัญเชิญคุณอยู่'],stare:['จ้อง','กำลังจ้องคุณ'],hi:['ฮัลโหล?','ฮัลโหล? ฮัลโหลล?? อยู่มั้ยยย??? ฮั๊ลโหล๊???']};
@@ -1463,6 +1674,10 @@ const THR=[
  [/^Used (\d+) of (\d+)( · full)?$/,(m,a,b,f)=>'ใช้แล้ว '+a+' จาก '+b+(f?' · เต็มแล้ว':'')],[/^Delete code (.+)\?$/,'ลบรหัส $1?'],[/^Send a password reset link to (.+)\?$/,'ส่งลิงก์ตั้งรหัสใหม่ไปที่ $1?'],[/^(.+) · code (.+) · (.+)$/,'$1 · รหัส $2 · $3'],
  [/^Reset the password for @(.+)\? Their old password will stop working\.$/,'รีเซ็ตรหัสผ่านของ @$1? รหัสเดิมจะใช้ไม่ได้อีก'],[/^Send this to @(.+)\. It works right away\.$/,'ส่งให้ @$1 ใช้ได้ทันที'],[/^@(\S+) · code (.+) · (.+)$/,'@$1 · รหัส $2 · $3'],
  [/^Relationships: you plus up to (\d+) people\. Each person is asked to confirm; once they do, it's posted on the feed and shown under both bios\.$/,'ความสัมพันธ์: คุณ + ได้อีกสูงสุด $1 คน แต่ละคนจะได้รับคำขอให้ยืนยัน พอยืนยันแล้วจะขึ้นโพสต์ในฟีดและแสดงใต้ไบโอของทั้งคู่'],[/^You can show up to (\d+) people\. Remove one in Edit profile first\.$/,'แสดงได้สูงสุด $1 คน ลบออกก่อน 1 คนในแก้ไขโปรไฟล์'],
+ [/^(.+) mentioned you: “(.*)”$/s,'$1 พูดถึงคุณ: “$2”'],[/^(\d+) votes?( · tap your choice again to undo)?$/,(m,n,u)=>n+' โหวต'+(u?' · แตะตัวเลือกเดิมเพื่อยกเลิก':'')],[/^Option (\d)$/,'ตัวเลือก $1'],[/^Nothing found for “(.*)”\.$/,'ไม่พบ “$1”'],[/^\+ New character \((\d)\/(\d)\)$/,'+ ตัวละครใหม่ ($1/$2)'],
+ [/^Lv (\d+) · (.+)$/,(m,n,sp)=>'Lv '+n+' · '+(TH[sp]||sp)],[/^Again in (\d+) min$/,'อีก $1 นาที'],[/^Last (fed|petted|played with|visited) by (.+) · (.+)$/,(m,v,b,t)=>({fed:'ให้อาหารล่าสุด',petted:'ลูบหัวล่าสุด','played with':'เล่นด้วยล่าสุด',visited:'มาหาล่าสุด'})[v]+'โดย '+(b==='you'?'คุณ':b)+' · '+t],[/^(.+) (ate happily!|loved that!|had fun!)$/,(m,n,x)=>n+' '+({'ate happily!':'กินอย่างมีความสุข!','loved that!':'ชอบมาก!','had fun!':'สนุกมาก!'})[x]],[/^(\S+) (.+) (fed|petted|played with) (.+)$/,(m,e,b,v,n)=>e+' '+b+' '+({fed:'ให้อาหาร',petted:'ลูบหัว','played with':'เล่นกับ'})[v]+' '+n],
+ [/^✦ You and (.+) are now (.+)$/,(m,n,l)=>'✦ คุณกับ '+n+' เป็น'+({acquaintances:'คนรู้จัก',companions:'เพื่อนร่วมทาง',confidants:'คนสนิท','kindred spirits':'เพื่อนรู้ใจ',inseparable:'คู่ตัวติดกัน'}[l]||l)+'กันแล้ว'],[/^(.+) & (.+) are now (.+)$/,(m,a,b,l)=>a+' & '+b+' เป็น'+({companions:'เพื่อนร่วมทาง',confidants:'คนสนิท','kindred spirits':'เพื่อนรู้ใจ',inseparable:'คู่ตัวติดกัน'}[l]||l)+'กันแล้ว ✦'],[/^Unlocked by closeness with (.+)$/,'ปลดล็อกจากความสนิทกับ $1'],[/^Reach (.+)$/,(m,l)=>'ถึงระดับ '+(TH[l]||l)],[/^Pick a look for your chat with (.+)\. You both see it\.$/,'เลือกธีมห้องแชทกับ $1 ทั้งคู่จะเห็นเหมือนกัน'],[/^Reach Kindred spirit with (.+) to unlock chat themes \((\d+) pts to go\)\.$/,'สนิทกับ $1 ถึงระดับเพื่อนรู้ใจเพื่อปลดล็อกธีมแชท (อีก $2 แต้ม)'],
+ [/^wants to be lovers 💗$/,'อยากเป็นคนรักกับคุณ 💗'],[/^Ask (.+) to be lovers\? Three special nudges unlock when you both agree\. Only the two of you see this\.$/,'ขอ $1 เป็นคนรัก? ถ้ายินยอมกันทั้งคู่จะปลดล็อกสะกิดพิเศษ 3 แบบ เห็นกันแค่สองคน'],[/^End lovers with (.+)\?$/,'เลิกเป็นคนรักกับ $1?'],[/^Cancel your request to (.+)\?$/,'ยกเลิกคำขอที่ส่งให้ $1?'],
  [/^Choose who you are (.+) with$/,'เลือกคนที่คุณ$1ด้วย'],[/^(.+) Sent to (.+)$/,'$1 ส่งให้ $2 แล้ว'],[/^Welcome, (.+)$/,'ยินดีต้อนรับ $1'],
 ];
 for(const n of NUDGES){const t=TH_N[n.id];if(!t)continue;TH[n.l]=t[0];THR.push([new RegExp('^(.*?)'+reEsc(n.m)+'$','s'),'$1'+t[1]]);THR.push([new RegExp('^“…'+reEsc(n.m)+'”$'),'“…'+t[1]+'”']);THR.push([new RegExp('^“(.+) '+reEsc(n.m)+'”$'),'“$1 '+t[1]+'”'])}
@@ -1480,8 +1695,23 @@ function tr(root){if(LANG()!=='th'||!root)return;
 new MutationObserver(ms=>{if(LANG()!=='th')return;for(const m of ms){if(m.type==='characterData')tr(m.target);else m.addedNodes.forEach(tr)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 document.documentElement.lang=LANG();
 
+async function loadPriv(){S.priv={};try{const ps=await S.db.doc('data/users/'+S.me+'/state').get();if(ps.exists)S.priv={...ps.data()}}catch(e){}render()}
+const CHAR_MAX=5;
+const myChars=()=>Object.keys(S.profiles).filter(u=>u===S.acct||u.startsWith(S.acct+'.')).sort((a,b)=>(S.profiles[a].at||0)-(S.profiles[b].at||0));
+function switchChar(id){if(id===S.me)return;S.me=id;S.creatingChar=false;try{localStorage.setItem('parlour-char-'+S.acct,id)}catch(e){}
+ Object.assign(S,{priv:{},msgAct:null,replyMsg:{},editMsg:null,draft:null,hist:[],openCm:{},replyTo:{},editing:{},ptab:{}});S.dver=-1;S.ver++;lastView='';loadPriv();presence();go('feed')}
+function charDialog(){
+ const D=derive();const cs=myChars();
+ const unread=c=>D.acts.filter(a=>a.t==='dm'&&a.to===c&&a.by!==c&&a.at>((prof(c)?.rd||{})[a.by]||0)).length;
+ const m=modal(h`<h2 style="margin-bottom:4px">Your characters</h2><div class="xs mu" style="margin-bottom:12px">Each character has its own profile, posts and chats. You sign in once with the same username and password.</div>
+  <div class="list" style="margin-bottom:12px">${cs.map(c=>{const n=isMe(c)?0:unread(c);return h`<button class="lrow" data-sw="${c}">${avatar(c,44)}<span class="grow" style="min-width:0"><b class="ell" style="display:block">${name(c)}</b><span class="handle">${handle(c)}</span></span>${isMe(c)?h`<span class="xs" style="color:var(--ac2)">✓ Using</span>`:n?h`<span class="badge">${n}</span>`:''}</button>`})}</div>
+  <div class="row" style="justify-content:flex-end">${cs.length<CHAR_MAX&&S.canWrite?h`<button class="btn gh" data-new>+ New character (${cs.length}/${CHAR_MAX})</button>`:''}<button class="btn gh" data-close>Close</button></div>`);
+ m.w.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{m.close();switchChar(b.dataset.sw)});
+ m.w.querySelector('[data-new]')?.addEventListener('click',()=>{m.close();const used=cs.map(c=>c===S.acct?1:Number(c.split('.').pop())||0);let n=2;while(used.includes(n))n++;
+  S.prevChar=S.me;S.creatingChar=true;S.me=S.acct+'.'+n;S.priv={};S.dver=-1;S.ver++;lastView='';render()});
+}
 function teardown(){for(const u in S.subs)(S.subs[u]||[]).forEach(f=>{try{f()}catch(e){}});try{S.uSub&&S.uSub()}catch(e){}
- Object.assign(S,{isAdmin:false,adm:null,admLoading:false,subs:{},profiles:{},posts:{},acts:{},groups:{},priv:{},online:{},me:null,ready:false,view:'feed',vid:null,hist:[],draft:null,msgAct:null,replyMsg:{},editMsg:null,uSub:null,dver:-1,bootAt:Date.now()});S.ver++;lastView='';try{history.replaceState(null,'','#feed')}catch(e){}}
+ Object.assign(S,{acct:null,creatingChar:false,isAdmin:false,adm:null,admLoading:false,subs:{},profiles:{},posts:{},acts:{},groups:{},priv:{},online:{},me:null,ready:false,view:'feed',vid:null,hist:[],draft:null,msgAct:null,replyMsg:{},editMsg:null,uSub:null,dver:-1,bootAt:Date.now()});S.ver++;lastView='';try{history.replaceState(null,'','#feed')}catch(e){}}
 function afterAuth(){teardown();S.auth=null;S.busy=false;boot()}
 boot();
 }
