@@ -269,10 +269,11 @@ select.in{appearance:auto}
 .ph2{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 20px;margin-top:-56px;position:relative;z-index:1}
 .ph2>.av{border:4px solid var(--sf)!important;flex:none;box-shadow:0 2px 0 rgba(0,0,0,.08)}
 .pact{display:flex;gap:6px;justify-content:flex-end;align-items:center;flex-wrap:nowrap;padding-bottom:6px}
-.pact .btn{min-height:40px;padding:6px 14px;font-size:14.5px}.pact .btn.ico,.pact .lov{width:40px;padding:0}.pact .btn.ico svg{width:18px;height:18px}
+.pact .btn{min-height:40px;padding:6px 14px;font-size:14.5px}.pact .btn.ico{width:40px;padding:0}.pact .lov{min-width:40px;padding:0 10px;white-space:nowrap}.pact .btn.ico svg{width:18px;height:18px}
 .pinfo .rel{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 5px;align-self:flex-start;border:1.5px solid var(--ln);border-radius:14px;padding:3px 12px;background:var(--sf2);font-size:14px;max-width:100%}
 .pid{padding:10px 20px 0}.pid .pname{margin:0}
-@media(max-width:600px){.ph2{padding:0 14px;margin-top:-46px}.ph2>.av{width:92px!important;height:92px!important}.pid{padding:8px 14px 0}}
+@media(max-width:600px){.ph2{padding:0 14px;margin-top:-46px}.ph2>.av{width:92px!important;height:92px!important}.pid{padding:8px 14px 0}
+.pbtns{display:flex;gap:10px;padding:12px 14px 0}.pbtns .btn{flex:1;min-height:42px}}
 .pals{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pal1{display:inline-flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;color:var(--ink)}
 .nb.locked{opacity:.55}
 .pinned{font:400 17px var(--fp,monospace);color:var(--ac2,var(--ac));margin:-6px 0 2px;letter-spacing:.04em}
@@ -938,7 +939,7 @@ function derive(){
  const castOf=pk=>{const p=scSet[pk];if(!p)return[];const o=[p.by,...(p.cast||[])];for(const a of turns[pk]||[])if(!o.includes(a.by))o.push(a.by);return o.filter(u=>pinfo(u))};
  const unRp={};for(const p of scenes){if(!castOf(p.pk).includes(me))continue;const n=(turns[p.pk]||[]).filter(a=>a.by!==me&&a.at>(rd['rp:'+p.pk]||0)).length;if(n)unRp[p.pk]=n}
  const msgBy={};for(const m of dms)msgBy[m.by+'~'+m.id]=m;for(const m of gms)msgBy[m.by+'~'+m.id]=m;
- S.D={folReq,scenes,scSet,turns,castOf,unRp,unRpTotal:Object.values(unRp).reduce((a,b)=>a+b,0),acts,posts,likes,cms,rx,votes,pairOf,notifs,unNotif:unNotif+relReq.length+loverReq.length+folReq.length,loverReq,dms,unDm,unG,groups,gset,gms,msgBy,cl,relMutual,relReq,unDmTotal:Object.values(unDm).reduce((a,b)=>a+b,0)+Object.values(unG).reduce((a,b)=>a+b,0),stories,
+ S.D={folReq,scenes,scSet,turns,castOf,unRp,unRpTotal:Object.values(unRp).reduce((a,b)=>a+b,0),acts,posts,likes,cms,rx,votes,pairOf,notifs,unNotif:unNotif+relReq.length+loverReq.length,loverReq,dms,unDm,unG,groups,gset,gms,msgBy,cl,relMutual,relReq,unDmTotal:Object.values(unDm).reduce((a,b)=>a+b,0)+Object.values(unG).reduce((a,b)=>a+b,0),stories,
   postsOf:u=>posts.filter(p=>p.by===u&&p.k!=='story'),seen:pk=>acts.some(a=>a.t==='sview'&&a.by===me&&a.pk===pk)};
  S.dver=S.ver;return S.D;
 }
@@ -1000,7 +1001,7 @@ function shell(body){
  if(!S.ready||!prof(S.me))return h`<header class="top"><div class="top-in">${brand}${pal}</div></header><main><div class="wrapc" style="max-width:520px">${body}</div></main>`;
  const D=derive();const v=S.view;const meOn=(v==='u'&&S.vid===S.me)||v==='edit';
  const tab=(id,lab,ic,n,on)=>{const act=on??(v===id);return h`<button class="${act?'on':''}" data-a="go" data-v="${id}" ${id==='u'?R('data-id="'+esc(S.me)+'"'):''} ${act?R('aria-current="page"'):''}>${svg(ic)}${lab}${n?h`<span class="badge">${n}</span>`:''}</button>`};
- const navs=h`${tab('feed','Feed','home',0,v==='feed'||v==='post')}${tab('friends','Friends','users')}${tab('chat','Chats','chat',D.unDmTotal+D.unRpTotal,v==='chat'||v==='rp')}${tab('notifications','Notifications','bell',D.unNotif)}${tab('u',(myChars().length>1?name(S.me).split(' ')[0]:'Me'),'me',0,meOn)}`;
+ const navs=h`${tab('feed','Feed','home',0,v==='feed'||v==='post')}${tab('friends','Friends','users',D.folReq.length)}${tab('chat','Chats','chat',D.unDmTotal+D.unRpTotal,v==='chat'||v==='rp')}${tab('notifications','Notifications','bell',D.unNotif)}${tab('u',(myChars().length>1?name(S.me).split(' ')[0]:'Me'),'me',0,meOn)}`;
  const a2hs=!window.NEST_DEMO&&!S.hideA2hs&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&(()=>{try{return!localStorage.getItem('parlour-a2hs')}catch(e){return true}})();
  const RTp=(window.NEST_RUNTIME||window.claude)?.push;if(RTp&&S.pushSt==null&&!S.pushChecking&&prof(S.me)){S.pushChecking=1;RTp.status().then(v=>{S.pushSt=v;S.pushChecking=0;render()})}
  const pushHint=RTp&&S.pushSt==='off'&&!S.hidePush&&v==='feed'&&(()=>{try{return!localStorage.getItem('parlour-push-hint')}catch(e){return true}})();
@@ -1188,7 +1189,7 @@ function findBox(D){if(!S.linksOn)return'';const sent=S.links.filter(l=>!l.ok&&l
   ${sent.length?h`<div class="xs mu" style="margin-top:4px">Waiting for them to accept</div><div class="list">${sent.map(l=>personRow(l.b,followBtn(l.b,true)))}</div>`:''}</section>`}
 function vFriends(D){
  const us=Object.keys(S.profiles).filter(u=>!isMe(u)).sort((a,b)=>((D.cl[b]||0)-(D.cl[a]||0))||name(a).localeCompare(name(b)));
- return h`<div class="wrapc stack" style="gap:16px">${occasions(D)}<h1>Friends</h1>${D.folReq.length?h`<div class="stack" style="gap:8px"><div class="xs mu">Follow requests</div>${D.folReq.map(l=>folReqRow(l.a))}</div>`:''}${findBox(D)}
+ return h`<div class="wrapc stack" style="gap:16px"><h1>Friends</h1>${D.folReq.length?h`<div class="stack" style="gap:8px"><div class="xs mu">Follow requests (${D.folReq.length})</div>${D.folReq.map(l=>folReqRow(l.a))}</div>`:''}${occasions(D)}${findBox(D)}
   <div class="list">${us.length?us.map(u=>{const p=prof(u);const pts=D.cl[u]||0;const L=levelOf(pts);return h`<div class="frow" data-key="${'f:'+u}"><button class="row grow" style="background:none;border:0;padding:0;text-align:left;gap:14px;color:inherit;min-width:0" data-a="go" data-v="u" data-id="${u}">${avatar(u,50)}<span class="grow" style="min-width:0"><span class="row" style="gap:8px"><b class="ell">${p.name}</b>${isBday(u)?'🎂':''}${online(u)?h`<span class="dot" title="Online"></span>`:''}</span><span class="handle ell" style="display:block">${handle(u)}${p.bio?' · '+p.bio.split('\n')[0]:''}</span><span class="cl">${pips(pts)} ${L.name} · ${pts} pts</span></span></button><button class="btn gh sm" data-a="go" data-v="chat" data-id="${u}">Message</button></div>`}):h`<div class="empty">${S.linksOn?'No friends yet. Find someone by @username and send a follow request.':'No friends here yet. Send them the link to join.'}</div>`}</div>
  </div>`;
 }
@@ -1421,7 +1422,6 @@ function notifText(n){const s=String(n.text||'').slice(0,60);
 function vNotif(D){
  const last=S.nlast??(S.priv.lastNotif||0);
  return h`<div class="wrapc stack"><h1>Notifications</h1>
-  ${D.folReq.map(l=>folReqRow(l.a))}
   ${D.loverReq.map(u=>h`<div class="reqc">${avatar(u,44)}<div class="grow"><b>${name(u)}</b> wants to be lovers 💗<div class="xs mu">If you both agree, three lovers-only nudges unlock between you. Nobody else sees this.</div></div><span class="ra"><button class="btn gh sm" data-a="lovdecl" data-id="${u}">Decline</button><button class="btn sm" data-a="lovok" data-id="${u}">Accept</button></span></div>`)}
   ${D.relReq.map(({u,r})=>{return h`<div class="reqc">${avatar(u,44)}<div class="grow"><b>${name(u)}</b> says you are <b>${relName(r.s)}</b>${relWith(r.s)?' with them':''}.<div class="xs mu">Confirm to show it on both profiles and share it on the feed.</div></div><span class="ra"><button class="btn gh sm" data-a="reldecl" data-id="${u}" data-at="${r.at}">Decline</button><button class="btn sm" data-a="relok" data-id="${u}" data-s="${r.s}">Confirm</button></span></div>`})}
   <div class="list">
@@ -1454,9 +1454,10 @@ function vProfile(D,u){
  return h`<div class="prof">${backBtn()}
   <div class="cover" style="${img?R('--pimg:url(&quot;'+esc(img)+'&quot;)'):''}"></div>
   <header class="ph2">${avatar(u,112)}
-   <div class="pact"><button class="btn gh ico" data-a="share" data-k="u" data-id="${u}" title="Share profile" aria-label="Share profile">${svg('share')}</button>${!mine&&!isMineId(u)?followBtn(u):''}${mine?h`<button class="btn gh" data-a="chars" title="Characters" aria-label="Characters">⇄</button><button class="btn gh" data-a="go" data-v="edit">Edit profile</button>`:h`${S.canWrite?h`${loverBtn(u)}<button class="btn gh ico" data-a="nudge" data-id="${u}" title="Nudge" aria-label="Nudge">${svg('bell')}</button>`:''}<button class="btn" data-a="go" data-v="chat" data-id="${u}">Message</button>`}</div>
+   <div class="pact"><button class="btn gh ico" data-a="share" data-k="u" data-id="${u}" title="Share profile" aria-label="Share profile">${svg('share')}</button>${mine?h`<button class="btn gh" data-a="chars" title="Characters" aria-label="Characters">⇄</button><button class="btn gh" data-a="go" data-v="edit">Edit profile</button>`:h`${S.canWrite?h`${loverBtn(u)}<button class="btn gh ico" data-a="nudge" data-id="${u}" title="Nudge" aria-label="Nudge">${svg('bell')}</button>`:''}`}</div>
   </header>
   <div class="pid"><h1 class="pname">${p.name}${isBday(u)?h`<span class="bdtag">🎂 Birthday</span>`:''}</h1><div class="handle">${handle(u)}${online(u)?h` · <span class="dot"></span> online`:''}</div></div>
+  ${mine?'':h`<div class="pbtns">${isMineId(u)?'':followBtn(u)}<button class="btn" data-a="go" data-v="chat" data-id="${u}">Message</button></div>`}
   <div class="pinfo">
    ${p.bio?h`<div class="ugc" style="overflow-wrap:anywhere">${rich(p.bio)}</div>`:''}
    ${rels.map(rel=>h`<div class="rel">${rel.s==='bff'||rel.s==='sib'?'🤝':'💞'} ${relName(rel.s)} ${relWith(rel.s)||'·'} <button class="link" style="font-weight:600" data-a="go" data-v="u" data-id="${rel.w}">${handle(rel.w)||name(rel.w)}</button>${rel.since?h`<span class="mu"> · since ${new Date(rel.since).toLocaleDateString(LOC(),{month:'short',year:'numeric'})}</span>`:''}</div>`)}
@@ -2328,7 +2329,7 @@ snail:['หอยทาก','คิดว่าคุณตอบช้าเห
  summon:['อัญเชิญ','จุดธูปอัญเชิญคุณอยู่'],stare:['จ้อง','กำลังจ้องคุณ'],hi:['ฮัลโหล?','ฮัลโหล? ฮัลโหลล?? อยู่มั้ยยย??? ฮั๊ลโหล๊???']};
 const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const THR=[
- [/^wants to follow (.+)\. If you accept, you can both see each other\.$/,'ขอ follow $1 ถ้ายอมรับ จะเห็นกันทั้งสองฝ่าย'],[/^Follow each other to see (.+)’s profile and posts\.$/,'follow กันก่อนถึงจะเห็นโปรไฟล์และโพสต์ของ $1'],[/^(\d+) follows?$/,'follow $1'],[/^(.+)’s follows$/,'follow ของ $1'],[/^(\d+) (people|person)$/,'$1 คน'],
+ [/^wants to follow (.+)\. If you accept, you can both see each other\.$/,'ขอ follow $1 ถ้ายอมรับ จะเห็นกันทั้งสองฝ่าย'],[/^Follow each other to see (.+)’s profile and posts\.$/,'follow กันก่อนถึงจะเห็นโปรไฟล์และโพสต์ของ $1'],[/^(\d+) follows?$/,'follow $1'],[/^Follow requests \((\d+)\)$/,'คำขอ follow ($1)'],[/^(.+)’s follows$/,'follow ของ $1'],[/^(\d+) (people|person)$/,'$1 คน'],
  [/^✦ (.+) accepted your follow request$/,'✦ $1 ยอมรับคำขอ follow แล้ว'],[/^(.+) wants to follow you$/,'$1 ขอ follow คุณ'],[/^(.+) accepted your follow request ✦$/,'$1 ยอมรับคำขอ follow แล้ว ✦'],[/^You and (.+) now follow each other ✦$/,'คุณกับ $1 follow กันแล้ว ✦'],
  [/^Cancel your follow request to (.+)\?$/,'ยกเลิกคำขอ follow ถึง $1?'],[/^Unfollow (.+)\? You will both stop seeing each other’s posts and profiles\. Old chats stay\.$/,'เลิก follow $1? จะไม่เห็นโปรไฟล์และโพสต์ของกันและกันอีก แชทเดิมยังอยู่'],
  [/^🎭 (.+) opened a scene$/,'🎭 $1 เปิดฉากใหม่'],[/^(\d+) posts? · invite only$/,'$1 โพสต์ · เฉพาะคนที่ชวน'],[/^(\d+) posts? · open to everyone$/,'$1 โพสต์ · ใครก็เข้าได้'],[/^(\d+) open scenes? · (.+)$/,'เปิดอยู่ $1 ฉาก · เล่นบทตัวละครด้วยกัน'],
