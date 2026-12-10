@@ -447,6 +447,90 @@ button.mcard{padding:0;overflow:hidden;cursor:pointer}.mcimg{width:100%;height:1
 .rpfilter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .fchip{border:1.5px dashed var(--ln);background:var(--sf);color:var(--mu);border-radius:999px;padding:6px 14px;min-height:36px;font-weight:600;font-size:14px}
 .fchip.on{border-style:solid;border-color:var(--edge,var(--ac));background:var(--sf2);color:var(--ink)}
+
+
+/* ---------- character blog ---------- */
+.blog{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:20px;padding:0 2px 34px}
+.bhero{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:2px solid var(--edge,#0066FF);border-radius:26px;overflow:hidden;box-shadow:6px 6px 0 rgba(0,102,255,.28);padding-bottom:22px}
+.bcov{position:relative;width:100%;height:190px;background:linear-gradient(120deg,#FFD1F3,#CCF6FF 55%,#C7EF8E);background-size:cover;background-position:center;border-bottom:2px solid var(--edge,#0066FF)}
+.bsp{position:absolute;color:#fff;text-shadow:0 0 10px rgba(255,113,218,.9);font-size:26px}.bsp.s1{left:8%;top:18%}.bsp.s2{right:12%;top:30%;font-size:34px}.bsp.s3{left:30%;bottom:16%;font-size:18px}
+.btag{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.88);border:1.5px solid var(--edge,#0066FF);border-radius:999px;padding:4px 12px;font:400 17px var(--fp,'VT323',monospace);color:#0066FF;letter-spacing:.05em}
+.bport{width:148px;height:148px;border-radius:50%;margin-top:-76px;border:5px solid #fff;box-shadow:0 0 0 3px #FF71DA,0 0 0 6px #0066FF,0 10px 30px rgba(11,42,107,.25);overflow:hidden;background:linear-gradient(135deg,#FFD1F3,#CCF6FF);display:grid;place-items:center;font:700 60px 'Fredoka',sans-serif;color:#0066FF;position:relative}
+.bport img{width:100%;height:100%;object-fit:cover}
+.bname{margin:16px 12px 0;font:700 clamp(36px,9vw,56px)/1.02 'Fredoka','IBM Plex Sans Thai',sans-serif;color:#FF71DA;text-shadow:3px 3px 0 #0066FF;overflow-wrap:anywhere}
+.bth{font:600 20px 'IBM Plex Sans Thai',sans-serif;color:#0066FF;margin-top:10px}
+.bnick{font:400 22px var(--fp,'VT323',monospace);color:#4E68A6;margin-top:6px}
+.bfacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bfact{background:#fff;border:1.5px solid #B9D3FF;border-radius:16px;padding:10px 14px;box-shadow:3px 3px 0 rgba(0,102,255,.15)}
+.bfact span{display:block;font:400 16px var(--fp,'VT323',monospace);color:#FF71DA;letter-spacing:.05em}.bfact b{display:block;color:#0B2A6B;font-weight:600;overflow-wrap:anywhere;margin-top:2px}
+.bsec{display:flex;flex-direction:column;gap:12px}
+.bh{margin:0;font:700 28px/1.15 'Fredoka','IBM Plex Sans Thai',sans-serif;color:#0066FF;display:flex;align-items:center;gap:10px}
+.bh:before{content:'✦';color:#FF71DA;font-size:22px}
+.btxt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;color:#0B2A6B;font-size:16px}
+.blead{font-size:18px;background:#fff;border-radius:20px;padding:16px 18px;border:1.5px dashed #FFB3EA}
+.bdrop:first-letter{float:left;font:700 58px/.9 'Fredoka',sans-serif;color:#FF71DA;text-shadow:2px 2px 0 #0066FF;margin:6px 10px 0 0}
+.btags{flex-direction:row;flex-wrap:wrap;gap:16px}.btags>div{flex:1 1 200px}
+.blab{font:400 18px var(--fp,'VT323',monospace);color:#4E68A6;letter-spacing:.06em;margin-bottom:6px}
+.bt{display:inline-block;margin:0 6px 6px 0;padding:5px 12px;border-radius:999px;font-weight:600;font-size:14px;color:#0B2A6B;border:1.5px solid}
+.bt.pk{background:#FFE3F6;border-color:#FFB3EA}.bt.bl{background:#DDF4FF;border-color:#9FD8FF}.bt.gr{background:#E4F8CF;border-color:#B6E58A}
+.bquote{margin:0;padding:20px 22px;border-radius:22px;background:linear-gradient(120deg,#FF71DA,#8E7CFF);color:#fff;font:600 20px/1.6 'IBM Plex Sans Thai','Inter',sans-serif;position:relative;box-shadow:6px 6px 0 rgba(0,102,255,.3)}
+.bquote:before{content:'“';position:absolute;left:12px;top:-14px;font:700 70px/1 'Fredoka',serif;color:rgba(255,255,255,.55)}
+.bquote span{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:18px}.bquote cite{display:block;margin-top:8px;font:400 18px var(--fp,'VT323',monospace);opacity:.9;text-align:right}
+.bdiv{text-align:center;color:#FF71DA;letter-spacing:.1em;font-size:14px;opacity:.8}
+.bchap{display:flex;gap:14px;background:#fff;border-radius:18px;padding:14px 16px;border:1.5px solid #E3ECFF}
+.bchn{font:700 28px/1 'Fredoka',sans-serif;color:#fff;background:#0066FF;border-radius:14px;width:52px;height:52px;display:grid;place-items:center;flex:none;box-shadow:3px 3px 0 #FF71DA}
+.bchap h3{margin:2px 0 4px;font:600 19px 'Fredoka','IBM Plex Sans Thai',sans-serif;color:#0066FF}
+.bcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.bcard{background:#fff;border:1.5px solid #B9D3FF;border-radius:18px;padding:12px 16px}
+.bfoot{text-align:center;font:400 18px var(--fp,'VT323',monospace);color:#4E68A6;margin-top:6px}
+/* ---------- character file ---------- */
+.docbtn{display:flex;align-items:center;gap:12px;width:100%;border:2px solid var(--edge,var(--ac));border-radius:18px;padding:12px 16px;color:#fff;background:linear-gradient(100deg,#FF71DA,#8E7CFF 55%,#5FB0FF);box-shadow:4px 4px 0 rgba(0,102,255,.35);font:inherit;text-align:left}
+.docbtn.sm{margin:12px 14px 0;width:auto;padding:10px 14px}
+.docbtn .dbi{font-size:22px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.25)}
+.dossier{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px;padding:0 4px 30px}
+.dmarq{overflow:hidden;white-space:nowrap;border:2px solid var(--edge,#0066FF);border-radius:999px;background:#0066FF;color:#fff;font:400 18px/1 var(--fp,'VT323',monospace);letter-spacing:.08em;padding:7px 0}
+.dmarq span{display:inline-block;padding-left:100%;animation:dmq 22s linear infinite}
+@keyframes dmq{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.dmarq span{animation:none;padding-left:12px}}
+.dhero{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:22px;align-items:center;padding:8px 6px}
+@media(max-width:560px){.dhero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.dpol{position:relative;background:#fff;padding:12px 12px 14px;border:2px solid var(--edge,#0066FF);border-radius:10px;box-shadow:6px 6px 0 rgba(0,102,255,.3);transform:rotate(-2.5deg);width:100%;max-width:240px}
+.dpol img,.dpol .dph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:linear-gradient(135deg,#FFD1F3,#CCF6FF);font:700 64px/1 'Fredoka',sans-serif;color:#0066FF;display:grid;place-items:center}
+.dpol .dcap{font:400 22px/1.1 var(--fp,'VT323',monospace);color:#4E68A6;text-align:center;margin-top:10px;overflow-wrap:anywhere}
+.tape{position:absolute;width:74px;height:22px;background:rgba(255,113,218,.45);border:1px dashed rgba(255,255,255,.8);top:-10px}
+.tape.t1{left:-14px;transform:rotate(-28deg)}.tape.t2{right:-14px;transform:rotate(24deg);background:rgba(95,176,255,.45)}
+.dname{min-width:0}
+.dk{font:400 18px var(--fp,'VT323',monospace);color:#FF71DA;letter-spacing:.1em}
+.dn{margin:4px 0 0;font:700 clamp(38px,9vw,60px)/1 'Fredoka','IBM Plex Sans Thai',sans-serif;color:#FF71DA;text-shadow:3px 3px 0 #0066FF,6px 6px 0 rgba(0,102,255,.25);overflow-wrap:anywhere}
+.dth{font:600 22px 'IBM Plex Sans Thai',sans-serif;color:#0066FF;margin-top:10px}
+.dchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:560px){.dchips{justify-content:center}}
+.dchip{border:1.5px solid var(--edge,#0066FF);background:#fff;color:#0B2A6B;border-radius:999px;padding:5px 12px;font-weight:600;font-size:14px;box-shadow:2px 2px 0 rgba(0,102,255,.25)}
+.dwin{background:#fff;border:2px solid var(--edge,#0066FF);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 rgba(0,102,255,.3)}
+.dbar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.dbar span:last-child{flex:none}
+.dbar{display:flex;gap:12px;justify-content:space-between;background:linear-gradient(90deg,#0066FF,#5FB0FF);color:#fff;font:400 18px/1 var(--fp,'VT323',monospace);padding:8px 14px;letter-spacing:.05em}
+.dbody{padding:16px 18px 18px}
+.dh{margin:0 0 10px;font:600 24px/1.2 var(--fh,'Pixelify Sans','IBM Plex Sans Thai',sans-serif);color:#0066FF}
+.dtxt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;color:#0B2A6B}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}
+@media(max-width:520px){.dgrid{grid-template-columns:1fr}}
+.dkv{display:flex;gap:10px;border-bottom:1.5px dashed #B9D3FF;padding:7px 0}
+.dkv span{color:#4E68A6;font-size:13px;min-width:96px;padding-top:2px}.dkv b{font-weight:600;color:#0B2A6B;overflow-wrap:anywhere}
+.dlab{font:400 19px var(--fp,'VT323',monospace);color:#FF71DA;letter-spacing:.06em;margin:10px 0 2px}
+.dtwo{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:520px){.dtwo{grid-template-columns:1fr}}
+.dnotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.dnote{padding:14px 16px;border-radius:6px;box-shadow:4px 4px 0 rgba(11,42,107,.15);transform:rotate(-1deg)}
+.dnote:nth-child(2){transform:rotate(1.2deg)}.dnote b{font:600 17px 'Fredoka','IBM Plex Sans Thai',sans-serif;color:#0B2A6B}
+.dnote.pk{background:#FFE3F6}.dnote.bl{background:#DDF4FF}.dnote.gr{background:#E4F8CF}
+.dtl{position:relative;padding-left:22px}
+.dtl:before{content:'';position:absolute;left:6px;top:8px;bottom:8px;border-left:3px dotted #B9D3FF}
+.dti{position:relative;margin-bottom:6px}
+.dti:before{content:'✦';position:absolute;left:-24px;top:9px;color:#FF71DA;font-size:14px;background:#fff}
+.dti.story{margin-top:12px;padding:12px 14px;background:linear-gradient(180deg,#FFF6FC,#F2F9FF);border:1.5px dashed #FFB3EA;border-radius:14px}
+.dti.story:before{top:20px}
+.dfoot{text-align:center;font:400 18px var(--fp,'VT323',monospace);color:#4E68A6}
+.dedgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.dedgrid{grid-template-columns:1fr}}
+.dedph{width:64px;height:80px;border-radius:10px;object-fit:cover;display:grid;place-items:center;border:1.5px solid var(--ln)}
 </style>
 <div id="app"><main><div class="empty">Opening the parlour…</div></main></div>
 <div id="toasts" aria-live="polite"></div>
@@ -822,8 +906,8 @@ IC.share='<path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 
 IC.palette='<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-.9-.7-1.2-.7-2s.6-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/>';
 const svg=k=>R('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>');
 const EMO=['😊','😂','🥲','😌','🤍','✨','👀','🌹','☕','🍷'];
-const ROUTES=['feed','friends','chat','notifications','edit','admin','rp'];
-const DEEP=/^(post|u|rp)\/(.+)$/;
+const ROUTES=['feed','friends','chat','notifications','edit','admin','rp','docedit'];
+const DEEP=/^(post|u|rp|doc)\/(.+)$/;
 function LANG(){try{return localStorage.getItem('parlour-lang')==='th'?'th':'en'}catch(e){return S?.lang||'en'}}
 const LOC=()=>LANG()==='th'?'th-TH':'en-GB';
 function setLang(l){try{localStorage.setItem('parlour-lang',l)}catch(e){}S.lang=l;document.documentElement.lang=l;lastView='';render();setTimeout(()=>tr(document.body),30)}
@@ -987,7 +1071,7 @@ function go(view,vid=null,isBack){
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);const m=v.match(DEEP);if(m){const id=decodeURIComponent(m[2]);if(S.view!==m[1]||S.vid!==id)go(m[1],id);return}if(ROUTES.includes(v)&&(S.view!==v||S.vid))go(v)});
 function afterEnter(){
  const D=derive();
- if(S.view==='notifications'){S.nlast=S.priv.lastNotif||0;if(D.notifs[0]&&D.notifs[0].at>S.nlast)savePriv({lastNotif:Date.now()})}
+ if(S.view==='notifications'){S.nlast=S.priv.lastNotif||0;markNotif()}
  if(S.view==='chat'&&S.vid)markRead(S.vid);
  if(S.view==='rp'&&S.vid){markRp(S.vid);const D2=derive();if((D2.turns[S.vid]||[]).length>2)requestAnimationFrame(()=>document.querySelector('.rpcomp')?.scrollIntoView({block:'end'}))}
 }
@@ -1016,7 +1100,7 @@ function viewHtml(){
  if(!prof(S.me))return vSetup();
  const D=derive();
  switch(S.view){case'friends':return vFriends(D);case'u':return vProfile(D,S.vid);case'post':return vPost(D,S.vid);
-  case'chat':return S.vid?vChat(D,S.vid):vChatList(D);case'notifications':return vNotif(D);case'edit':return vEdit(D);case'search':return vSearch(D);case'admin':return vAdmin(D);case'rp':return S.vid?vRP(D,S.vid):vRPList(D);default:return vFeed(D)}
+  case'chat':return S.vid?vChat(D,S.vid):vChatList(D);case'notifications':return vNotif(D);case'edit':return vEdit(D);case'search':return vSearch(D);case'admin':return vAdmin(D);case'rp':return S.vid?vRP(D,S.vid):vRPList(D);case'doc':return vDoc(D,S.vid||S.me);case'docedit':return vDocEdit(D);default:return vFeed(D)}
 }
 const backBtn=()=>S.hist.length?h`<button class="btn gh sm" style="margin-bottom:14px;align-self:flex-start" data-a="back">← Back</button>`:'';
 
@@ -1462,6 +1546,7 @@ function vProfile(D,u){
    ${p.bio?h`<div class="ugc" style="overflow-wrap:anywhere">${rich(p.bio)}</div>`:''}
    ${rels.map(rel=>h`<div class="rel">${rel.s==='bff'||rel.s==='sib'?'🤝':'💞'} ${relName(rel.s)} ${relWith(rel.s)||'·'} <button class="link" style="font-weight:600" data-a="go" data-v="u" data-id="${rel.w}">${handle(rel.w)||name(rel.w)}</button>${rel.since?h`<span class="mu"> · since ${new Date(rel.since).toLocaleDateString(LOC(),{month:'short',year:'numeric'})}</span>`:''}</div>`)}
    ${song?h`<div class="song">${svg('music')}<span><b>${song.t}</b>${song.a?' — '+song.a:''}</span></div>`:''}
+   ${hasDoc(u)?h`<button class="docbtn sm" data-a="go" data-v="doc" data-id="${u}"><span class="dbi">✦</span><b class="grow" style="text-align:left">Character blog</b><span>→</span></button>`:''}
    <div class="pstats"><span><b>${posts.length}</b> posts</span><span><b>${photos.length}</b> photos</span>${S.linksOn?h`<button class="link" data-a="follist" data-id="${u}"><b>${S.links.filter(l=>l.ok&&(l.a===u||l.b===u)).length}</b> follows</button>`:''}</div>
    ${petCard(D,u)}
    ${!mine?h`<div class="clbox">${pips(pts)}<span><b>${L.name}</b> <span class="mu">· ${pts} pts</span></span>${L.i>=1&&S.canWrite&&!D.posts.some(x=>x.k==='lvl'&&x.lvl===L.i&&((x.by===S.me&&x.with===u)||(x.by===u&&x.with===S.me)))?h`<button class="btn gh xs" data-a="celebrate" data-id="${u}" data-l="${L.i}">🎉 Share</button>`:''}${L.next?h`<span class="clbar" title="${L.next-pts} pts to ${LEVELS[L.i+1][1]}"><i style="${R('width:'+Math.round((pts-L.from)/(L.next-L.from)*100)+'%')}"></i></span>`:''}</div>`:''}
@@ -1473,11 +1558,73 @@ function vProfile(D,u){
     :tab==='about'?h`<div class="stack">
       ${p.more?h`<div class="ugc" style="overflow-wrap:anywhere">${rich(p.more)}</div>`:h`<div class="empty">${mine?'Nothing here yet — add more about yourself in Edit profile.':'Nothing here yet.'}</div>`}
       ${p.bd?h`<div>🎂 Birthday · <b>${bdText(p.bd)}</b></div>`:''}
+      ${hasDoc(u)?h`<button class="docbtn" data-a="go" data-v="doc" data-id="${u}"><span class="dbi">✦</span><span class="grow" style="text-align:left"><b>Character blog</b><span class="xs" style="display:block;opacity:.8">Read ${p.name}’s blog</span></span><span>→</span></button>`:mine?h`<button class="btn gh" style="align-self:flex-start" data-a="go" data-v="docedit">${svg('doc')} Make character blog</button>`:''}
       ${link?h`<a class="btn gh" style="align-self:flex-start;text-decoration:none" href="${link}" target="_blank" rel="noopener">${svg('doc')} Open Docs ↗</a>`:''}
       <div class="xs mu">Member since ${new Date(p.at||Date.now()).toLocaleDateString(LOC(),{month:'long',year:'numeric'})}</div></div>`
     :(()=>{const pins=pinsOf(u).map(pk=>all.find(x=>x.pk===pk)).filter(Boolean);const rest=posts.filter(x=>!pins.includes(x));return pins.length||rest.length?h`${pins.map(x=>postCard(D,x,false,true))}${rest.map(x=>postCard(D,x))}`:h`<div class="empty">No posts yet.</div>`})()}
   </div></div>`;
 }
+
+// ================= character file (Docs) =================
+const DOCF={
+ id:[['name','Name'],['surname','Surname'],['nameTh','Thai name'],['surnameTh','Thai surname'],['nick','Nickname'],['nickTh','Thai nickname'],['dob','Date of birth'],['age','Age'],['gender','Gender'],['blood','Blood type'],['height','Height (cm)'],['weight','Weight (kg)'],['ethnicity','Ethnicity'],['nationality','Nationality'],['hometown','Hometown'],['address','Lives in']],
+ med:[['disease','Chronic illness'],['allergy','Allergies'],['treatment','Treatment'],['conditions','Other conditions']],
+ edu:[['education','Education']],
+ bg:[['bg_family','Family'],['bg_child','Childhood'],['bg_turn','Turning point'],['bg_now','Life now'],['bg_rel','Important people'],['bg_goal','Goals & dreams'],['bg_secret','Secret'],['background','The whole story']],
+ per:[['personality','Personality'],['like','Likes'],['dislike','Dislikes'],['fear','Fears'],['talent','Talents'],['hobby','Hobbies']],
+ oth:[['other','Other notes']]};
+const DOC_KEYS=Object.values(DOCF).flat().map(x=>x[0]);
+const LONGF=new Set(['disease','allergy','treatment','conditions','education','personality','like','dislike','fear','talent','hobby','other',...DOCF.bg.map(x=>x[0])]);
+const docOf=u=>{const d=prof(u)?.doc;return d&&typeof d==='object'&&d.f?d:null};
+const hasDoc=u=>{const d=docOf(u);return !!(d&&(d.img||DOC_KEYS.some(k=>String(d.f[k]||'').trim())))};
+function dobText(v){v=String(v||'');if(/^\d{4}-\d{2}-\d{2}$/.test(v)){const d=new Date(v+'T12:00:00');if(!isNaN(d))return d.toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'})}return v}
+function vDoc(D,u){
+ const p=prof(u);if(!p)return vLocked(D,u);const d=docOf(u);const mine=isMe(u);
+ if(!hasDoc(u))return h`<div class="wrapc stack">${backBtn()}<div class="empty">No character blog yet.</div>${mine?h`<button class="btn" style="align-self:center" data-a="go" data-v="docedit">⇣ Paste from character sheet</button>`:''}</div>`;
+ const f=d.f;const g=k=>String(f[k]||'').trim();const img=safeUrl(d.img)||safeUrl(p.av);const cov=safeUrl(p.theme?.img);
+ const full=[g('name'),g('surname')].filter(Boolean).join(' ')||p.name;const th=[g('nameTh'),g('surnameTh')].filter(Boolean).join(' ');const nicks=[g('nick'),g('nickTh')].filter(Boolean);
+ const unit=(k,x)=>/^\d+(\.\d+)?$/.test(x)?x+(k==='height'?' cm':' kg'):x;
+ const facts=[['age','Age'],['dob','Birthday'],['gender','Gender'],['blood','Blood type'],['height','Height'],['weight','Weight'],['nationality','Nationality'],['ethnicity','Ethnicity'],['hometown','Hometown'],['address','Lives in']].filter(([k])=>g(k))
+  .map(([k,l])=>h`<div class="bfact"><span>${l}</span><b class="ugc">${k==='dob'?dobText(g(k)):k==='height'||k==='weight'?unit(k,g(k)):g(k)}</b></div>`);
+ const para=k=>g(k)?h`<div class="ugc btxt">${g(k)}</div>`:'';
+ const chapters=[['bg_family','Family'],['bg_child','Childhood'],['bg_turn','Turning point'],['bg_now','Life now'],['bg_rel','Important people'],['bg_secret','Secret']].filter(([k])=>g(k));
+ const tags=(k,cls)=>g(k)?g(k).split(/\n|,|、|·/).map(x=>x.trim()).filter(Boolean):[];
+ const likes=tags('like'),dislikes=tags('dislike'),fears=tags('fear');
+ const extras=[['talent','✧ Talents'],['hobby','✧ Hobbies'],['education','✎ Education'],['disease','✚ Health'],['allergy','✚ Allergies'],['treatment','✚ Treatment'],['conditions','✚ Good to know'],['other','✦ Other notes']].filter(([k])=>g(k));
+ const div=h`<div class="bdiv" aria-hidden="true">✦ ─────── ✦ ─────── ✦</div>`;
+ return h`<article class="blog">
+  <div class="row" style="gap:8px">${backBtn()}<span class="grow"></span>${mine?h`<button class="btn gh sm" data-a="go" data-v="docedit">⇣ Update from sheet</button>`:''}</div>
+  <header class="bhero">
+   <div class="bcov" style="${cov?R('background-image:url(&quot;'+esc(cov)+'&quot;)'):''}"><span class="bsp s1">✦</span><span class="bsp s2">✧</span><span class="bsp s3">✦</span><span class="btag">character blog · ${handle(u)}</span></div>
+   <div class="bport">${img?h`<img src="${img}" alt="" data-a="zoom">`:h`<span>${[...(full||'?')][0]}</span>`}</div>
+   <h1 class="bname">${full}</h1>${th?h`<div class="bth">${th}</div>`:''}${nicks.length?h`<div class="bnick">aka “${nicks.join(' / ')}”</div>`:''}
+  </header>
+  ${facts.length?h`<section class="bfacts">${facts}</section>`:''}
+  ${g('personality')?h`<section class="bsec"><h2 class="bh">${'About '+(nicks[0]||g('name')||p.name)}</h2><div class="ugc btxt blead">${g('personality')}</div></section>`:''}
+  ${likes.length||dislikes.length||fears.length?h`<section class="bsec btags">${likes.length?h`<div><div class="blab">♡ loves</div>${likes.map(x=>h`<span class="bt pk ugc">${x}</span>`)}</div>`:''}${dislikes.length?h`<div><div class="blab">✕ not a fan of</div>${dislikes.map(x=>h`<span class="bt bl ugc">${x}</span>`)}</div>`:''}${fears.length?h`<div><div class="blab">! scared of</div>${fears.map(x=>h`<span class="bt gr ugc">${x}</span>`)}</div>`:''}</section>`:''}
+  ${g('bg_goal')?h`<blockquote class="bquote"><span class="ugc">${g('bg_goal')}</span><cite>— dreams &amp; goals</cite></blockquote>`:''}
+  ${g('background')||chapters.length?h`${div}<section class="bsec"><h2 class="bh">The story so far</h2>${g('background')?h`<div class="ugc btxt ${/^[A-Za-z]/.test(g('background'))?'bdrop':''}">${g('background')}</div>`:''}
+   ${chapters.map(([k,l],i)=>h`<div class="bchap"><div class="bchn">0${i+1}</div><div class="grow" style="min-width:0"><h3>${l}</h3>${para(k)}</div></div>`)}</section>`:''}
+  ${extras.length?h`${div}<section class="bsec"><h2 class="bh">Little things</h2><div class="bcards">${extras.map(([k,l])=>h`<div class="bcard"><div class="blab">${l}</div>${para(k)}</div>`)}</div></section>`:''}
+  <footer class="bfoot">posted on parlour ✦ ${p.name} ${handle(u)}</footer>
+ </article>`;
+}
+function vDocEdit(D){
+ const p=prof(S.me);if(!p)return h`<div class="empty">Loading…</div>`;const has=hasDoc(S.me);
+ return h`<div class="wrapc stack" style="gap:14px">
+  <div class="row"><button class="btn gh sm" data-a="go" data-v="${has?'doc':'u'}" data-id="${S.me}">← Back</button><h1 class="grow">Character blog</h1></div>
+  <section class="card stack" style="gap:10px"><b>Paste from character sheet</b>
+   <div class="sm mu">1. In the character sheet, choose ${p.name} and tap <b>Copy to parlour</b> → <b>คัดลอก</b>.<br>2. Paste here and tap <b>Post to blog</b>. The page turns into ${p.name}’s blog.</div>
+   <textarea class="in" rows="4" data-k="doc-code" placeholder="PARLOURDOC1:…"></textarea>
+   <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn gh" data-a="docpaste">Paste</button><button class="btn" data-a="docpost" ${S.busy?'disabled':''}>${S.busy?'Posting…':'Post to blog'}</button></div></section>
+  ${has?h`<section class="card row" style="gap:10px"><span class="grow sm mu">${p.name} already has a blog. Pasting again replaces it.</span><button class="btn gh sm" data-a="go" data-v="doc" data-id="${S.me}">Open blog</button><button class="link" data-a="docdel">Remove</button></section>`:''}
+ </div>`;
+}
+function docGather(){const dr=S.docDraft||(S.docDraft={f:{},img:''});document.querySelectorAll('[data-dk]').forEach(el=>{dr.f[el.dataset.dk]=el.value});return dr}
+function docDecode(code){code=String(code||'').trim();const m=code.match(/PARLOURDOC1:([A-Za-z0-9+/=_-]+)/);if(!m)return null;
+ try{const b=m[1].replace(/-/g,'+').replace(/_/g,'/');const json=decodeURIComponent(escape(atob(b)));const o=JSON.parse(json);if(!o||typeof o!=='object')return null;
+  const f={};for(const k of DOC_KEYS)if(o.d&&o.d[k]!=null&&typeof o.d[k]!=='boolean')f[k]=String(o.d[k]).slice(0,4000);return{f,photo:typeof o.p==='string'&&o.p.startsWith('data:image/')?o.p:''}}catch(e){return null}}
+async function dataUrlBlob(u){const r=await fetch(u);return await r.blob()}
 
 // ================= edit profile =================
 function draftFrom(p){const t=p.theme||{};const bd=(p.bd||'').split('-');return JSON.parse(JSON.stringify({name:p.name||'',handle:p.handle||'',bio:p.bio||'',av:p.av||'',img:t.img||'',acc:t.acc||'',font:t.font&&FONTS.some(f=>f[0]===t.font)?t.font:'',frame:t.frame||'',pat:t.pat||'',songT:p.song?.t||'',songA:p.song?.a||'',more:p.more||'',link:p.link||'',bdM:bd[0]||'',bdD:bd[1]||'',rels:relsOf(S.me).map(r=>({s:r.s,w:r.w,since:r.since||'',at:r.at})),nudges:nudgeSet(S.me).slice(),petE:petEmoji(p.pet),petName:p.pet?.name||''}))}
@@ -1526,7 +1673,8 @@ function vEdit(D){
   </section>
   <section class="card stack"><h3>More about you</h3>
    <label class="f">Write anything you like<textarea class="in" data-k="e-more" data-e="more" rows="6" maxlength="3000">${d.more}</textarea></label>
-   <label class="f">Docs link<input class="in" data-k="e-link" data-e="link" maxlength="300" value="${d.link}" placeholder="https://docs.google.com/…"></label>
+   <button class="btn gh" style="align-self:flex-start" data-a="go" data-v="docedit">${svg('doc')} ${hasDoc(S.me)?'Update character blog':'Make character blog'}</button>
+   <label class="f">Outside Docs link <span class="xs mu">(optional)</span><input class="in" data-k="e-link" data-e="link" maxlength="300" value="${d.link}" placeholder="https://docs.google.com/…"></label>
   </section>
   <button class="btn" data-a="save" ${S.busy?'disabled':''}>${S.busy?'Saving…':'Save changes'}</button>
   ${(window.NEST_RUNTIME||window.claude)?.auth?h`${S.isAdmin?h`<button class="btn gh" style="align-self:flex-start" data-a="go" data-v="admin">${svg('lock')} Open Admin</button>`:''}
@@ -1547,6 +1695,8 @@ const msgTarget=t=>t.startsWith('g:')?{t:'gm',g:t.slice(2)}:{t:'dm',to:t};
 async function addAct(o){try{await meCol('acts').add({...o,at:Date.now()});return true}catch(e){fail(e);return false}}
 async function setAct(id,o){try{await meCol('acts').doc(id).set({...o,at:Date.now()});return true}catch(e){fail(e);return false}}
 async function saveProfile(patch){const ref=S.db.doc('u/'+S.me);try{if(prof(S.me))await ref.update(patch);else await ref.set(patch);return true}catch(e){fail(e);return false}}
+// everything shown on the Notifications page counts as seen (also items stamped by the server a little ahead of this phone's clock)
+function markNotif(){const D=derive();let top=0;for(const n of D.notifs)if(n.at>top)top=n.at;const cur=S.priv.lastNotif||0;if(top>cur&&!S.markingN){S.markingN=1;savePriv({lastNotif:Math.max(Date.now(),top)+1}).finally(()=>{S.markingN=0})}}
 async function savePriv(o){S.priv={...S.priv,...o};try{await S.db.doc('data/users/'+S.me+'/state').set(S.priv)}catch(e){console.warn(e)}render()}
 async function markRead(t){const D=derive();const g=t.startsWith('g:');if(!(g?D.unG[t.slice(2)]:D.unDm[t])||S.marking)return;S.marking=true;await saveProfile({rd:{[t]:Date.now()}});S.marking=false}
 async function loadImg(file){try{return await createImageBitmap(file)}catch(e){const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();return im}finally{setTimeout(()=>URL.revokeObjectURL(u),5000)}}}
@@ -1633,6 +1783,12 @@ const A={
  cancelturn(el){S.editTurn=null;clear('rp-'+el.dataset.pk);render()},
  async delturn(el){if(!await ask('Delete this post from the scene?'))return;try{await meCol('acts').doc(el.dataset.id).delete()}catch(e){fail(e)}},
  rptab(el){S.rptab=el.dataset.t;render()},
+ async docpaste(){try{const t=await navigator.clipboard.readText();const el=document.querySelector('[data-k="doc-code"]');if(el)el.value=t}catch(e){toast('Press and hold the box, then Paste')}},
+ async docpost(){const r=docDecode(val('doc-code'));if(!r)return toast('That code doesn’t look right. Copy it again from the sheet.',true);
+  S.busy=true;render();let img=docOf(S.me)?.img||'';
+  if(r.photo&&S.assets){try{img=await upload(await dataUrlBlob(r.photo))}catch(e){}}
+  const ok=await saveProfile({doc:{f:r.f,img,at:Date.now()}});S.busy=false;if(ok){clear('doc-code');toast('Posted to the blog ✦');go('doc',S.me)}else render()},
+ async docdel(){if(!await ask('Remove the character blog? You can paste it again any time.'))return;if(await saveProfile({doc:null})){toast('Removed');render()}},
  async folask(el){const u=el.dataset.id;el.disabled=true;try{await LKR().ask(S.me,u);S.links=[...S.links.filter(l=>!(l.a===S.me&&l.b===u)),{a:S.me,b:u,ok:false,at:Date.now(),okAt:0}];bump();toast('Follow request sent');relinks()}catch(e){fail(e);el.disabled=false}},
  async folcancel(el){const u=el.dataset.id;if(!await ask('Cancel your follow request to '+name(u)+'?'))return;try{await LKR().remove(S.me,u);S.links=S.links.filter(l=>!(l.a===S.me&&l.b===u));bump();relinks()}catch(e){fail(e)}},
  async folok(el){const u=el.dataset.id;el.disabled=true;try{await LKR().accept(u,S.me);const l=S.links.find(x=>x.a===u&&x.b===S.me);if(l){l.ok=true;l.okAt=Date.now()}toast('You and '+name(u)+' now follow each other ✦');await relinks()}catch(e){fail(e);el.disabled=false}},
@@ -2108,7 +2264,7 @@ function presence(extra){if(!S.room)return;try{S.room.presence({uid:S.me,v:S.vie
 function typing(t){if(!S.room)return;if(t===null){presence({ty:null});return}const now=Date.now();if(now-lastTy<1500)return;lastTy=now;presence({ty:t,tat:now});clearTimeout(tyT);tyT=setTimeout(()=>presence({ty:null}),5000)}
 
 // ================= data wiring =================
-function bump(){S.ver++;render();if(S.folDlg)S.folDlg()}
+function bump(){S.ver++;render();if(S.folDlg)S.folDlg();if(S.view==='notifications'&&S.ready&&prof(S.me))setTimeout(markNotif,400)}
 function subUser(u){
  if(S.subs[u])return;S.subs[u]=[];
  const onErr=e=>console.warn('sub',u,e);
@@ -2191,6 +2347,16 @@ function folListDialog(u){
 }
 // ================= Thai interface =================
 const TH={
+'Character blog':'บล็อกตัวละคร','No character blog yet.':'ยังไม่มีบล็อกตัวละคร','⇣ Paste from character sheet':'⇣ วางจาก character sheet','⇣ Update from sheet':'⇣ อัปเดตจากชีต','Paste from character sheet':'วางจาก character sheet','Post to blog':'ลงบล็อก','Posting…':'กำลังลง…','Open blog':'เปิดบล็อก','Remove':'ลบ',
+'Posted to the blog ✦':'ลงบล็อกแล้ว ✦','Remove the character blog? You can paste it again any time.':'ลบบล็อกตัวละคร? วางใหม่ได้ทุกเมื่อ','Removed':'ลบแล้ว','Make character blog':'ทำบล็อกตัวละคร','Update character blog':'อัปเดตบล็อกตัวละคร',
+'Birthday':'วันเกิด','The story so far':'เรื่องราว','Little things':'เรื่องเล็ก ๆ','♡ loves':'♡ ชอบ','✕ not a fan of':'✕ ไม่ชอบ','! scared of':'! กลัว','— dreams & goals':'— ความฝันและเป้าหมาย','✎ Education':'✎ การศึกษา','✚ Health':'✚ สุขภาพ','✚ Allergies':'✚ ประวัติการแพ้','✚ Treatment':'✚ การรักษา','✚ Good to know':'✚ ข้อควรรู้','✦ Other notes':'✦ อื่น ๆ',
+'Character file':'แฟ้มตัวละคร','✎ Edit file':'✎ แก้แฟ้ม','✎ Write character file':'✎ เขียนแฟ้มตัวละคร','Write character file':'เขียนแฟ้มตัวละคร','Edit character file':'แก้แฟ้มตัวละคร','No character file yet.':'ยังไม่มีแฟ้มตัวละคร','Save character file':'บันทึกแฟ้มตัวละคร','Character file saved ✦':'บันทึกแฟ้มแล้ว ✦',
+'Already filled in the character sheet?':'กรอกไว้ใน character sheet แล้ว?','In the sheet, tap “Copy to parlour”, then paste the code here.':'ในชีต กด “Copy to parlour” แล้วมาวางโค้ดที่นี่','⇣ Import from sheet':'⇣ นำเข้าจากชีต','Import from character sheet':'นำเข้าจาก character sheet','Paste':'วาง','Import':'นำเข้า',
+'Imported ✦ check it, then Save':'นำเข้าแล้ว ✦ ตรวจดูแล้วกดบันทึก','That code doesn’t look right. Copy it again from the sheet.':'โค้ดไม่ถูกต้อง ลองคัดลอกจากชีตอีกครั้ง','Press and hold the box, then Paste':'กดค้างที่ช่องแล้วเลือก วาง','Uploading photo…':'กำลังอัปโหลดรูป…',
+'Photo':'รูป','Shown on the file page.':'แสดงในหน้าแฟ้ม','Uses the profile picture until you pick one.':'ใช้รูปโปรไฟล์จนกว่าจะเลือกรูปใหม่','Choose':'เลือก','ID':'ข้อมูลตัว','Personality':'นิสัย','Background':'ประวัติ','Medical history':'ประวัติสุขภาพ','Education & other':'การศึกษาและอื่น ๆ','Education':'การศึกษา','Other':'อื่น ๆ',
+'Name':'ชื่อ','Surname':'นามสกุล','Thai name':'ชื่อ (ไทย)','Thai surname':'นามสกุล (ไทย)','Nickname':'ชื่อเล่น','Thai nickname':'ชื่อเล่น (ไทย)','Date of birth':'วันเกิด','Age':'อายุ','Gender':'เพศ','Blood type':'กรุ๊ปเลือด','Height (cm)':'ส่วนสูง (ซม.)','Height':'ส่วนสูง','Weight':'น้ำหนัก','Weight (kg)':'น้ำหนัก (กก.)','Ethnicity':'เชื้อชาติ','Nationality':'สัญชาติ','Hometown':'ภูมิลำเนา','Lives in':'ที่อยู่ปัจจุบัน',
+'Chronic illness':'โรคประจำตัว','Allergies':'ประวัติการแพ้','Treatment':'ประวัติการรักษา','Other conditions':'ภาวะอื่น ๆ (กาย/ใจ)','Family':'ครอบครัว','Childhood':'วัยเด็ก','Turning point':'จุดเปลี่ยนในชีวิต','Life now':'ชีวิตตอนนี้ / อาชีพ','Important people':'คนสำคัญ','Goals & dreams':'เป้าหมาย / ความฝัน','Secret':'ความลับ','The whole story':'เรื่องราวโดยรวม',
+'Likes':'ชอบ','Dislikes':'ไม่ชอบ','Fears':'กลัว','Talents':'ความสามารถพิเศษ','Hobbies':'งานอดิเรก','Other notes':'อื่น ๆ','♡ Likes':'♡ ชอบ','✕ Dislikes':'✕ ไม่ชอบ','! Fears':'! กลัว','✧ Talents':'✧ ความสามารถพิเศษ','✧ Hobbies':'✧ งานอดิเรก','Outside Docs link':'ลิงก์ Docs ภายนอก','(optional)':'(ไม่บังคับ)',
 'Send in chat':'ส่งในแชท','Your friend gets a card with a Follow button.':'เพื่อนจะได้การ์ดที่มีปุ่ม Follow','Your friend gets a card that opens it.':'เพื่อนจะได้การ์ดที่กดเปิดดูได้','Follow someone first to send them things.':'follow ใครสักคนก่อนถึงจะส่งได้','Sent':'ส่งแล้ว','Sent ✓':'ส่งแล้ว ✓','View':'ดู','Profile':'โปรไฟล์',
 'Who is it for?':'โค้ดนี้ให้ใคร?','(only you see this)':'(เห็นแค่คุณ)','e.g. Ploy and her sister':'เช่น พลอยกับน้องสาว','Edit code':'แก้ไขโค้ด','Code updated':'แก้ไขโค้ดแล้ว','Could not update the code':'แก้ไขโค้ดไม่สำเร็จ','Sign-ups':'จำนวนบัญชี',
 'Follow':'ฟอลโลว์','✓ Following':'✓ ฟอลโลว์กันแล้ว','Requested':'ส่งคำขอแล้ว','Accept':'ยอมรับ','Find someone':'ค้นหาเพื่อน','Type their exact @username, or look through a friend’s follows.':'พิมพ์ @username ให้ตรง หรือดูจากรายชื่อ follow ของเพื่อน','My follows':'follow ของฉัน',
@@ -2329,6 +2495,8 @@ snail:['หอยทาก','คิดว่าคุณตอบช้าเห
  summon:['อัญเชิญ','จุดธูปอัญเชิญคุณอยู่'],stare:['จ้อง','กำลังจ้องคุณ'],hi:['ฮัลโหล?','ฮัลโหล? ฮัลโหลล?? อยู่มั้ยยย??? ฮั๊ลโหล๊???']};
 const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const THR=[
+ [/^About (.+)$/,'เกี่ยวกับ $1'],[/^Read (.+)’s blog$/,'อ่านบล็อกของ $1'],[/^(.+) already has a blog\. Pasting again replaces it\.$/,'$1 มีบล็อกแล้ว วางใหม่จะแทนที่ของเดิม'],[/^character blog · (.+)$/,'บล็อกตัวละคร · $1'],[/^aka “(.+)”$/,'ชื่อเล่น “$1”'],[/^posted on parlour ✦ (.+)$/,'ลงไว้ใน parlour ✦ $1'],
+ [/^Every box is optional\. Empty boxes are hidden on the page\. Followers of (.+) can read it\.$/,'ทุกช่องไม่บังคับ ช่องว่างจะไม่แสดงในหน้า คนที่ follow $1 อ่านได้'],[/^Open (.+)’s file$/,'เปิดแฟ้มของ $1'],[/^(\d+) y\/o$/,'$1 ปี'],
  [/^wants to follow (.+)\. If you accept, you can both see each other\.$/,'ขอ follow $1 ถ้ายอมรับ จะเห็นกันทั้งสองฝ่าย'],[/^Follow each other to see (.+)’s profile and posts\.$/,'follow กันก่อนถึงจะเห็นโปรไฟล์และโพสต์ของ $1'],[/^(\d+) follows?$/,'follow $1'],[/^Follow requests \((\d+)\)$/,'คำขอ follow ($1)'],[/^(.+)’s follows$/,'follow ของ $1'],[/^(\d+) (people|person)$/,'$1 คน'],
  [/^✦ (.+) accepted your follow request$/,'✦ $1 ยอมรับคำขอ follow แล้ว'],[/^(.+) wants to follow you$/,'$1 ขอ follow คุณ'],[/^(.+) accepted your follow request ✦$/,'$1 ยอมรับคำขอ follow แล้ว ✦'],[/^You and (.+) now follow each other ✦$/,'คุณกับ $1 follow กันแล้ว ✦'],
  [/^Cancel your follow request to (.+)\?$/,'ยกเลิกคำขอ follow ถึง $1?'],[/^Unfollow (.+)\? You will both stop seeing each other’s posts and profiles\. Old chats stay\.$/,'เลิก follow $1? จะไม่เห็นโปรไฟล์และโพสต์ของกันและกันอีก แชทเดิมยังอยู่'],
