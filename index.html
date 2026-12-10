@@ -1621,7 +1621,7 @@ function vDocEdit(D){
  </div>`;
 }
 function docGather(){const dr=S.docDraft||(S.docDraft={f:{},img:''});document.querySelectorAll('[data-dk]').forEach(el=>{dr.f[el.dataset.dk]=el.value});return dr}
-function docDecode(code){code=String(code||'').trim();const m=code.match(/PARLOURDOC1:([A-Za-z0-9+/=_-]+)/);if(!m)return null;
+function docDecode(code){code=String(code||'').replace(/\s+/g,'').replace(/[“”"']/g,'');const m=code.match(/PARLOURDOC1[:：]([A-Za-z0-9+/=_-]+)/i);if(!m)return null;
  try{const b=m[1].replace(/-/g,'+').replace(/_/g,'/');const json=decodeURIComponent(escape(atob(b)));const o=JSON.parse(json);if(!o||typeof o!=='object')return null;
   const f={};for(const k of DOC_KEYS)if(o.d&&o.d[k]!=null&&typeof o.d[k]!=='boolean')f[k]=String(o.d[k]).slice(0,4000);return{f,photo:typeof o.p==='string'&&o.p.startsWith('data:image/')?o.p:''}}catch(e){return null}}
 async function dataUrlBlob(u){const r=await fetch(u);return await r.blob()}
@@ -1784,10 +1784,10 @@ const A={
  async delturn(el){if(!await ask('Delete this post from the scene?'))return;try{await meCol('acts').doc(el.dataset.id).delete()}catch(e){fail(e)}},
  rptab(el){S.rptab=el.dataset.t;render()},
  async docpaste(){try{const t=await navigator.clipboard.readText();const el=document.querySelector('[data-k="doc-code"]');if(el)el.value=t}catch(e){toast('Press and hold the box, then Paste')}},
- async docpost(){const r=docDecode(val('doc-code'));if(!r)return toast('That code doesn’t look right. Copy it again from the sheet.',true);
+ async docpost(){const raw=document.querySelector('[data-k="doc-code"]')?.value||'';if(!raw.trim())return toast('Paste the code from the sheet first',true);const r=docDecode(raw);if(!r)return toast('That code doesn’t look right. Copy it again from the sheet.',true);if(!Object.keys(r.f).length&&!r.photo)return toast('That character is empty in the sheet',true);
   S.busy=true;render();let img=docOf(S.me)?.img||'';
   if(r.photo&&S.assets){try{img=await upload(await dataUrlBlob(r.photo))}catch(e){}}
-  const ok=await saveProfile({doc:{f:r.f,img,at:Date.now()}});S.busy=false;if(ok){clear('doc-code');toast('Posted to the blog ✦');go('doc',S.me)}else render()},
+  const doc={f:r.f,img,at:Date.now()};const ok=await saveProfile({doc});S.busy=false;if(ok){if(S.allP[S.me])S.allP[S.me]={...S.allP[S.me],doc};applyVis();S.ver++;clear('doc-code');toast('Posted to the blog ✦');go('doc',S.me)}else render()},
  async docdel(){if(!await ask('Remove the character blog? You can paste it again any time.'))return;if(await saveProfile({doc:null})){toast('Removed');render()}},
  async folask(el){const u=el.dataset.id;el.disabled=true;try{await LKR().ask(S.me,u);S.links=[...S.links.filter(l=>!(l.a===S.me&&l.b===u)),{a:S.me,b:u,ok:false,at:Date.now(),okAt:0}];bump();toast('Follow request sent');relinks()}catch(e){fail(e);el.disabled=false}},
  async folcancel(el){const u=el.dataset.id;if(!await ask('Cancel your follow request to '+name(u)+'?'))return;try{await LKR().remove(S.me,u);S.links=S.links.filter(l=>!(l.a===S.me&&l.b===u));bump();relinks()}catch(e){fail(e)}},
@@ -2347,6 +2347,7 @@ function folListDialog(u){
 }
 // ================= Thai interface =================
 const TH={
+'Paste the code from the sheet first':'วางโค้ดจากชีตก่อน','That character is empty in the sheet':'ตัวละครนี้ในชีตยังว่างอยู่',
 'Character blog':'บล็อกตัวละคร','No character blog yet.':'ยังไม่มีบล็อกตัวละคร','⇣ Paste from character sheet':'⇣ วางจาก character sheet','⇣ Update from sheet':'⇣ อัปเดตจากชีต','Paste from character sheet':'วางจาก character sheet','Post to blog':'ลงบล็อก','Posting…':'กำลังลง…','Open blog':'เปิดบล็อก','Remove':'ลบ',
 'Posted to the blog ✦':'ลงบล็อกแล้ว ✦','Remove the character blog? You can paste it again any time.':'ลบบล็อกตัวละคร? วางใหม่ได้ทุกเมื่อ','Removed':'ลบแล้ว','Make character blog':'ทำบล็อกตัวละคร','Update character blog':'อัปเดตบล็อกตัวละคร',
 'Birthday':'วันเกิด','The story so far':'เรื่องราว','Little things':'เรื่องเล็ก ๆ','♡ loves':'♡ ชอบ','✕ not a fan of':'✕ ไม่ชอบ','! scared of':'! กลัว','— dreams & goals':'— ความฝันและเป้าหมาย','✎ Education':'✎ การศึกษา','✚ Health':'✚ สุขภาพ','✚ Allergies':'✚ ประวัติการแพ้','✚ Treatment':'✚ การรักษา','✚ Good to know':'✚ ข้อควรรู้','✦ Other notes':'✦ อื่น ๆ',
