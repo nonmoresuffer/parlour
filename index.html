@@ -398,6 +398,54 @@ h2{font-size:22px}h3{font-size:17px}
 .prof h1.pname{color:var(--ac2);text-shadow:2px 2px 0 color-mix(in srgb,var(--ac) 45%,transparent)}
 :root[data-pal=cyber] .sb,:root[data-pal=cyber] .nt>span:last-child,:root[data-pal=cyber] main>.wrapc>.row .btn.gh{color:#fff}
 :root[data-pal=cyber] .stories .sb{text-shadow:0 1px 2px rgba(0,0,0,.35)}
+
+/* ---------- share, dice, OOC, roleplay ---------- */
+.acts .shb{margin-left:auto}
+.shimg{border:2px dashed var(--ln);border-radius:16px;min-height:220px;display:grid;place-items:center;background:var(--sf2);overflow:hidden}
+.shimg.multi{display:block;max-height:52vh;overflow-y:auto;padding:6px}.shimg.multi img{max-height:none;margin-bottom:4px;border-radius:10px}.pgn{display:block;text-align:center;font-size:12px;color:var(--mu);margin-bottom:10px}
+.shimg img{display:block;width:100%;max-height:52vh;object-fit:contain;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.emo{font-size:19px;line-height:1}
+.oocb{border:1.5px dashed var(--ln);background:var(--sf);color:var(--mu);border-radius:999px;font:600 13px var(--f,inherit);padding:6px 12px;min-height:34px;letter-spacing:.04em;flex:none}
+.oocb.on{border-style:solid;border-color:var(--ac);background:var(--sf2);color:var(--lo,var(--ac))}
+.rptools{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px dashed var(--ln)}
+.in.oocin{border-style:dashed;border-color:var(--ac);background:var(--sf2)}
+.ooct{display:inline-block;font:600 10.5px/1 var(--f,inherit);letter-spacing:.08em;border:1px solid currentColor;border-radius:6px;padding:2px 5px;margin-right:6px;vertical-align:2px;opacity:.75}
+.msg.ooc{font-style:italic;opacity:.85;border-style:dashed!important}
+.msg.th.ooc{background:transparent}
+.msg.dmsg{padding:8px 12px}
+.dice{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-style:normal}
+.dice .dz{font-size:22px}.dice .dt{font:700 26px/1 'Fredoka','IBM Plex Sans Thai',sans-serif}.dice .dd{font-size:13px;opacity:.85}
+.dice.nat20 .dt{color:#FFD84D;text-shadow:0 0 8px rgba(255,216,77,.8),1px 1px 0 #0066FF}.dice.nat1 .dt{color:#E0267F}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}.dgrid .nb{min-height:44px;justify-content:center;font-weight:700}
+.step{display:inline-flex;align-items:center;gap:10px;margin-top:4px}.step b{min-width:28px;text-align:center;font-size:18px}
+.rpentry{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--edge,var(--ln));border-radius:var(--rs);background:linear-gradient(90deg,var(--sf2),var(--sf));padding:10px 14px;color:var(--ink);box-shadow:3px 3px 0 color-mix(in srgb,var(--edge,var(--ln)) 35%,transparent)}
+.rpic{font-size:28px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--sf);border:1.5px solid var(--ln);flex:none}
+.rpth{width:50px;height:50px;border-radius:14px!important;object-fit:cover;display:grid;place-items:center;font-size:24px;flex:none;background:linear-gradient(135deg,#FFD1F3,#CCF6FF)}
+.rpc{display:flex;flex-direction:column;border-radius:var(--rs);overflow:hidden}
+.card.post .rpc{border:2px solid var(--edge,var(--ln));background:var(--sf2)}
+.rpcov{height:170px;background-size:cover;background-position:center;border-bottom:2px solid var(--edge,var(--ln))}
+.rpb{padding:14px 18px;display:flex;flex-direction:column;gap:6px}
+.rpk{font:400 17px var(--fp,'VT323',monospace);letter-spacing:.05em;color:var(--mu)}
+.rpt{margin:0;font:600 24px/1.2 var(--fh,'Pixelify Sans','IBM Plex Sans Thai',sans-serif);color:var(--ac2,var(--ink))}
+.rpprem{white-space:pre-wrap;overflow-wrap:anywhere}
+.cavs{display:inline-flex;align-items:center}.cavs .av{margin-left:-8px;border:2px solid var(--sf)}.cavs .av:first-child{margin-left:0}
+.turns{display:flex;flex-direction:column;gap:10px}
+.turn{display:flex;gap:12px;background:var(--sf);border:1.5px solid var(--ln);border-radius:var(--rs);padding:12px 14px}
+.turn.mine{border-color:color-mix(in srgb,var(--ac) 60%,var(--ln));background:linear-gradient(180deg,var(--sf),var(--sf2))}
+.ttext{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px;line-height:1.65}
+.ttools{margin-left:auto;display:inline-flex;gap:10px}
+.tooc{font-size:14px;color:var(--mu);font-style:italic;padding:4px 12px;border-left:3px dashed var(--ln);display:flex;flex-wrap:wrap;align-items:center;gap:4px;overflow-wrap:anywhere}
+.tooc b{color:var(--ink);font-style:normal}
+.rpcomp textarea{min-height:84px}
+.invnote{display:block;font-size:14px;color:var(--ink);margin:2px 0}
+.mcard{display:flex;flex-direction:column;gap:10px;background:var(--sf);color:var(--ink);border:1.5px solid var(--edge,var(--ln));border-radius:16px;padding:10px 12px;min-width:200px;max-width:280px;text-align:left;font:inherit;font-style:normal;margin:2px 0}
+button.mcard{padding:0;overflow:hidden;cursor:pointer}.mcimg{width:100%;height:140px;object-fit:cover;display:block}.mcb{padding:8px 12px 10px;display:block}
+.mcardb{display:flex;gap:8px;flex-wrap:wrap}.msg .mcard .btn{font-style:normal}
+.lockc{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:420px;padding:22px}
+.pstats .link{color:inherit;font:inherit;padding:0}
+.rpfilter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fchip{border:1.5px dashed var(--ln);background:var(--sf);color:var(--mu);border-radius:999px;padding:6px 14px;min-height:36px;font-weight:600;font-size:14px}
+.fchip.on{border-style:solid;border-color:var(--edge,var(--ac));background:var(--sf2);color:var(--ink)}
 </style>
 <div id="app"><main><div class="empty">Opening the parlour…</div></main></div>
 <div id="toasts" aria-live="polite"></div>
@@ -647,12 +695,14 @@ h2{font-size:22px}h3{font-size:17px}
   };
 
   // ---------- owner tools (checked again on the server) ----------
-  const rpc = async (name, args) => { const { data, error } = await sb.rpc(name, args || {}); if (error) fail(/NOT_ADMIN/.test(error.message) ? 'Only the site owner can do that.' : /duplicate|already/.test(error.message) ? 'That code already exists' : error.message); return data; };
+  const rpc = async (name, args) => { const { data, error } = await sb.rpc(name, args || {}); if (error) fail(/NOT_ADMIN/.test(error.message) ? 'Only the site owner can do that.' : /duplicate|already/.test(error.message) ? 'That code already exists' : /BAD_LIMIT/.test(error.message) ? 'That limit is lower than the times it was already used' : /NO_SUCH_CODE/.test(error.message) ? 'That code no longer exists' : error.message); return data; };
   const admin = {
     isAdmin: async () => { if (!sb || !uid) return false; try { return !!(await rpc('is_admin')); } catch (e) { return false; } },
     listInvites: async () => (await rpc('admin_list_invites')) || [],
     createInvite: (code, max) => rpc('admin_create_invite', { p_code: code, p_max: max }),
     deleteInvite: (code) => rpc('admin_delete_invite', { p_code: code }),
+    setInviteMax: (code, max) => rpc('admin_set_invite_max', { p_code: code, p_max: max }),
+    setInviteNote: (code, note) => rpc('admin_set_invite_note', { p_code: code, p_note: note }),
     listMembers: async () => ((await rpc('admin_list_members')) || []).map((m) => ({ uid: m.uid, username: m.username, code: m.code, at: new Date(m.created_at).getTime() })),
     resetPassword: (id, pw) => rpc('admin_reset_password', { p_uid: id, p_pw: pw }),
     async backup() {
@@ -697,8 +747,31 @@ h2{font-size:22px}h3{font-size:17px}
     },
   };
 
+  // ---------- follows between characters (needs parlour-update-4) ----------
+  const linkCbs = new Set(); let lch = null;
+  const card = (r) => ({ id: r.id, name: r.name || '', handle: r.handle || '', av: r.av || '' });
+  const rowL = (r) => ({ a: r.a, b: r.b, ok: !!r.ok, at: Date.parse(r.created_at) || 0, okAt: r.ok_at ? Date.parse(r.ok_at) : 0 });
+  const links = {
+    async list() {
+      const { data, error } = await sb.from('links').select('a,b,ok,created_at,ok_at').limit(5000);
+      if (error) { if (/relation .*links|does not exist|schema cache/i.test(error.message || '')) return null; throw wrap(error); }
+      return (data || []).map(rowL);
+    },
+    async ask(a, b) { const { error } = await sb.from('links').insert({ a, b }); if (error && !/duplicate/.test(error.message)) throw wrap(error); },
+    async accept(a, b) { const { error } = await sb.from('links').update({ ok: true, ok_at: new Date().toISOString() }).eq('a', a).eq('b', b); if (error) throw wrap(error); },
+    async remove(a, b) { const { error } = await sb.from('links').delete().eq('a', a).eq('b', b); if (error) throw wrap(error); },
+    async find(h) { const { data, error } = await sb.rpc('find_member', { h }); if (error) throw wrap(error); return data && data[0] ? card(data[0]) : null; },
+    async cards(ids) { if (!ids.length) return []; const { data, error } = await sb.rpc('member_cards', { ids }); if (error) throw wrap(error); return (data || []).map(card); },
+    async contacts() { const { data, error } = await sb.rpc('contacts'); if (error) return []; return (data || []).map(card); },
+    onChange(cb) {
+      linkCbs.add(cb);
+      if (!lch) lch = sb.channel('parlour-links').on('postgres_changes', { event: '*', schema: 'public', table: 'links' }, () => linkCbs.forEach((f) => f())).subscribe();
+      return () => linkCbs.delete(cb);
+    },
+  };
+
   window.NEST_RUNTIME = {
-    auth, admin, push,
+    auth, admin, push, links,
     use: async (name) => { await ready; return { db, user, room, assets }[name] ?? null; },
   };
 
@@ -744,10 +817,12 @@ const IC={
  doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>'};
 IC.lock='<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';IC.copy='<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>';
 IC.poll='<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';IC.search='<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>';IC.smile='<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><circle cx="9" cy="10" r=".8" fill="currentColor"/><circle cx="15" cy="10" r=".8" fill="currentColor"/>';
+IC.share='<path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>';
 IC.palette='<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-.9-.7-1.2-.7-2s.6-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/>';
 const svg=k=>R('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>');
 const EMO=['😊','😂','🥲','😌','🤍','✨','👀','🌹','☕','🍷'];
-const ROUTES=['feed','friends','chat','notifications','edit','admin'];
+const ROUTES=['feed','friends','chat','notifications','edit','admin','rp'];
+const DEEP=/^(post|u|rp)\/(.+)$/;
 function LANG(){try{return localStorage.getItem('parlour-lang')==='th'?'th':'en'}catch(e){return S?.lang||'en'}}
 const LOC=()=>LANG()==='th'?'th-TH':'en-GB';
 function setLang(l){try{localStorage.setItem('parlour-lang',l)}catch(e){}S.lang=l;document.documentElement.lang=l;lastView='';render();setTimeout(()=>tr(document.body),30)}
@@ -797,15 +872,22 @@ const lateChip=t=>{const d=new Date(t);const hr=d.getHours();return hr<5?h`<span
 const isBday=u=>prof(u)?.bd===mmddNow();
 
 // ================= state =================
-const S={db:null,user:null,room:null,assets:null,me:null,canWrite:true,ready:false,slow:false,
+const S={allP:{},cards:{},links:[],linksOn:false,found:undefined,rpf:(()=>{try{return{dice:true,ooc:true,...JSON.parse(localStorage.getItem('parlour-rpf')||'{}')}}catch(e){return{dice:true,ooc:true}}})(),ooc:{},rptab:'on',editTurn:null,db:null,user:null,room:null,assets:null,me:null,canWrite:true,ready:false,slow:false,
  profiles:{},posts:{},acts:{},groups:{},subs:{},priv:{},online:{},
  view:'feed',vid:null,fmode:'posts',ptab:{},openCm:{},replyTo:{},editing:{},expand:{},hist:[],
  compose:{files:[]},bootAt:Date.now(),ver:0,D:null,dver:-1,busy:false};
 const prof=u=>S.profiles[u];
-const name=u=>prof(u)?.name||'Someone';
-const handle=u=>prof(u)?.handle?'@'+prof(u).handle:'';
+const LKR=()=>(window.NEST_RUNTIME||window.claude)?.links;
+const isMineId=u=>!!S.acct&&(u===S.acct||String(u).startsWith(S.acct+'.'));
+const linkOf=(x,y)=>S.links.find(l=>(l.a===x&&l.b===y)||(l.a===y&&l.b===x));
+const linked=(x,y)=>S.links.some(l=>l.ok&&((l.a===x&&l.b===y)||(l.a===y&&l.b===x)));
+const vis=u=>!S.linksOn||isMineId(u)||linked(S.me,u);
+const pinfo=u=>S.profiles[u]||S.allP[u]||S.cards[u];
+function applyVis(){const o={};for(const u in S.allP)if(vis(u))o[u]=S.allP[u];S.profiles=o}
+const name=u=>pinfo(u)?.name||'Someone';
+const handle=u=>pinfo(u)?.handle?'@'+pinfo(u).handle:'';
 const isMe=u=>u===S.me;
-function avatar(u,size=40){const p=prof(u);const src=safeUrl(p?.av);const st='width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*.44)+'px';
+function avatar(u,size=40){const p=pinfo(u);const src=safeUrl(p?.av);const st='width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*.44)+'px';
  return src?h`<img class="av" src="${src}" alt="" style="${st}" loading="lazy">`:h`<span class="av" style="${st}">${(p?.name||'?').trim().charAt(0).toUpperCase()}</span>`}
 const online=u=>Object.values(S.online).some(p=>p.uid===u);
 const noteOf=u=>{const n=prof(u)?.note;return n&&n.text&&Date.now()-n.at<864e5?n.text:''};
@@ -815,7 +897,7 @@ function derive(){
  if(S.dver===S.ver)return S.D;
  const acts=[],posts=[];
  for(const u in S.acts)for(const a of S.acts[u])acts.push(a);
- for(const u in S.posts)for(const p of S.posts[u])posts.push(p);
+ for(const u in S.posts)if(vis(u))for(const p of S.posts[u])posts.push(p);
  acts.sort((a,b)=>b.at-a.at);posts.sort((a,b)=>b.at-a.at);
  const me=S.me,rd=prof(me)?.rd||{};
  const likes={},cms={};
@@ -844,11 +926,19 @@ function derive(){
 
  const dms=acts.filter(a=>a.t==='dm'&&(a.by===me||a.to===me));
  const unDm={};for(const m of dms)if(m.to===me&&m.at>(rd[m.by]||0))unDm[m.by]=(unDm[m.by]||0)+1;
- for(const e of lvlEv)notifs.push(e);notifs.sort((x,y)=>y.at-x.at);
+ for(const e of lvlEv)notifs.push(e);
+ const folReq=S.linksOn?S.links.filter(l=>!l.ok&&l.b===me&&!isMineId(l.a)).sort((x,y)=>y.at-x.at):[];
+ if(S.linksOn)for(const l of S.links)if(l.ok&&l.a===me&&l.okAt)notifs.push({t:'fol',by:l.b,at:l.okAt,id:'fol~'+l.b});
+ notifs.sort((x,y)=>y.at-x.at);
  const unNotif=notifs.filter(n=>n.at>(S.priv.lastNotif||0)).length;
  const stories=posts.filter(p=>p.k==='story'&&Date.now()-p.at<864e5&&(p.by===me||p.aud!=='close'||levelOf(cl[p.by]||0).i>=2));
+ // roleplay: scenes are posts (k:'rp'), turns are acts (t:'rpl')
+ const scenes=posts.filter(p=>p.k==='rp');const scSet={};for(const p of scenes)scSet[p.pk]=p;
+ const turns={};for(let i=acts.length-1;i>=0;i--){const a=acts[i];if(a.t==='rpl'&&a.sc&&scSet[a.sc])(turns[a.sc]=turns[a.sc]||[]).push(a)}
+ const castOf=pk=>{const p=scSet[pk];if(!p)return[];const o=[p.by,...(p.cast||[])];for(const a of turns[pk]||[])if(!o.includes(a.by))o.push(a.by);return o.filter(u=>pinfo(u))};
+ const unRp={};for(const p of scenes){if(!castOf(p.pk).includes(me))continue;const n=(turns[p.pk]||[]).filter(a=>a.by!==me&&a.at>(rd['rp:'+p.pk]||0)).length;if(n)unRp[p.pk]=n}
  const msgBy={};for(const m of dms)msgBy[m.by+'~'+m.id]=m;for(const m of gms)msgBy[m.by+'~'+m.id]=m;
- S.D={acts,posts,likes,cms,rx,votes,pairOf,notifs,unNotif:unNotif+relReq.length+loverReq.length,loverReq,dms,unDm,unG,groups,gset,gms,msgBy,cl,relMutual,relReq,unDmTotal:Object.values(unDm).reduce((a,b)=>a+b,0)+Object.values(unG).reduce((a,b)=>a+b,0),stories,
+ S.D={folReq,scenes,scSet,turns,castOf,unRp,unRpTotal:Object.values(unRp).reduce((a,b)=>a+b,0),acts,posts,likes,cms,rx,votes,pairOf,notifs,unNotif:unNotif+relReq.length+loverReq.length+folReq.length,loverReq,dms,unDm,unG,groups,gset,gms,msgBy,cl,relMutual,relReq,unDmTotal:Object.values(unDm).reduce((a,b)=>a+b,0)+Object.values(unG).reduce((a,b)=>a+b,0),stories,
   postsOf:u=>posts.filter(p=>p.by===u&&p.k!=='story'),seen:pk=>acts.some(a=>a.t==='sview'&&a.by===me&&a.pk===pk)};
  S.dver=S.ver;return S.D;
 }
@@ -893,11 +983,12 @@ function go(view,vid=null,isBack){
  const hs=ROUTES.includes(view)&&!vid?'#'+view:'';
  if(hs&&location.hash!==hs)history.replaceState(null,'',hs);
  presence();render()}
-window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(ROUTES.includes(v)&&(S.view!==v||S.vid))go(v)});
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);const m=v.match(DEEP);if(m){const id=decodeURIComponent(m[2]);if(S.view!==m[1]||S.vid!==id)go(m[1],id);return}if(ROUTES.includes(v)&&(S.view!==v||S.vid))go(v)});
 function afterEnter(){
  const D=derive();
  if(S.view==='notifications'){S.nlast=S.priv.lastNotif||0;if(D.notifs[0]&&D.notifs[0].at>S.nlast)savePriv({lastNotif:Date.now()})}
  if(S.view==='chat'&&S.vid)markRead(S.vid);
+ if(S.view==='rp'&&S.vid){markRp(S.vid);const D2=derive();if((D2.turns[S.vid]||[]).length>2)requestAnimationFrame(()=>document.querySelector('.rpcomp')?.scrollIntoView({block:'end'}))}
 }
 
 // ================= shell =================
@@ -909,7 +1000,7 @@ function shell(body){
  if(!S.ready||!prof(S.me))return h`<header class="top"><div class="top-in">${brand}${pal}</div></header><main><div class="wrapc" style="max-width:520px">${body}</div></main>`;
  const D=derive();const v=S.view;const meOn=(v==='u'&&S.vid===S.me)||v==='edit';
  const tab=(id,lab,ic,n,on)=>{const act=on??(v===id);return h`<button class="${act?'on':''}" data-a="go" data-v="${id}" ${id==='u'?R('data-id="'+esc(S.me)+'"'):''} ${act?R('aria-current="page"'):''}>${svg(ic)}${lab}${n?h`<span class="badge">${n}</span>`:''}</button>`};
- const navs=h`${tab('feed','Feed','home',0,v==='feed'||v==='post')}${tab('friends','Friends','users')}${tab('chat','Chats','chat',D.unDmTotal)}${tab('notifications','Notifications','bell',D.unNotif)}${tab('u',(myChars().length>1?name(S.me).split(' ')[0]:'Me'),'me',0,meOn)}`;
+ const navs=h`${tab('feed','Feed','home',0,v==='feed'||v==='post')}${tab('friends','Friends','users')}${tab('chat','Chats','chat',D.unDmTotal+D.unRpTotal,v==='chat'||v==='rp')}${tab('notifications','Notifications','bell',D.unNotif)}${tab('u',(myChars().length>1?name(S.me).split(' ')[0]:'Me'),'me',0,meOn)}`;
  const a2hs=!window.NEST_DEMO&&!S.hideA2hs&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&(()=>{try{return!localStorage.getItem('parlour-a2hs')}catch(e){return true}})();
  const RTp=(window.NEST_RUNTIME||window.claude)?.push;if(RTp&&S.pushSt==null&&!S.pushChecking&&prof(S.me)){S.pushChecking=1;RTp.status().then(v=>{S.pushSt=v;S.pushChecking=0;render()})}
  const pushHint=RTp&&S.pushSt==='off'&&!S.hidePush&&v==='feed'&&(()=>{try{return!localStorage.getItem('parlour-push-hint')}catch(e){return true}})();
@@ -924,7 +1015,7 @@ function viewHtml(){
  if(!prof(S.me))return vSetup();
  const D=derive();
  switch(S.view){case'friends':return vFriends(D);case'u':return vProfile(D,S.vid);case'post':return vPost(D,S.vid);
-  case'chat':return S.vid?vChat(D,S.vid):vChatList(D);case'notifications':return vNotif(D);case'edit':return vEdit(D);case'search':return vSearch(D);case'admin':return vAdmin(D);default:return vFeed(D)}
+  case'chat':return S.vid?vChat(D,S.vid):vChatList(D);case'notifications':return vNotif(D);case'edit':return vEdit(D);case'search':return vSearch(D);case'admin':return vAdmin(D);case'rp':return S.vid?vRP(D,S.vid):vRPList(D);default:return vFeed(D)}
 }
 const backBtn=()=>S.hist.length?h`<button class="btn gh sm" style="margin-bottom:14px;align-self:flex-start" data-a="back">← Back</button>`:'';
 
@@ -962,7 +1053,8 @@ function vAdmin(D){
    <div class="row wrap" style="align-items:flex-end"><label class="f grow">Code<input class="in" data-k="ad-code" maxlength="30" autocapitalize="characters" placeholder="e.g. TEA-PARTY"></label>
     <label class="f" style="width:110px">Sign-ups<input class="in" type="number" min="1" max="60" value="1" data-k="ad-max"></label>
     <button class="btn gh" data-a="adrand">Random</button><button class="btn" data-a="adcreate">Create</button></div>
-   <div class="list">${a.invites.length?a.invites.map(v=>h`<div class="frow" style="min-height:58px;flex-wrap:wrap;gap:8px 12px"><span style="flex:1 1 100%;min-width:0"><b style="font-family:var(--fp);font-size:20px;letter-spacing:.06em;white-space:nowrap">${v.code}</b><span class="xs mu" style="display:block">Used ${v.uses} of ${v.max_uses}${v.uses>=v.max_uses?' · full':''}</span></span><span class="grow"></span><button class="btn gh sm" data-a="adcopy" data-c="${v.code}">${svg('copy')} Copy invite</button><button class="link" data-a="addel" data-c="${v.code}">Delete</button></div>`):h`<div class="empty">No codes yet.</div>`}</div>
+   ${AD.setInviteNote?h`<label class="f">Who is it for? <span class="xs mu">(only you see this)</span><input class="in" data-k="ad-note" maxlength="60" placeholder="e.g. Ploy and her sister"></label>`:''}
+   <div class="list">${a.invites.length?a.invites.map(v=>h`<div class="frow" style="min-height:58px;flex-wrap:wrap;gap:8px 12px"><span style="flex:1 1 100%;min-width:0"><b style="font-family:var(--fp);font-size:20px;letter-spacing:.06em;white-space:nowrap">${v.code}</b>${v.note?h`<span class="ugc invnote">✎ ${v.note}</span>`:''}<span class="xs mu" style="display:block">Used ${v.uses} of ${v.max_uses}${v.uses>=v.max_uses?' · full':''}</span></span><span class="grow"></span><button class="btn gh sm" data-a="adcopy" data-c="${v.code}">${svg('copy')} Copy invite</button>${AD.setInviteMax?h`<button class="btn gh sm" data-a="adlim" data-c="${v.code}" data-u="${v.uses}" data-m="${v.max_uses}" data-n="${v.note||''}">Edit</button>`:''}<button class="link" data-a="addel" data-c="${v.code}">Delete</button></div>`):h`<div class="empty">No codes yet.</div>`}</div>
   </section>
   ${AD.backup?h`<section class="card stack"><h3>Backup</h3>
    <div class="xs mu">Download everything (profiles, posts, chats, groups, invite codes) as one file and keep it somewhere safe, like Google Drive. Photos stay in Supabase; the file keeps their links. The free plan has no automatic backups, so do this every week or two.</div>
@@ -970,7 +1062,7 @@ function vAdmin(D){
    <button class="btn" style="align-self:flex-start" data-a="backup" ${S.busy?'disabled':''}>${S.busy?'Preparing…':'⬇ Download backup'}</button></section>`:''}
   <section class="card stack"><h3>Members</h3>
    <div class="xs mu">If someone forgets their password, tap Reset password. You'll get a temporary password to send them; they can change it in Edit profile.</div>
-   <div class="list">${a.members.length?a.members.map(m=>h`<div class="frow" style="min-height:62px">${avatar(m.uid,40)}<span class="grow" style="min-width:0"><b class="ell" style="display:block">${prof(m.uid)?.name||'(no profile yet)'} <span class="handle">${handle(m.uid)}</span></b><span class="xs mu ell" style="display:block">@${m.username} · code ${m.code||'—'} · ${new Date(m.at).toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'})}</span></span>${isMe(m.uid)?'':h`<button class="btn gh sm" data-a="adreset" data-id="${m.uid}" data-u="${m.username}">Reset password</button>`}</div>`):h`<div class="empty">Loading…</div>`}</div>
+   <div class="list">${a.members.length?a.members.map(m=>h`<div class="frow" style="min-height:62px">${avatar(m.uid,40)}<span class="grow" style="min-width:0"><b class="ell" style="display:block">${prof(m.uid)?.name||'(no profile yet)'} <span class="handle">${handle(m.uid)}</span></b><span class="xs mu ell" style="display:block">@${m.username} · code ${m.code||'—'}${(a.invites.find(v=>v.code===m.code)||{}).note?' ('+a.invites.find(v=>v.code===m.code).note+')':''} · ${new Date(m.at).toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'})}</span></span>${isMe(m.uid)?'':h`<button class="btn gh sm" data-a="adreset" data-id="${m.uid}" data-u="${m.username}">Reset password</button>`}</div>`):h`<div class="empty">Loading…</div>`}</div>
   </section></div>`;
 }
 async function loadAdmin(){const AD=(window.NEST_RUNTIME||window.claude).admin;try{const[invites,members]=await Promise.all([AD.listInvites(),AD.listMembers()]);S.adm={invites,members}}catch(e){toast(e.message||"Couldn't load admin data",true);S.adm={invites:[],members:[]}}S.admLoading=false;render()}
@@ -1012,7 +1104,7 @@ function vSearch(D){
 }
 function vFeed(D){
  const photo=S.fmode==='photos';
- const ps=D.posts.filter(p=>photo?p.k==='photo':(p.k==='post'||p.k==='blog'||p.k==='rel'||p.k==='lvl'));
+ const ps=D.posts.filter(p=>photo?p.k==='photo':(p.k==='post'||p.k==='blog'||p.k==='rel'||p.k==='lvl'||p.k==='rp'));
  return h`<div class="wrapc stack" style="gap:18px">
   ${storiesBar(D)}
   <div class="row wrap"><h1 class="grow">Feed</h1><button class="ibtn" data-a="go" data-v="search" title="Search" aria-label="Search">${svg('search')}</button><div class="seg" role="tablist" aria-label="Feed mode"><button role="tab" aria-selected="${!photo}" class="${photo?'':'on'}" data-a="fmode" data-m="posts">Posts</button><button role="tab" aria-selected="${photo}" class="${photo?'on':''}" data-a="fmode" data-m="photos">Photos</button></div></div>
@@ -1038,16 +1130,16 @@ function postCard(D,p,full,pinned){
   <div class="row"><button class="me-btn" data-a="go" data-v="u" data-id="${p.by}" aria-label="${name(p.by)}">${avatar(p.by,42)}</button>
    <div class="grow" style="min-width:0;line-height:1.35"><b>${name(p.by)}</b> <span class="handle">${handle(p.by)}</span><div class="xs mu">${ago(p.at)}${p.edited?' · edited':''}</div></div>${lateChip(p.at)}
    ${mine&&!editing&&p.k!=='story'?h`<button class="link" data-a="pin" data-pk="${p.pk}">${pinsOf(S.me).includes(p.pk)?'Unpin':'Pin'}</button>`:''}
-   ${mine&&!editing?h`${p.k!=='rel'&&p.k!=='lvl'?h`<button class="link" data-a="editpost" data-pk="${p.pk}">Edit</button>`:''}<button class="link" data-a="delpost" data-pk="${p.pk}">Delete</button>`:''}</div>
+   ${mine&&!editing?h`${p.k==='rp'?h`<button class="link" data-a="editscene" data-pk="${p.pk}">Edit</button>`:p.k!=='rel'&&p.k!=='lvl'?h`<button class="link" data-a="editpost" data-pk="${p.pk}">Edit</button>`:''}<button class="link" data-a="delpost" data-pk="${p.pk}">Delete</button>`:''}</div>
   ${p.k==='lvl'?h`<div class="relp"><div class="avs">${avatar(p.by,64)}<span class="h">✦</span>${avatar(p.with,64)}</div><b class="big">${name(p.by)} & ${name(p.with)} are now ${LVL_PL[p.lvl]||'close'}</b><span class="xs mu">${pips(LEVELS[p.lvl]?LEVELS[p.lvl][0]:0)}</span></div>`:''}
   ${p.k==='rel'?h`<div class="relp"><div class="avs">${avatar(p.by,64)}<span class="h">${p.s==='bff'||p.s==='sib'?'🤝':'💞'}</span>${avatar(p.with,64)}</div><b class="big">${name(p.by)} ${p.s==='bff'?'and '+name(p.with)+' are now Best friends':p.s==='sib'?'and '+name(p.with)+' are now Sworn siblings':'is now '+relName(p.s).replace(/^I/,'i').replace(/^E/,'e').replace(/^M/,'m')+' '+relWith(p.s)+' '+name(p.with)}</b>${p.since?h`<span class="xs mu">Since ${new Date(p.since).toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'})}</span>`:''}</div>`:''}
   ${p.k==='photo'&&imgs.length?h`<div class="imgs n${Math.min(imgs.length,4)}">${imgs.slice(0,4).map(s=>h`<img src="${s}" alt="" data-a="zoom" loading="lazy">`)}</div>`:''}
-  ${editing?h`<div class="stack" style="gap:8px"><textarea class="in" data-k="ed-${p.pk}" rows="4" maxlength="8000">${p.text||''}</textarea><div class="row" style="justify-content:flex-end"><button class="btn gh sm" data-a="canceledit" data-pk="${p.pk}">Cancel</button><button class="btn sm" data-a="saveedit" data-pk="${p.pk}">Save</button></div></div>`
+  ${p.k==='rp'?sceneSummary(D,p,true):editing?h`<div class="stack" style="gap:8px"><textarea class="in" data-k="ed-${p.pk}" rows="4" maxlength="8000">${p.text||''}</textarea><div class="row" style="justify-content:flex-end"><button class="btn gh sm" data-a="canceledit" data-pk="${p.pk}">Cancel</button><button class="btn sm" data-a="saveedit" data-pk="${p.pk}">Save</button></div></div>`
    :h`${p.title?h`<h3 class="blogt">${p.title}</h3>`:''}${text?h`<div class="ugc" style="overflow-wrap:anywhere">${rich(text)}</div>`:''}${long?h`<button class="link" style="align-self:flex-start" data-a="expand" data-pk="${p.pk}">Read more</button>`:''}`}
   ${p.poll&&Array.isArray(p.poll.opts)?pollHtml(D,p):''}
-  ${p.k!=='photo'&&imgs.length?h`<div class="imgs n${Math.min(imgs.length,4)}">${imgs.slice(0,4).map(s=>h`<img src="${s}" alt="" data-a="zoom" loading="lazy">`)}</div>`:''}
+  ${p.k!=='photo'&&p.k!=='rp'&&imgs.length?h`<div class="imgs n${Math.min(imgs.length,4)}">${imgs.slice(0,4).map(s=>h`<img src="${s}" alt="" data-a="zoom" loading="lazy">`)}</div>`:''}
   <div class="acts"><button class="${liked?'on':''}" data-a="like" data-pk="${p.pk}" aria-pressed="${liked}">${liked?'♥':'♡'} ${lk.length?lk.length:'Like'}</button>
-   ${full?h`<span class="xs mu" style="padding:9px 6px">${cms.length} comment${cms.length===1?'':'s'}</span>`:h`<button data-a="togcm" data-pk="${p.pk}" aria-expanded="${!!open}">💬 ${open?'Hide comments':cms.length?cms.length+' comment'+(cms.length===1?'':'s'):'Comment'}</button>`}<button class="bmb ${(S.priv.saved||[]).includes(p.pk)?'on':''}" data-a="bm" data-pk="${p.pk}" title="Save" aria-label="Save post">${(S.priv.saved||[]).includes(p.pk)?'🔖 Saved':'🔖'}</button></div>
+   ${full?h`<span class="xs mu" style="padding:9px 6px">${cms.length} comment${cms.length===1?'':'s'}</span>`:h`<button data-a="togcm" data-pk="${p.pk}" aria-expanded="${!!open}">💬 ${open?'Hide comments':cms.length?cms.length+' comment'+(cms.length===1?'':'s'):'Comment'}</button>`}<button class="bmb ${(S.priv.saved||[]).includes(p.pk)?'on':''}" data-a="bm" data-pk="${p.pk}" title="Save" aria-label="Save post">${(S.priv.saved||[]).includes(p.pk)?'🔖 Saved':'🔖'}</button><button class="shb" data-a="share" data-k="post" data-id="${p.pk}" title="Share" aria-label="Share">${svg('share')}</button></div>
   ${open?thread(D,p):''}
  </article>`;
 }
@@ -1089,10 +1181,15 @@ function occasions(D){
  out.sort((a,b)=>a.d-b.d);
  return out.length?h`<div class="occ" aria-label="Birthdays and anniversaries">${out.slice(0,12).map(o=>o.u&&!isMe(o.u)&&o.d===0?h`<button class="oc today" data-a="go" data-v="chat" data-id="${o.u}" title="Send wishes">${o.html}</button>`:h`<span class="oc ${o.d===0?'today':''}">${o.html}</span>`)}</div>`:'';
 }
+function findBox(D){if(!S.linksOn)return'';const sent=S.links.filter(l=>!l.ok&&l.a===S.me);const f=S.found;
+ return h`<section class="card stack" style="gap:10px"><div class="row" style="gap:8px"><span class="grow"><b>Find someone</b><span class="xs mu" style="display:block">Type their exact @username, or look through a friend’s follows.</span></span>${S.linksOn?h`<button class="btn gh sm" data-a="follist" data-id="${S.me}">My follows</button>`:''}</div>
+  <div class="row"><input class="in grow" data-k="fol-q" placeholder="@username" autocapitalize="none" autocomplete="off" spellcheck="false" data-enter="folfind"><button class="btn sm" data-a="folfind">Search</button></div>
+  ${S.finding?h`<div class="xs mu">Searching…</div>`:f===false?h`<div class="xs mu">No one with that username.</div>`:f?personRow(f,isMineId(f)?h`<span class="xs mu">You</span>`:followBtn(f,true)):''}
+  ${sent.length?h`<div class="xs mu" style="margin-top:4px">Waiting for them to accept</div><div class="list">${sent.map(l=>personRow(l.b,followBtn(l.b,true)))}</div>`:''}</section>`}
 function vFriends(D){
  const us=Object.keys(S.profiles).filter(u=>!isMe(u)).sort((a,b)=>((D.cl[b]||0)-(D.cl[a]||0))||name(a).localeCompare(name(b)));
- return h`<div class="wrapc stack" style="gap:16px">${occasions(D)}<h1>Friends</h1>
-  <div class="list">${us.length?us.map(u=>{const p=prof(u);const pts=D.cl[u]||0;const L=levelOf(pts);return h`<div class="frow" data-key="${'f:'+u}"><button class="row grow" style="background:none;border:0;padding:0;text-align:left;gap:14px;color:inherit;min-width:0" data-a="go" data-v="u" data-id="${u}">${avatar(u,50)}<span class="grow" style="min-width:0"><span class="row" style="gap:8px"><b class="ell">${p.name}</b>${isBday(u)?'🎂':''}${online(u)?h`<span class="dot" title="Online"></span>`:''}</span><span class="handle ell" style="display:block">${handle(u)}${p.bio?' · '+p.bio.split('\n')[0]:''}</span><span class="cl">${pips(pts)} ${L.name} · ${pts} pts</span></span></button><button class="btn gh sm" data-a="go" data-v="chat" data-id="${u}">Message</button></div>`}):h`<div class="empty">No friends here yet. Send them the link to join.</div>`}</div>
+ return h`<div class="wrapc stack" style="gap:16px">${occasions(D)}<h1>Friends</h1>${D.folReq.length?h`<div class="stack" style="gap:8px"><div class="xs mu">Follow requests</div>${D.folReq.map(l=>folReqRow(l.a))}</div>`:''}${findBox(D)}
+  <div class="list">${us.length?us.map(u=>{const p=prof(u);const pts=D.cl[u]||0;const L=levelOf(pts);return h`<div class="frow" data-key="${'f:'+u}"><button class="row grow" style="background:none;border:0;padding:0;text-align:left;gap:14px;color:inherit;min-width:0" data-a="go" data-v="u" data-id="${u}">${avatar(u,50)}<span class="grow" style="min-width:0"><span class="row" style="gap:8px"><b class="ell">${p.name}</b>${isBday(u)?'🎂':''}${online(u)?h`<span class="dot" title="Online"></span>`:''}</span><span class="handle ell" style="display:block">${handle(u)}${p.bio?' · '+p.bio.split('\n')[0]:''}</span><span class="cl">${pips(pts)} ${L.name} · ${pts} pts</span></span></button><button class="btn gh sm" data-a="go" data-v="chat" data-id="${u}">Message</button></div>`}):h`<div class="empty">${S.linksOn?'No friends yet. Find someone by @username and send a follow request.':'No friends here yet. Send them the link to join.'}</div>`}</div>
  </div>`;
 }
 function createDialog(){
@@ -1142,7 +1239,7 @@ function storyDialog(){
 // ================= chat + notes =================
 function gAvatar(g,size=50){const gi=safeUrl(g.img);if(gi)return h`<img class="av" src="${gi}" alt="" style="${R('width:'+size+'px;height:'+size+'px')}">`;const m=g.members.filter(x=>!isMe(x)).slice(0,2);if(m.length<2)return avatar(m[0]||g.by,size);return h`<span class="gav" style="width:${size}px;height:${size}px">${m.map(u=>avatar(u,size))}</span>`}
 function vChatList(D){
- const us=Object.keys(S.profiles).filter(u=>!isMe(u));
+ const us=[...new Set([...Object.keys(S.profiles),...D.dms.map(m=>m.by===S.me?m.to:m.by)])].filter(u=>!isMe(u)&&pinfo(u)&&(vis(u)||D.dms.some(m=>m.by===u||m.to===u)));
  const last=u=>D.dms.find(m=>(m.by===u&&m.to===S.me)||(m.by===S.me&&m.to===u));
  const gl=g=>D.gms.find(m=>m.g===g.gk);
  const rows=[...us.map(u=>({k:'u',u,m:last(u),at:last(u)?.at||0})),...D.groups.map(g=>({k:'g',g,m:gl(g),at:gl(g)?.at||g.at||0}))].sort((a,b)=>b.at-a.at);
@@ -1153,6 +1250,7 @@ function vChatList(D){
    <button class="nt" data-a="notedlg"><span class="bub ${myNote?'':'add'}">${myNote?noteBub(myNote):'+ Note'}</span>${avatar(S.me,60)}<span>Your note</span></button>
    ${withNotes.map(u=>h`<button class="nt" data-a="go" data-v="chat" data-id="${u}" data-key="${'n:'+u}"><span class="bub">${noteBub(noteOf(u))}</span>${avatar(u,60)}<span class="ell" style="max-width:84px">${name(u)}</span></button>`)}
   </div>
+  <button class="rpentry" data-a="go" data-v="rp"><span class="rpic">🎭</span><span class="grow" style="min-width:0"><b>Roleplay</b><span class="xs mu ell" style="display:block">${D.scenes.filter(x=>!x.end).length} open scene${D.scenes.filter(x=>!x.end).length===1?'':'s'} · play your characters together</span></span>${D.unRpTotal?h`<span class="badge">${D.unRpTotal}</span>`:h`<span class="mu">›</span>`}</button>
   <div class="list">${rows.map(r=>{if(r.k==='g'){const g=r.g;const n=D.unG[g.gk];return h`<button class="lrow ${n?'unread':''}" data-a="go" data-v="chat" data-id="${'g:'+g.gk}" data-key="${'g:'+g.gk}">${gAvatar(g,50)}<div class="grow" style="min-width:0"><div class="row" style="gap:8px"><b class="grow ell">${g.name||'Group'}</b><span class="xs mu">${r.m?ago(r.m.at):''}</span></div><div class="sm mu ell">${r.m?snip(r.m):g.members.length+' members'}</div></div>${n?h`<span class="badge">${n}</span>`:''}</button>`}
    const u=r.u,m=r.m;const n=D.unDm[u];return h`<button class="lrow ${n?'unread':''}" data-a="go" data-v="chat" data-id="${u}" data-key="${'u:'+u}">${avatar(u,50)}<div class="grow" style="min-width:0"><div class="row" style="gap:8px"><b class="grow ell">${name(u)}${streakOf(D,u)>=2?h` <span class="streak sm">🔥${streakOf(D,u)}</span>`:''}</b>${online(u)?h`<span class="dot"></span>`:''}<span class="xs mu">${m?ago(m.at):''}</span></div><div class="sm mu ell">${m?snip(m):'Say hello'}</div></div>${n?h`<span class="badge">${n}</span>`:''}</button>`})}
   ${rows.length?'':h`<div class="empty">No one to chat with yet.</div>`}</div></div>`;
@@ -1205,7 +1303,7 @@ function themeDialog(t){const D=derive();const pts=D.cl[t]||0;const ok=levelOf(p
  m.w.onclick=async e=>{const b=e.target.closest('[data-ct]');if(!b||b.disabled)return;m.close();if(await saveProfile({ct:{[t]:{k:b.dataset.ct,at:Date.now()}}}))toast('Chat theme updated')}}
 function vChat(D,t){
  const isG=t.startsWith('g:');const g=isG?D.gset[t.slice(2)]:null;
- if(isG?!g:!prof(t))return h`<div class="empty">${isG?"This group isn't available.":"This person isn't here."}</div>`;
+ if(isG?!g:!pinfo(t)){if(!isG&&S.linksOn)fetchCards([t]);return h`<div class="empty">${isG?"This group isn't available.":"This person isn't here."}</div>`}
  const ms=isG?D.gms.filter(m=>m.g===g.gk).slice().reverse():D.dms.filter(m=>(m.by===t&&m.to===S.me)||(m.by===S.me&&m.to===t)).slice().reverse();
  const byKey=D.msgBy;
  const lastMine=[...ms].reverse().find(m=>isMe(m.by));
@@ -1222,20 +1320,21 @@ function vChat(D,t){
   <div class="mw ${mine?'me':'th'}" data-key="${'m:'+mk}">
    ${m.rp?h`<div class="quote">↩ ${q?(isMe(q.by)?'You':name(q.by))+': '+snip(q):'Message unavailable'}</div>`:''}
    ${st?h`<div class="sref">${sti?h`<img src="${sti}" alt="">`:''}<span>${mine?'Replied to their story':'Replied to your story'}${!sti&&st.text?h`<br><i>“${String(st.text).slice(0,60)}”</i>`:''}</span></div>`:''}
-   <div class="msg ${mine?'me':'th'} ${safeUrl(m.stk)?'sticker':''} ${S.msgAct===mk?'lp':''}" title="${clockT(m.at)} · hold for options" data-lp="${mk}">${safeUrl(m.stk)?h`<img src="${safeUrl(m.stk)}" alt="sticker" loading="lazy">`:''}${img?h`<img src="${img}" alt="" data-a="zoom">`:''}${m.text?rich(m.text):''}</div>
+   <div class="msg ${mine?'me':'th'} ${safeUrl(m.stk)?'sticker':''} ${m.ooc?'ooc':''} ${m.dice?'dmsg':''} ${S.msgAct===mk?'lp':''}" title="${clockT(m.at)} · hold for options" data-lp="${mk}">${m.ooc&&!m.dice?h`<span class="ooct">OOC</span>`:''}${safeUrl(m.stk)?h`<img src="${safeUrl(m.stk)}" alt="sticker" loading="lazy">`:''}${img?h`<img src="${img}" alt="" data-a="zoom">`:''}${m.card?cardHtml(m.card):m.dice?diceHtml(m.dice):m.text?rich(m.text):''}</div>
    ${rxk.length?h`<div class="rx">${rxk.map(e=>h`<button class="${rx[e].includes(S.me)?'mine':''}" data-a="react" data-mk="${mk}" data-e="${e}" data-to="${m.by}" title="${rx[e].map(name).join(', ')}">${e}${rx[e].length>1?' '+rx[e].length:''}</button>`)}</div>`:''}
    ${m.edited?h`<span class="ed">edited</span>`:''}
-   ${S.msgAct===mk&&S.canWrite?h`<div class="mact" role="menu"><div class="er">${RXE.map(e=>h`<button data-a="react" data-mk="${mk}" data-e="${e}" data-to="${m.by}" aria-label="React ${e}">${e}</button>`)}</div><div class="tr">${m.text?h`<button class="t" data-a="copymsg" data-mk="${mk}">Copy</button>`:''}${!mine&&safeUrl(m.stk)&&!(prof(S.me)?.stickers||[]).includes(m.stk)?h`<button class="t" data-a="stksave" data-u="${m.stk}">Save sticker</button>`:''}<button class="t" data-a="replymsg" data-mk="${mk}" data-id="${t}">Reply</button>${mine&&m.text?h`<button class="t" data-a="editmsg" data-mk="${mk}" data-id="${t}">Edit</button>`:''}${mine?h`<button class="t" data-a="delmsg" data-mk="${mk}">Delete</button>`:''}</div></div>`:''}
+   ${S.msgAct===mk&&S.canWrite?h`<div class="mact" role="menu"><div class="er">${RXE.map(e=>h`<button data-a="react" data-mk="${mk}" data-e="${e}" data-to="${m.by}" aria-label="React ${e}">${e}</button>`)}</div><div class="tr">${m.text?h`<button class="t" data-a="copymsg" data-mk="${mk}">Copy</button>`:''}${!mine&&safeUrl(m.stk)&&!(prof(S.me)?.stickers||[]).includes(m.stk)?h`<button class="t" data-a="stksave" data-u="${m.stk}">Save sticker</button>`:''}<button class="t" data-a="replymsg" data-mk="${mk}" data-id="${t}">Reply</button>${mine&&m.text&&!m.dice&&!m.card?h`<button class="t" data-a="editmsg" data-mk="${mk}" data-id="${t}">Edit</button>`:''}${mine?h`<button class="t" data-a="delmsg" data-mk="${mk}">Delete</button>`:''}</div></div>`:''}
   </div>${m===lastMine?h`<div class="rcpt">${rcpt}</div>`:''}`};
  const head=isG?h`<button class="row grow" style="background:none;border:0;padding:0;gap:10px;text-align:left;min-width:0;color:inherit" data-a="gmembers" data-id="${g.gk}">${gAvatar(g,38)}<span style="min-width:0"><b class="ell" style="display:block">${g.name||'Group'}</b><span class="xs mu ell" style="display:block">${g.members.map(u=>isMe(u)?'You':name(u)).join(', ')}</span></span></button>`
-  :h`<button class="row grow" style="background:none;border:0;padding:0;gap:10px;text-align:left;min-width:0;color:inherit" data-a="go" data-v="u" data-id="${t}">${avatar(t,38)}<span style="min-width:0"><b class="ell" style="display:block">${name(t)}</b><span class="xs mu">${online(t)?'Online':handle(t)}</span></span></button>${streakOf(D,t)>=2?h`<span class="streak" title="Chat streak">🔥${streakOf(D,t)}</span>`:''}${S.canWrite?h`<button class="ibtn" data-a="chattheme" data-id="${t}" title="Chat theme" aria-label="Chat theme">${svg('palette')}</button><button class="ibtn" data-a="nudge" data-id="${t}" title="Send a nudge" aria-label="Send a nudge">${svg('bell')}</button>`:''}`;
+  :h`<button class="row grow" style="background:none;border:0;padding:0;gap:10px;text-align:left;min-width:0;color:inherit" data-a="go" data-v="u" data-id="${t}">${avatar(t,38)}<span style="min-width:0"><b class="ell" style="display:block">${name(t)}</b><span class="xs mu">${online(t)?'Online':handle(t)}</span></span></button>${streakOf(D,t)>=2?h`<span class="streak" title="Chat streak">🔥${streakOf(D,t)}</span>`:''}${S.canWrite&&vis(t)?h`<button class="ibtn" data-a="chattheme" data-id="${t}" title="Chat theme" aria-label="Chat theme">${svg('palette')}</button><button class="ibtn" data-a="nudge" data-id="${t}" title="Send a nudge" aria-label="Send a nudge">${svg('bell')}</button>`:''}`;
  return h`<div class="wrapc"><div class="chatw">
   <div class="chat-h"><button class="btn gh sm" data-a="go" data-v="chat">← Chats</button>${head}</div>
   <div class="chat-b ${isG?'':'ct-'+(chatTheme(t)||'none')}" data-scroll="chat-${t}">${ms.length?ms.map(one):h`<div class="empty">No messages yet. Say hello.</div>`}
    ${typers.length?h`<div class="typing">${typers.map(p=>name(p.uid)).join(', ')} ${typers.length>1?'are':'is'} typing…</div>`:''}</div>
-  ${S.canWrite?h`${ed?h`<div class="cbar"><span class="grow ell">Editing message</span><button class="btn gh xs" data-a="cancelmsg" data-id="${t}" aria-label="Cancel">✕</button></div>`:rpm?h`<div class="cbar"><span class="grow ell">Replying to <b>${isMe(rpm.by)?'yourself':name(rpm.by)}</b>: ${snip(rpm)}</span><button class="btn gh xs" data-a="cancelmsg" data-id="${t}" aria-label="Cancel">✕</button></div>`:''}
+  ${!isG&&!vis(t)&&!ms.length?h`<div class="balloon" style="margin:10px"><span class="grow">Follow each other to start chatting.</span>${followBtn(t,true)}</div>`:S.canWrite?h`${ed?h`<div class="cbar"><span class="grow ell">Editing message</span><button class="btn gh xs" data-a="cancelmsg" data-id="${t}" aria-label="Cancel">✕</button></div>`:rpm?h`<div class="cbar"><span class="grow ell">Replying to <b>${isMe(rpm.by)?'yourself':name(rpm.by)}</b>: ${snip(rpm)}</span><button class="btn gh xs" data-a="cancelmsg" data-id="${t}" aria-label="Cancel">✕</button></div>`:''}
   ${S.stk===t&&!ed?stickerTray(t):''}
-  <div class="chat-f">${ed?'':h`<button class="ibtn" data-a="pickchatimg" data-id="${t}" ${S.assets?'':'disabled'} title="Send a photo" aria-label="Send a photo">${svg('img')}</button><button class="ibtn ${S.stk===t?'on':''}" data-a="stktog" data-id="${t}" title="Stickers" aria-label="Stickers">${svg('smile')}</button>`}<textarea class="in grow" rows="1" data-k="msg-${t}" maxlength="2000" placeholder="${ed?'Edit message…':'Message…'}" data-enter="sendmsg" data-id="${t}" data-typing="${t}"></textarea><button class="btn" data-a="sendmsg" data-id="${t}">${ed?'Save':'Send'}</button></div>`:''}
+  ${(S.rptool===t||S.ooc[t])&&!ed?h`<div class="rptools"><button class="oocb ${S.ooc[t]?'on':''}" data-a="oocTog" data-id="${t}" aria-pressed="${!!S.ooc[t]}">${S.ooc[t]?'OOC on':'IC'}</button><span class="xs mu grow">${S.ooc[t]?'Messages are marked out of character':'Speaking in character'}</span><button class="btn gh xs" data-a="dicedlg" data-id="${t}">🎲 Roll dice</button></div>`:''}
+  <div class="chat-f">${ed?'':h`<button class="ibtn" data-a="pickchatimg" data-id="${t}" ${S.assets?'':'disabled'} title="Send a photo" aria-label="Send a photo">${svg('img')}</button><button class="ibtn ${S.stk===t?'on':''}" data-a="stktog" data-id="${t}" title="Stickers" aria-label="Stickers">${svg('smile')}</button><button class="ibtn ${S.rptool===t||S.ooc[t]?'on':''}" data-a="rptool" data-id="${t}" title="Roleplay tools" aria-label="Roleplay tools" aria-expanded="${S.rptool===t}"><span class="emo">🎭</span></button>`}<textarea class="in grow ${S.ooc[t]&&!ed?'oocin':''}" rows="1" data-k="msg-${t}" maxlength="2000" placeholder="${ed?'Edit message…':S.ooc[t]?'Out of character…':'Message…'}" data-enter="sendmsg" data-id="${t}" data-typing="${t}"></textarea><button class="btn" data-a="sendmsg" data-id="${t}">${ed?'Save':'Send'}</button></div>`:''}
  </div></div>`;
 }
 const STK_MAX=30;
@@ -1300,6 +1399,7 @@ const SND={
  care:()=>{tone(420,.12,{to:820,vol:.12});tone(520,.12,{to:1000,vol:.1,at:.13})},
  level:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.18,{type:'square',vol:.05,at:i*.1}))},
  react:()=>tone(1760,.07,{type:'sine',vol:.08}),
+ dice:()=>{for(let i=0;i<5;i++)tone(300+Math.random()*500,.04,{type:'square',vol:.07,at:i*.06});tone(980,.12,{type:'triangle',vol:.1,at:.34})},
  sticker:()=>{tone(700,.07,{to:400,vol:.12});tone(900,.1,{at:.07,vol:.1})},
 };
 function sfx(k){if(!sndOn())return;try{SND[k]&&SND[k]()}catch(e){}}
@@ -1314,16 +1414,18 @@ function notifText(n){const s=String(n.text||'').slice(0,60);
  if(n.t==='ndg'){const x=nudgeOf(n.n);return x.e+' '+name(n.by)+' '+x.m}
  if(n.t==='men')return name(n.by)+' mentioned you: “'+s+'”';
  if(n.t==='lvl')return '✦ You and '+name(n.by)+' are now '+LVL_PL[n.lvl];
+ if(n.t==='fol')return '✦ '+name(n.by)+' accepted your follow request';
  if(n.t==='care'){const pt=prof(S.me)?.pet;return(CARE[n.k]||CARE.pet).e+' '+name(n.by)+' '+(CARE[n.k]||CARE.pet).v+' '+(pt?.name||'your pet')}
  if(n.reTo===S.me)return name(n.by)+' replied to your comment: “'+s+'”';
  return name(n.by)+' commented on your post: “'+s+'”'}
 function vNotif(D){
  const last=S.nlast??(S.priv.lastNotif||0);
  return h`<div class="wrapc stack"><h1>Notifications</h1>
+  ${D.folReq.map(l=>folReqRow(l.a))}
   ${D.loverReq.map(u=>h`<div class="reqc">${avatar(u,44)}<div class="grow"><b>${name(u)}</b> wants to be lovers 💗<div class="xs mu">If you both agree, three lovers-only nudges unlock between you. Nobody else sees this.</div></div><span class="ra"><button class="btn gh sm" data-a="lovdecl" data-id="${u}">Decline</button><button class="btn sm" data-a="lovok" data-id="${u}">Accept</button></span></div>`)}
   ${D.relReq.map(({u,r})=>{return h`<div class="reqc">${avatar(u,44)}<div class="grow"><b>${name(u)}</b> says you are <b>${relName(r.s)}</b>${relWith(r.s)?' with them':''}.<div class="xs mu">Confirm to show it on both profiles and share it on the feed.</div></div><span class="ra"><button class="btn gh sm" data-a="reldecl" data-id="${u}" data-at="${r.at}">Decline</button><button class="btn sm" data-a="relok" data-id="${u}" data-s="${r.s}">Confirm</button></span></div>`})}
   <div class="list">
-  ${D.notifs.length?D.notifs.map(n=>h`<button class="lrow ${n.at>last?'unread':''}" data-a="go" data-v="${n.t==='ndg'?'chat':n.t==='care'?'u':n.t==='lvl'?'u':'post'}" data-id="${n.t==='ndg'?n.by:n.t==='care'?S.me:n.t==='lvl'?n.by:n.pk}" data-key="${'n:'+(n.id||n.at)}">${avatar(n.by,44)}<div class="grow"><div>${n.at>last?h`<b>${notifText(n)}</b>`:notifText(n)}</div><div class="xs mu">${ago(n.at)}</div></div></button>`):h`<div class="empty">Nothing new yet.</div>`}
+  ${D.notifs.length?D.notifs.map(n=>h`<button class="lrow ${n.at>last?'unread':''}" data-a="go" data-v="${n.t==='ndg'?'chat':n.t==='care'?'u':n.t==='lvl'||n.t==='fol'?'u':'post'}" data-id="${n.t==='ndg'?n.by:n.t==='care'?S.me:n.t==='lvl'||n.t==='fol'?n.by:n.pk}" data-key="${'n:'+(n.id||n.at)}">${avatar(n.by,44)}<div class="grow"><div>${n.at>last?h`<b>${notifText(n)}</b>`:notifText(n)}</div><div class="xs mu">${ago(n.at)}</div></div></button>`):h`<div class="empty">Nothing new yet.</div>`}
  </div></div>`;
 }
 
@@ -1335,8 +1437,14 @@ function loverBtn(u){const me=loversOf(S.me).includes(u),them=loversOf(u).includ
  return h`<button class="btn gh lov" data-a="lovask" data-id="${u}" title="Ask to be lovers">💗</button>`}
 function bestPals(D,u){const top=Object.keys(S.profiles).filter(x=>x!==u).map(x=>[x,D.pairOf(u,x)]).filter(x=>x[1]>=LEVELS[1][0]).sort((a,b)=>b[1]-a[1]).slice(0,3);
  return top.length?h`<div class="pals"><span class="xs mu">Best pals</span>${top.map(([x,n])=>h`<button class="pal1" data-a="go" data-v="u" data-id="${x}" title="${name(x)} · ${levelOf(n).name}">${avatar(x,30)}<span class="xs">${name(x).split(' ')[0]}</span></button>`)}</div>`:''}
+function vLocked(D,u){const c=pinfo(u);if(!c){if(S.linksOn)fetchCards([u]);return h`<div class="wrapc">${backBtn()}<div class="empty">${S.linksOn?'Loading…':"This person isn't here."}</div></div>`}
+ const chat=D.dms.some(m=>m.by===u||m.to===u);const fols=S.links.filter(l=>l.ok&&(l.a===u||l.b===u)).length;
+ return h`<div class="wrapc stack" style="gap:16px;align-items:center;text-align:center;padding-top:10px">${backBtn()}
+  ${avatar(u,112)}<div><h1 class="pname" style="margin:0">${c.name||'Someone'}</h1><div class="handle">${handle(u)}</div></div>
+  <div class="row" style="justify-content:center;flex-wrap:wrap;gap:8px">${followBtn(u)}${chat?h`<button class="btn gh" data-a="go" data-v="chat" data-id="${u}">Message</button>`:''}</div>
+  <div class="card lockc"><div style="font-size:30px">🔒</div><b>Follow each other to see ${c.name||'them'}’s profile and posts.</b><div class="xs mu">They need to accept your request first.</div>${fols?h`<button class="link" data-a="follist" data-id="${u}">${fols} follow${fols===1?'':'s'}</button>`:''}</div></div>`}
 function vProfile(D,u){
- const p=prof(u);if(!p)return h`<div class="empty">This person isn't here.</div>`;
+ const p=prof(u);if(!p)return vLocked(D,u);
  const mine=isMe(u);const tab=S.ptab[u]||'posts';const img=safeUrl(p.theme?.img);const th=p.theme||{};const acc='';
  const rels=relsOf(u).filter(r=>D.relMutual(u,r.w,r.s));const pts=D.cl[u]||0;const L=levelOf(pts);
  const all=D.postsOf(u);const posts=all.filter(x=>x.k!=='photo'),photos=all.filter(x=>x.k==='photo');
@@ -1346,14 +1454,14 @@ function vProfile(D,u){
  return h`<div class="prof">${backBtn()}
   <div class="cover" style="${img?R('--pimg:url(&quot;'+esc(img)+'&quot;)'):''}"></div>
   <header class="ph2">${avatar(u,112)}
-   <div class="pact">${mine?h`<button class="btn gh" data-a="chars" title="Characters" aria-label="Characters">⇄</button><button class="btn gh" data-a="go" data-v="edit">Edit profile</button>`:h`${S.canWrite?h`${loverBtn(u)}<button class="btn gh ico" data-a="nudge" data-id="${u}" title="Nudge" aria-label="Nudge">${svg('bell')}</button>`:''}<button class="btn" data-a="go" data-v="chat" data-id="${u}">Message</button>`}</div>
+   <div class="pact"><button class="btn gh ico" data-a="share" data-k="u" data-id="${u}" title="Share profile" aria-label="Share profile">${svg('share')}</button>${!mine&&!isMineId(u)?followBtn(u):''}${mine?h`<button class="btn gh" data-a="chars" title="Characters" aria-label="Characters">⇄</button><button class="btn gh" data-a="go" data-v="edit">Edit profile</button>`:h`${S.canWrite?h`${loverBtn(u)}<button class="btn gh ico" data-a="nudge" data-id="${u}" title="Nudge" aria-label="Nudge">${svg('bell')}</button>`:''}<button class="btn" data-a="go" data-v="chat" data-id="${u}">Message</button>`}</div>
   </header>
   <div class="pid"><h1 class="pname">${p.name}${isBday(u)?h`<span class="bdtag">🎂 Birthday</span>`:''}</h1><div class="handle">${handle(u)}${online(u)?h` · <span class="dot"></span> online`:''}</div></div>
   <div class="pinfo">
    ${p.bio?h`<div class="ugc" style="overflow-wrap:anywhere">${rich(p.bio)}</div>`:''}
    ${rels.map(rel=>h`<div class="rel">${rel.s==='bff'||rel.s==='sib'?'🤝':'💞'} ${relName(rel.s)} ${relWith(rel.s)||'·'} <button class="link" style="font-weight:600" data-a="go" data-v="u" data-id="${rel.w}">${handle(rel.w)||name(rel.w)}</button>${rel.since?h`<span class="mu"> · since ${new Date(rel.since).toLocaleDateString(LOC(),{month:'short',year:'numeric'})}</span>`:''}</div>`)}
    ${song?h`<div class="song">${svg('music')}<span><b>${song.t}</b>${song.a?' — '+song.a:''}</span></div>`:''}
-   <div class="pstats"><span><b>${posts.length}</b> posts</span><span><b>${photos.length}</b> photos</span></div>
+   <div class="pstats"><span><b>${posts.length}</b> posts</span><span><b>${photos.length}</b> photos</span>${S.linksOn?h`<button class="link" data-a="follist" data-id="${u}"><b>${S.links.filter(l=>l.ok&&(l.a===u||l.b===u)).length}</b> follows</button>`:''}</div>
    ${petCard(D,u)}
    ${!mine?h`<div class="clbox">${pips(pts)}<span><b>${L.name}</b> <span class="mu">· ${pts} pts</span></span>${L.i>=1&&S.canWrite&&!D.posts.some(x=>x.k==='lvl'&&x.lvl===L.i&&((x.by===S.me&&x.with===u)||(x.by===u&&x.with===S.me)))?h`<button class="btn gh xs" data-a="celebrate" data-id="${u}" data-l="${L.i}">🎉 Share</button>`:''}${L.next?h`<span class="clbar" title="${L.next-pts} pts to ${LEVELS[L.i+1][1]}"><i style="${R('width:'+Math.round((pts-L.from)/(L.next-L.from)*100)+'%')}"></i></span>`:''}</div>`:''}
   </div>
@@ -1501,10 +1609,41 @@ const A={
  async sendmsg(el){const t=el.dataset.id;const text=val('msg-'+t);if(!text)return;
   if(S.editMsg&&S.editMsg.startsWith(S.me+'~')){const id=S.editMsg.slice(S.me.length+1);S.editMsg=null;clear('msg-'+t);render();
    try{await meCol('acts').doc(id).update({text:text.slice(0,2000),edited:Date.now()})}catch(e){fail(e)}return}
-  const rp=(S.replyMsg||{})[t];clear('msg-'+t);typing(null);if(rp){delete S.replyMsg[t];render()}
-  await addAct({...msgTarget(t),text:text.slice(0,2000),...(rp?{rp}:{})});markRead(t)},
+  const rp=(S.replyMsg||{})[t];const cmd=diceCmd(text);if(cmd===false)return toast('Try /roll d20 or /roll 2d6+1');
+  clear('msg-'+t);typing(null);if(rp){delete S.replyMsg[t];render()}
+  if(cmd){sfx('dice');await addAct({...msgTarget(t),...diceAct(cmd,S.ooc[t])});markRead(t);return}
+  const ooc=S.ooc[t]||/^(\(\(|\/\/)/.test(text);
+  await addAct({...msgTarget(t),text:text.slice(0,2000),...(rp?{rp}:{}),...(ooc?{ooc:1}:{})});markRead(t)},
+ oocTog(el){const t=el.dataset.id;S.ooc[t]=!S.ooc[t];render()},
+ rptool(el){const t=el.dataset.id;S.rptool=S.rptool===t?null:t;render()},
+ dicedlg(el){diceDialog(el.dataset.id)},
+ share(el){shareDialog(el.dataset.k,el.dataset.id)},
+ newscene(){sceneDialog()},
+ editscene(el){const p=derive().scSet[el.dataset.pk];if(p)sceneDialog(p)},
+ async endscene(el){const pk=el.dataset.pk;const p=derive().scSet[pk];if(!p||!isMe(p.by))return;const end=!p.end;if(end&&!await ask('End this scene? People can still read it, but no one can post until you reopen it.'))return;try{await meCol('posts').doc(postId(pk)).update({end:end?Date.now():null});toast(end?'Scene ended':'Scene reopened')}catch(e){fail(e)}},
+ async sendturn(el){const pk=el.dataset.pk;const text=val('rp-'+pk);if(!text)return;const D=derive();const sc=D.scSet[pk];if(!sc)return;
+  if(!canPost(D,sc))return toast(sc.end?'This scene has ended':'Only the cast can post in this scene');
+  if(S.editTurn){const id=S.editTurn;S.editTurn=null;clear('rp-'+pk);render();try{await meCol('acts').doc(id).update({text:text.slice(0,4000),edited:Date.now()})}catch(e){fail(e)}return}
+  const cmd=diceCmd(text);if(cmd===false)return toast('Try /roll d20 or /roll 2d6+1');clear('rp-'+pk);
+  if(cmd){sfx('dice');await addAct({t:'rpl',sc:pk,to:sc.by,...diceAct(cmd,S.ooc['rp:'+pk])});markRp(pk);return}
+  const ooc=S.ooc['rp:'+pk]||/^(\(\(|\/\/)/.test(text);sfx('send');
+  if(await addAct({t:'rpl',sc:pk,to:sc.by,text:text.slice(0,4000),...(ooc?{ooc:1}:{})}))markRp(pk)},
+ editturn(el){S.editTurn=el.dataset.id;render();requestAnimationFrame(()=>{const i=document.querySelector('[data-k="rp-'+CSS.escape(el.dataset.pk)+'"]');if(i){const a=derive().acts.find(x=>x.by===S.me&&x.id===el.dataset.id);i.value=a?.text||'';i.focus()}})},
+ cancelturn(el){S.editTurn=null;clear('rp-'+el.dataset.pk);render()},
+ async delturn(el){if(!await ask('Delete this post from the scene?'))return;try{await meCol('acts').doc(el.dataset.id).delete()}catch(e){fail(e)}},
+ rptab(el){S.rptab=el.dataset.t;render()},
+ async folask(el){const u=el.dataset.id;el.disabled=true;try{await LKR().ask(S.me,u);S.links=[...S.links.filter(l=>!(l.a===S.me&&l.b===u)),{a:S.me,b:u,ok:false,at:Date.now(),okAt:0}];bump();toast('Follow request sent');relinks()}catch(e){fail(e);el.disabled=false}},
+ async folcancel(el){const u=el.dataset.id;if(!await ask('Cancel your follow request to '+name(u)+'?'))return;try{await LKR().remove(S.me,u);S.links=S.links.filter(l=>!(l.a===S.me&&l.b===u));bump();relinks()}catch(e){fail(e)}},
+ async folok(el){const u=el.dataset.id;el.disabled=true;try{await LKR().accept(u,S.me);const l=S.links.find(x=>x.a===u&&x.b===S.me);if(l){l.ok=true;l.okAt=Date.now()}toast('You and '+name(u)+' now follow each other ✦');await relinks()}catch(e){fail(e);el.disabled=false}},
+ async foldecl(el){const u=el.dataset.id;try{await LKR().remove(u,S.me);S.links=S.links.filter(l=>!(l.a===u&&l.b===S.me));bump()}catch(e){fail(e)}},
+ async folmenu(el){const u=el.dataset.id;const l=linkOf(S.me,u);if(!l)return;if(!await ask('Unfollow '+name(u)+'? You will both stop seeing each other’s posts and profiles. Old chats stay.'))return;
+  try{await LKR().remove(l.a,l.b);S.links=S.links.filter(x=>x!==l);applyVis();bump();toast('Unfollowed')}catch(e){fail(e)}},
+ async folfind(){const q=val('fol-q').replace(/^@/,'').toLowerCase();if(!q)return;S.found=null;S.finding=true;render();
+  try{const c=await LKR().find(q);S.finding=false;if(c&&c.id){S.cards[c.id]=S.cards[c.id]||c;S.found=c.id}else S.found=false}catch(e){S.finding=false;S.found=false}render()},
+ follist(el){folListDialog(el.dataset.id)},
+ rpf(el){const f=el.dataset.f;S.rpf={...S.rpf,[f]:!S.rpf[f]};try{localStorage.setItem('parlour-rpf',JSON.stringify(S.rpf))}catch(e){}render()},
  async copymsg(el){const m=derive().msgBy[el.dataset.mk];S.msgAct=null;render();if(!m?.text)return;
-  try{await navigator.clipboard.writeText(m.text)}catch(e){const ta=document.createElement('textarea');ta.value=m.text;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}toast('Copied')},
+  await copyText(m.text);toast('Copied')},
  newgroup(){groupDialog()},
  async stksave(el){S.msgAct=null;const cur=prof(S.me)?.stickers||[];if(cur.includes(el.dataset.u))return render();if(cur.length>=STK_MAX)return toast('Your sticker pack is full ('+STK_MAX+'). Remove one first.',true);if(await saveProfile({stickers:[...cur,el.dataset.u]}))toast('Sticker saved ✦')},
  async pin(el){const pk=el.dataset.pk;const cur=pinsOf(S.me);if(cur.includes(pk)){await saveProfile({pins:cur.filter(x=>x!==pk)});toast('Unpinned');return}
@@ -1534,7 +1673,15 @@ const A={
  async stkdel(el){const cur=(prof(S.me)?.stickers||[]).slice();cur.splice(Number(el.dataset.i),1);await saveProfile({stickers:cur})},
  adrand(){const w=['TEA','CAKE','DUCK','STAR','MOON','PEACH','MINT','BEAN','PLUM','HONEY'];const c=w[Math.random()*w.length|0]+'-'+w[Math.random()*w.length|0]+'-'+(10+Math.random()*90|0);const el=document.querySelector('[data-k="ad-code"]');if(el)el.value=c},
  async adcreate(){const code=val('ad-code').toUpperCase().replace(/[^A-Z0-9-]/g,'');const mx=Math.max(1,Math.min(60,Number(val('ad-max'))||1));if(code.length<4)return toast('Use at least 4 letters or numbers',true);
-  try{await (window.NEST_RUNTIME||window.claude).admin.createInvite(code,mx);clear('ad-code');toast('Code created');await loadAdmin()}catch(e){toast(e.message||'Could not create the code',true)}},
+  try{const AD=(window.NEST_RUNTIME||window.claude).admin;await AD.createInvite(code,mx);const nt=val('ad-note');if(nt&&AD.setInviteNote){try{await AD.setInviteNote(code,nt)}catch(e){}}clear('ad-code');clear('ad-note');toast('Code created');await loadAdmin()}catch(e){toast(e.message||'Could not create the code',true)}},
+ adlim(el){const code=el.dataset.c,used=+el.dataset.u||0,cur=+el.dataset.m||1,note0=el.dataset.n||'';const AD=(window.NEST_RUNTIME||window.claude).admin;
+  const m=modal(h`<h2 style="margin-bottom:4px">Edit code</h2><p class="xs mu" style="margin:0 0 12px"><b>${code}</b><br>Used ${used} of ${cur}. Set how many accounts can sign up with this code (at least ${Math.max(1,used)}, up to 500).</p>
+   ${AD.setInviteNote?h`<label class="f" style="margin-bottom:10px">Who is it for?<input class="in" maxlength="60" value="${note0}" placeholder="e.g. Ploy and her sister" data-note></label>`:''}
+   <label class="f">Sign-ups<input class="in" type="number" inputmode="numeric" min="${Math.max(1,used)}" max="500" value="${cur}" data-lim></label>
+   <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn gh" data-close>Cancel</button><button class="btn" data-go>Save</button></div>`);
+  const inp=m.w.querySelector('[data-lim]'),nt=m.w.querySelector('[data-note]');
+  m.w.querySelector('[data-go]').onclick=async e=>{const n=Math.round(+inp.value);if(!(n>=Math.max(1,used)&&n<=500))return toast('Choose a number from '+Math.max(1,used)+' to 500');e.target.disabled=true;
+   try{if(n!==cur)await AD.setInviteMax(code,n);if(nt&&nt.value.trim()!==note0)await AD.setInviteNote(code,nt.value.trim());m.close();toast('Code updated');await loadAdmin()}catch(er){e.target.disabled=false;toast(er.message||'Could not update the code',true)}}},
  async addel(el){if(!await ask('Delete code '+el.dataset.c+'?'))return;try{await (window.NEST_RUNTIME||window.claude).admin.deleteInvite(el.dataset.c);toast('Code deleted');await loadAdmin()}catch(e){toast(e.message||'Could not delete',true)}},
  async adcopy(el){const url=location.href.split('#')[0];const t=(LANG()==='th'?'มาเล่น parlour กัน ✦\nลิงก์: '+url+'\nรหัสเชิญ: '+el.dataset.c+'\nกด Create account แล้วใส่รหัสนี้นะ':"Come join us on parlour ✦\nLink: "+url+"\nInvite code: "+el.dataset.c+"\nTap Create account and enter the code.");
   try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}toast('Invite copied. Paste it to your friend.')},
@@ -1571,7 +1718,7 @@ const A={
  reladd(){const d=S.draft;if(d.rels.length>=REL_MAX)return;d.rels.push({s:'rel',w:'',since:''});render()},
  reldel(el){S.draft.rels.splice(Number(el.dataset.i),1);render()},
  async react(el){const{mk,e,to}=el.dataset;S.msgAct=null;const D=derive();const cur=(D.rx[mk]||{})[e]||[];
-  if(cur.includes(S.me)){try{await meCol('acts').doc('R~'+mk).delete()}catch(er){fail(er)}}else await setAct('R~'+mk,{t:'rx',to,mk,e});render()},
+  if(cur.includes(S.me)){try{await meCol('acts').doc('R~'+mk).delete()}catch(er){fail(er)}}else await setAct('R~'+mk,{t:'rx',to,mk,e,...(S.view==='chat'&&String(S.vid||'').startsWith('g:')?{g:S.vid.slice(2)}:{})});render()},
  replymsg(el){(S.replyMsg=S.replyMsg||{})[el.dataset.id]=el.dataset.mk;S.msgAct=null;S.editMsg=null;render();setTimeout(()=>document.querySelector('[data-k="msg-'+CSS.escape(el.dataset.id)+'"]')?.focus(),30)},
  editmsg(el){const mk=el.dataset.mk,t=el.dataset.id;const D=derive();const m=D.msgBy[mk];if(!m)return;
   S.editMsg=mk;S.msgAct=null;if(S.replyMsg)delete S.replyMsg[t];render();
@@ -1605,7 +1752,7 @@ document.addEventListener('pointermove',e=>{if(LP.t&&Math.hypot(e.clientX-LP.x,e
 document.addEventListener('contextmenu',e=>{const b=e.target.closest('[data-lp]');if(!b)return;e.preventDefault();if(!e.pointerType||e.pointerType==='mouse'){LP.fired=Date.now();S.msgAct=b.dataset.lp;render()}});
 document.addEventListener('click',e=>{if(Date.now()-LP.fired<600&&!e.target.closest('.mact')){e.preventDefault();e.stopImmediatePropagation();return}
  if(S.msgAct&&!e.target.closest('.mact')){S.msgAct=null;render()}},true);
-document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;{const k=el.dataset.a;sfx(k==='sendmsg'?'send':k==='like'?'like':k==='react'?'react':k==='stksend'?'sticker':k==='care'?'care':k==='celebrate'?'level':k==='vote'?'react':'tap')}const ln=e.target.closest('a[href]');if(ln&&el.contains(ln)&&ln!==el)return;const f=A[el.dataset.a];if(f){e.preventDefault();e.stopPropagation();f(el,e)}});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;{const k=el.dataset.a;const sk=(k==='sendmsg'?'send':k==='sendturn'?null:k==='dicedlg'?null:k==='like'?'like':k==='react'?'react':k==='stksend'?'sticker':k==='care'?'care':k==='celebrate'?'level':k==='vote'?'react':'tap');if(sk)sfx(sk)}const ln=e.target.closest('a[href]');if(ln&&el.contains(ln)&&ln!==el)return;const f=A[el.dataset.a];if(f){e.preventDefault();e.stopPropagation();f(el,e)}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.target.dataset?.enter){if(e.target.tagName==='TEXTAREA'&&matchMedia('(pointer:coarse)').matches)return;e.preventDefault();A[e.target.dataset.enter]?.(e.target)}
  if(e.key==='Escape'&&S.view==='chat'&&S.vid&&!document.querySelector('.modal,.story-v'))go('chat')});
@@ -1638,7 +1785,7 @@ function openStory(u0){
   const views=D.acts.filter(a=>a.t==='sview'&&a.pk===p.pk).map(a=>name(a.by));
   w.classList.remove('paused');left=DUR;focusP=false;
   w.innerHTML=h`<div class="in2"><div class="sbars">${items.map((_,k)=>h`<span class="${k<i?'done':k===i?'run':''}"><i></i></span>`)}</div>
-   <div class="row" style="padding:0 10px 10px">${avatar(u,32)}<b>${name(u)}</b><span style="opacity:.6;font-size:13px">${ago(p.at)}</span>${p.aud==='close'?h`<span class="cfchip">✦ Close friends</span>`:''}<span class="grow"></span>${isMe(u)?h`<button class="btn gh xs" style="color:#fff;border-color:#555" data-x="del">Delete</button>`:''}<button class="btn gh xs" style="color:#fff;border:0;font-size:22px" data-x="close" aria-label="Close">×</button></div>
+   <div class="row" style="padding:0 10px 10px">${avatar(u,32)}<b>${name(u)}</b><span style="opacity:.6;font-size:13px">${ago(p.at)}</span>${p.aud==='close'?h`<span class="cfchip">✦ Close friends</span>`:''}<span class="grow"></span>${isMe(u)?h`<button class="btn gh xs" style="color:#fff;border-color:#555" data-x="share">Share</button><button class="btn gh xs" style="color:#fff;border-color:#555" data-x="del">Delete</button>`:''}<button class="btn gh xs" style="color:#fff;border:0;font-size:22px" data-x="close" aria-label="Close">×</button></div>
    <div class="sstage" data-hold><div class="sframe">${img?h`<img src="${img}" alt="" draggable="false" style="${R('--pos:'+storyPos(p))}">${p.text?h`<div class="scap">${p.text}</div>`:''}`:h`<div class="stext">${p.text}</div>`}</div><button class="stap l" data-x="prev" aria-label="Previous"></button><button class="stap r" data-x="next" aria-label="Next"></button></div>
    ${isMe(u)?h`<div style="padding:10px 16px 16px;text-align:center;font-size:14px;opacity:.8">Seen by ${views.length?views.join(', '):'no one yet'}</div>`
     :S.canWrite?h`<form class="sreply" data-rf><input data-ri maxlength="1000" placeholder="Reply to ${name(u)}…" enterkeyhint="send" autocomplete="off"><button class="btn sm" type="submit">Send</button></form>`:''}</div>`.s;
@@ -1657,8 +1804,301 @@ function openStory(u0){
  w.addEventListener('click',async e=>{const x=e.target.closest('[data-x]')?.dataset.x;
   if((x==='next'||x==='prev')&&lastHold>250){lastHold=0;return}
   if(x==='close')close();if(x==='next')nx(1);if(x==='prev')nx(-1);
+  if(x==='share'){pause();shareDialog('story',items[i].pk,()=>{resume()})}
   if(x==='del'){clearTimeout(tm);try{await meCol('posts').doc(postId(items[i].pk)).delete();toast('Story deleted')}catch(er){fail(er)}close()}});
  show();
+}
+
+// ================= dice + OOC =================
+const DIE_RE=/^(\d{0,2})d(\d{1,4})([+-]\d{1,3})?$/;
+function rollDice(n,sides,mod){n=Math.max(1,Math.min(20,n|0));sides=Math.max(2,Math.min(1000,sides|0));mod=Math.max(-999,Math.min(999,mod|0));
+ const b=new Uint32Array(n);crypto.getRandomValues(b);const r=[...b].map(x=>1+x%sides);const t=r.reduce((a,c)=>a+c,0)+mod;
+ return{e:(n>1?n:'')+'d'+sides+(mod?(mod>0?'+':'')+mod:''),n,s:sides,m:mod,r,t}}
+// "/roll 2d6+1" → a roll; "/roll" → d20; anything else that starts with /roll → false (bad dice); normal text → null
+function diceCmd(text){const m=String(text).trim().match(/^\/(?:roll|r)(?:\s+(.*))?$/i);if(!m)return null;const x=String(m[1]||'d20').replace(/\s+/g,'').toLowerCase();
+ const d=x.match(DIE_RE);if(!d)return false;return rollDice(+d[1]||1,+d[2],+(d[3]||0))}
+const diceText=d=>'🎲 '+d.e+' → '+((d.r.length>1||d.m)?'['+d.r.join(', ')+']'+(d.m?(d.m>0?' + ':' − ')+Math.abs(d.m):'')+' = ':'')+d.t;
+const diceAct=(d,ooc)=>({text:diceText(d),dice:d,...(ooc?{ooc:1}:{})});
+function diceHtml(d){const crit=d.n===1&&d.s===20?(d.r[0]===20?'nat20':d.r[0]===1?'nat1':''):'';
+ return h`<span class="dice ${crit}"><span class="dz" aria-hidden="true">🎲</span><b class="dt">${d.t}</b><span class="dd">${d.e}${(d.r.length>1||d.m)?h` · [${d.r.join(', ')}]${d.m?(d.m>0?' + ':' − ')+Math.abs(d.m):''}`:''}${crit==='nat20'?' · NAT 20!':crit==='nat1'?' · NAT 1…':''}</span></span>`}
+function diceDialog(target){
+ let n=1,sides=20,mod=0;
+ const m=modal(h`<h2 style="margin-bottom:4px">Roll dice</h2><p class="xs mu" style="margin:0 0 12px">Everyone in the chat sees the result. Shortcut: type <b>/roll 2d6+1</b> and send.</p>
+  <div class="xs mu">Die</div><div class="dgrid">${[4,6,8,10,12,20,100].map(x=>h`<button class="nb ${x===20?'on':''}" data-s="${x}">d${x}</button>`)}</div>
+  <div class="row" style="gap:16px;margin-top:14px;flex-wrap:wrap"><label class="f" style="width:auto">How many<span class="step"><button class="btn gh xs" data-n="-1">−</button><b data-nv>1</b><button class="btn gh xs" data-n="1">+</button></span></label>
+   <label class="f" style="width:auto">Bonus<span class="step"><button class="btn gh xs" data-m="-1">−</button><b data-mv>0</b><button class="btn gh xs" data-m="1">+</button></span></label></div>
+  <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn gh" data-close>Cancel</button><button class="btn" data-go>🎲 Roll <span data-ex>d20</span></button></div>`);
+ const ex=()=>{m.w.querySelector('[data-nv]').textContent=n;m.w.querySelector('[data-mv]').textContent=(mod>0?'+':'')+mod;m.w.querySelector('[data-ex]').textContent=(n>1?n:'')+'d'+sides+(mod?(mod>0?'+':'')+mod:'')};
+ m.w.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s){sides=+b.dataset.s;m.w.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b));ex()}
+  if(b.dataset.n){n=Math.max(1,Math.min(10,n+ +b.dataset.n));ex()}
+  if(b.dataset.m){mod=Math.max(-20,Math.min(20,mod+ +b.dataset.m));ex()}
+  if(b.hasAttribute('data-go')){b.disabled=true;const d=rollDice(n,sides,mod);sfx('dice');m.close();
+   if(target.startsWith('rp:')){const pk=target.slice(3);const D=derive();const sc=D.scSet[pk];if(!sc||!canPost(D,sc))return toast('Only the cast can post in this scene');await addAct({t:'rpl',sc:pk,to:sc.by,...diceAct(d,S.ooc[target])});markRp(pk)}
+   else{await addAct({...msgTarget(target),...diceAct(d,S.ooc[target])});markRead(target)}}});
+}
+async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}}
+
+// ================= roleplay scenes =================
+const canPost=(D,sc)=>!sc.end&&(!(sc.cast||[]).length||isMe(sc.by)||(sc.cast||[]).includes(S.me));
+async function markRp(pk){const D=derive();if(!D.unRp[pk]||S.markingRp)return;S.markingRp=true;await saveProfile({rd:{['rp:'+pk]:Date.now()}});S.markingRp=false}
+function castAvs(D,pk,size=26,max=6){const c=D.castOf(pk);return h`<span class="cavs">${c.slice(0,max).map(u=>avatar(u,size))}${c.length>max?h`<span class="xs mu">+${c.length-max}</span>`:''}</span>`}
+function sceneSummary(D,p,inFeed){const img=safeUrl((p.imgs||[])[0]);const n=(D.turns[p.pk]||[]).filter(a=>!a.ooc).length;
+ return h`<div class="rpc">${img?h`<div class="rpcov" style="${R('background-image:url(&quot;'+esc(img)+'&quot;)')}"></div>`:''}
+  <div class="rpb"><div class="rpk">🎭 ${inFeed?(isMe(p.by)?'You opened a scene':name(p.by)+' opened a scene'):'Scene'}${p.end?h` <span class="chip">Ended</span>`:''}</div>
+  <h3 class="rpt">${p.title||'Untitled scene'}</h3>
+  ${p.place||p.when?h`<div class="sm mu">${p.place?'📍 '+p.place:''}${p.place&&p.when?'  ·  ':''}${p.when?'🕰 '+p.when:''}</div>`:''}
+  ${p.text?h`<div class="ugc rpprem">${rich(String(p.text).slice(0,inFeed?260:4000))}${inFeed&&String(p.text).length>260?'…':''}</div>`:''}
+  <div class="row" style="gap:10px;flex-wrap:wrap">${castAvs(D,p.pk)}<span class="xs mu grow">${n} post${n===1?'':'s'}${(p.cast||[]).length?' · invite only':' · open to everyone'}</span>${inFeed?h`<button class="btn sm" data-a="go" data-v="rp" data-id="${p.pk}">Open scene →</button>`:''}</div></div></div>`}
+function vRPList(D){
+ const tab=S.rptab||'on';const mineFirst=(a,b)=>{const la=(D.turns[a.pk]||[]).slice(-1)[0]?.at||a.at,lb=(D.turns[b.pk]||[]).slice(-1)[0]?.at||b.at;return lb-la};
+ const list=D.scenes.filter(p=>tab==='on'?!p.end:!!p.end).slice().sort(mineFirst);
+ return h`<div class="wrapc stack" style="gap:12px">
+  <div class="row"><button class="btn gh sm" data-a="go" data-v="chat">← Chats</button><h1 class="grow">Roleplay</h1>${S.canWrite?h`<button class="btn sm" data-a="newscene">+ New scene</button>`:''}</div>
+  <p class="sm mu" style="margin:0">Open a scene, set the place and time, and take turns writing as your characters. Use <b>OOC</b> to talk out of character and 🎲 to roll dice.</p>
+  <div class="seg" role="tablist"><button class="${tab==='on'?'on':''}" data-a="rptab" data-t="on">Active</button><button class="${tab==='end'?'on':''}" data-a="rptab" data-t="end">Ended</button></div>
+  <div class="list">${list.map(p=>{const last=(D.turns[p.pk]||[]).slice(-1)[0];const n=D.unRp[p.pk];const img=safeUrl((p.imgs||[])[0]);
+   return h`<button class="lrow ${n?'unread':''}" data-a="go" data-v="rp" data-id="${p.pk}" data-key="${'rp:'+p.pk}">${img?h`<img class="av rpth" src="${img}" alt="">`:h`<span class="av rpth">🎭</span>`}
+    <div class="grow" style="min-width:0"><div class="row" style="gap:8px"><b class="grow ell">${p.title||'Untitled scene'}</b><span class="xs mu">${ago(last?.at||p.at)}</span></div>
+    <div class="sm mu ell">${last?name(last.by)+': '+String(last.text||'').slice(0,80):(p.place||'No posts yet')}</div></div>${n?h`<span class="badge">${n}</span>`:''}</button>`})}
+  ${list.length?'':h`<div class="empty">${tab==='on'?'No active scenes yet. Start one and invite your friends’ characters.':'No ended scenes.'}</div>`}</div></div>`;
+}
+function vRP(D,pk){
+ const p=D.scSet[pk];if(!p)return h`<div class="wrapc">${backBtn()}<div class="empty">This scene no longer exists.</div></div>`;
+ const host=isMe(p.by);const all=D.turns[pk]||[];const F=S.rpf;const ts=all.filter(a=>(F.dice||!a.dice)&&(F.ooc||!a.ooc));const hid=all.length-ts.length;const ok=S.canWrite&&canPost(D,p);const key='rp:'+pk;const ooc=!!S.ooc[key];
+ const ed=S.editTurn&&ts.find(a=>a.id===S.editTurn&&isMe(a.by));
+ const turn=a=>{const mine=isMe(a.by);const tools=mine&&S.canWrite?h`<span class="ttools">${!a.dice?h`<button class="link" data-a="editturn" data-id="${a.id}" data-pk="${pk}">Edit</button>`:''}<button class="link" data-a="delturn" data-id="${a.id}">Delete</button></span>`:'';
+  if(a.ooc)return h`<div class="tooc" data-key="${'t:'+a.by+'~'+a.id}"><span class="ooct">OOC</span><b>${name(a.by)}</b> ${a.dice?diceHtml(a.dice):h`<span class="ugc">${rich(a.text||'')}</span>`}<span class="xs mu"> · ${ago(a.at)}</span>${tools}</div>`;
+  return h`<article class="turn ${mine?'mine':''}" data-key="${'t:'+a.by+'~'+a.id}"><button class="me-btn" data-a="go" data-v="u" data-id="${a.by}" aria-label="${name(a.by)}">${avatar(a.by,44)}</button>
+   <div class="grow" style="min-width:0"><div class="row" style="gap:6px;flex-wrap:wrap"><b>${name(a.by)}</b><span class="handle">${handle(a.by)}</span><span class="xs mu">· ${ago(a.at)}${a.edited?' · edited':''}</span>${tools}</div>
+   ${a.dice?diceHtml(a.dice):h`<div class="ugc ttext">${rich(a.text||'')}</div>`}</div></article>`};
+ return h`<div class="wrapc stack" style="gap:14px">
+  <div class="row"><button class="btn gh sm" data-a="go" data-v="rp">← Scenes</button><span class="grow"></span><button class="btn gh sm ico" data-a="share" data-k="rp" data-id="${pk}" title="Share scene" aria-label="Share scene">${svg('share')}</button>${host?h`<button class="btn gh sm" data-a="editscene" data-pk="${pk}">Edit</button><button class="btn gh sm" data-a="endscene" data-pk="${pk}">${p.end?'Reopen':'End scene'}</button>`:''}</div>
+  <section class="card" style="padding:0;overflow:hidden">${sceneSummary(D,p,false)}<div class="xs mu" style="padding:0 18px 14px">Hosted by <button class="link" data-a="go" data-v="u" data-id="${p.by}">${name(p.by)}</button> · ${ago(p.at)}</div></section>
+  ${all.some(a=>a.dice||a.ooc)?h`<div class="rpfilter"><span class="xs mu">Show</span><button class="fchip ${F.dice?'on':''}" data-a="rpf" data-f="dice" aria-pressed="${F.dice}">${F.dice?'✓ ':''}🎲 Dice</button><button class="fchip ${F.ooc?'on':''}" data-a="rpf" data-f="ooc" aria-pressed="${F.ooc}">${F.ooc?'✓ ':''}OOC</button>${hid?h`<span class="xs mu">${hid} hidden</span>`:''}</div>`:''}
+  <div class="turns">${ts.length?ts.map(turn):all.length?h`<div class="empty">Everything here is hidden by your filters.</div>`:h`<div class="empty">The stage is set. ${ok?'Write the first post.':''}</div>`}</div>
+  ${S.canWrite?(ok?h`<div class="card rpcomp stack" style="gap:8px">
+   ${ed?h`<div class="cbar"><span class="grow">Editing your post</span><button class="btn gh xs" data-a="cancelturn" data-pk="${pk}" aria-label="Cancel">✕</button></div>`:''}
+   <div class="row" style="gap:8px"><span class="xs mu grow">Posting as <b>${name(S.me)}</b></span>${myChars().length>1?h`<button class="btn gh xs" data-a="chars">⇄ Switch</button>`:''}</div>
+   <textarea class="in" rows="4" data-k="rp-${pk}" maxlength="4000" placeholder="${ooc?'Talk out of character…':'Write what '+name(S.me)+' says and does…'}"></textarea>
+   <div class="row" style="gap:8px"><button class="oocb ${ooc?'on':''}" data-a="oocTog" data-id="${key}" aria-pressed="${ooc}">${ooc?'OOC':'IC'}</button><button class="ibtn" data-a="dicedlg" data-id="${key}" title="Roll dice" aria-label="Roll dice"><span class="emo">🎲</span></button><span class="xs mu grow">/roll 2d6 · start with (( for OOC</span><button class="btn" data-a="sendturn" data-pk="${pk}">${ed?'Save':'Post'}</button></div></div>`
+   :h`<div class="balloon"><span class="grow">${p.end?'This scene has ended. '+(host?'Reopen it to keep playing.':'You can still read it.'):'This scene is invite only. Ask '+name(p.by)+' to add your character.'}</span></div>`):''}
+ </div>`;
+}
+function sceneDialog(p){
+ const edit=!!p;const us=Object.keys(S.profiles).filter(u=>!isMe(u)).sort((a,b)=>name(a).localeCompare(name(b)));const cast=new Set(p?.cast||[]);
+ const m=modal(h`<h2 style="margin-bottom:12px">${edit?'Edit scene':'New scene'}</h2><div class="stack">
+  <label class="f">Scene title<input class="in" data-st maxlength="80" placeholder="e.g. Rain at the old arcade" value="${p?.title||''}"></label>
+  <div class="row" style="gap:10px;flex-wrap:wrap"><label class="f grow" style="min-width:140px">Place<input class="in" data-sp maxlength="60" placeholder="Where it happens" value="${p?.place||''}"></label>
+   <label class="f grow" style="min-width:140px">Story time<input class="in" data-sw maxlength="60" placeholder="e.g. Friday, 11 pm" value="${p?.when||''}"></label></div>
+  <label class="f">Setting the scene<textarea class="in" data-sx rows="4" maxlength="4000" placeholder="What is going on when the scene opens?">${p?.text||''}</textarea></label>
+  <div class="row"><span data-cp>${safeUrl((p?.imgs||[])[0])?h`<img class="rpth av" src="${safeUrl(p.imgs[0])}" alt="">`:h`<span class="rpth av">🎭</span>`}</span><button class="btn gh sm" data-cpick ${S.assets?'':'disabled'}>${svg('img')} Cover photo</button><button class="btn gh sm" data-cclr style="${(p?.imgs||[])[0]?'':'display:none'}">Remove</button></div>
+  <div class="xs mu">Who can post</div>
+  <div class="seg" role="radiogroup"><button class="${cast.size?'':'on'}" data-open="1">Everyone</button><button class="${cast.size?'on':''}" data-open="0">Invite only</button></div>
+  <div class="ckl" data-castl style="${cast.size?'':'display:none'}">${us.map(u=>h`<label>${avatar(u,34)}<span class="grow"><b>${name(u)}</b> <span class="handle">${handle(u)}</span></span><input type="checkbox" value="${u}" ${cast.has(u)?'checked':''}></label>`)}</div>
+  <div class="row" style="justify-content:flex-end"><button class="btn gh" data-close>Cancel</button><button class="btn" data-go>${edit?'Save':'Open scene'}</button></div></div>`);
+ let cover=(p?.imgs||[])[0]||'',file=null,inv=cast.size>0;const cp=m.w.querySelector('[data-cp]'),cclr=m.w.querySelector('[data-cclr]');
+ m.w.querySelector('[data-cpick]').onclick=async()=>{const[f]=await pick();if(!f)return;file=f;cp.innerHTML='<img class="rpth av" src="'+esc(URL.createObjectURL(f))+'" alt="">';cclr.style.display=''};
+ cclr.onclick=()=>{file=null;cover='';cp.innerHTML='<span class="rpth av">🎭</span>';cclr.style.display='none'};
+ m.w.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{inv=b.dataset.open==='0';m.w.querySelectorAll('[data-open]').forEach(x=>x.classList.toggle('on',x===b));m.w.querySelector('[data-castl]').style.display=inv?'':'none'});
+ m.w.querySelector('[data-go]').onclick=async e=>{const v=k=>m.w.querySelector(k).value.trim();const title=v('[data-st]');if(!title)return toast('Give the scene a title');
+  const c=inv?[...m.w.querySelectorAll('[data-castl] input:checked')].map(i=>i.value):[];if(inv&&!c.length)return toast('Choose who can join, or pick Everyone');
+  e.target.disabled=true;try{if(file){e.target.textContent='Uploading…';cover=await upload(file)}
+   const o={title:title.slice(0,80),place:v('[data-sp]').slice(0,60),when:v('[data-sw]').slice(0,60),text:v('[data-sx]').slice(0,4000),imgs:cover?[cover]:[],cast:c};
+   if(edit){await meCol('posts').doc(postId(p.pk)).update({...o,edited:Date.now()});m.close();toast('Scene updated')}
+   else{const r=await meCol('posts').add({k:'rp',...o,at:Date.now()});m.close();toast('Scene opened ✦');go('rp',S.me+'~'+r.id)}}catch(er){fail(er);e.target.disabled=false;e.target.textContent=edit?'Save':'Open scene'}};
+}
+
+// ================= send a profile / post / scene into a chat =================
+function cardLabel(c){return c.k==='u'?'Shared a profile: '+name(c.id):c.k==='rp'?'Shared a scene: '+(derive().scSet[c.id]?.title||'Scene'):'Shared a post by '+name(String(c.id).split('~')[0])}
+function sendCardDialog(k,id){
+ const D=derive();const us=Object.keys(S.profiles).filter(u=>!isMe(u)&&!(k==='u'&&u===id)).sort((a,b)=>((D.cl[b]||0)-(D.cl[a]||0))||name(a).localeCompare(name(b)));
+ const rows=[...D.groups.map(g=>({t:'g:'+g.gk,av:gAvatar(g,40),n:g.name||'Group',sub:g.members.length+' members'})),...us.map(u=>({t:u,av:avatar(u,40),n:name(u),sub:handle(u)}))];
+ const m=modal(h`<h2 style="margin-bottom:4px">Send in chat</h2><p class="xs mu" style="margin:0 0 12px">${k==='u'?'Your friend gets a card with a Follow button.':'Your friend gets a card that opens it.'}</p>
+  <input class="in" data-sq placeholder="Search" style="margin-bottom:10px" autocomplete="off">
+  <div class="list" style="max-height:50vh;overflow:auto;margin-bottom:12px">${rows.length?rows.map(r=>h`<button class="lrow" data-to="${r.t}" data-n="${(r.n+' '+r.sub).toLowerCase()}">${r.av}<span class="grow" style="min-width:0"><b class="ell" style="display:block">${r.n}</b><span class="xs mu ell" style="display:block">${r.sub}</span></span><span class="btn sm" aria-hidden="true">Send</span></button>`):h`<div class="empty">Follow someone first to send them things.</div>`}</div>
+  <div class="row" style="justify-content:flex-end"><button class="btn gh" data-close>Close</button></div>`);
+ m.w.querySelector('[data-sq]').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();m.w.querySelectorAll('[data-to]').forEach(b=>b.style.display=!q||b.dataset.n.includes(q)?'':'none')});
+ m.w.addEventListener('click',async e=>{const b=e.target.closest('[data-to]');if(!b||b.disabled)return;b.disabled=true;const t=b.dataset.to;const c={k,id};
+  if(await addAct({...msgTarget(t),text:cardLabel(c),card:c})){sfx('send');b.querySelector('.btn').textContent='Sent ✓';toast('Sent')}else b.disabled=false});
+}
+function cardHtml(c){
+ if(c.k==='u'){const u=c.id;if(!pinfo(u)){if(S.linksOn)fetchCards([u]);return h`<span class="mcard"><span class="xs mu">Profile</span></span>`}
+  return h`<span class="mcard"><span class="row" style="gap:10px;cursor:pointer" data-a="go" data-v="u" data-id="${u}">${avatar(u,46)}<span style="min-width:0;text-align:left"><b class="ell" style="display:block">${name(u)}</b><span class="handle ell" style="display:block">${handle(u)}</span></span></span>${isMineId(u)?'':h`<span class="mcardb">${followBtn(u,true)}${vis(u)?h`<button class="btn gh sm" data-a="go" data-v="u" data-id="${u}">View</button>`:''}</span>`}</span>`}
+ const D=derive();const p=D.posts.find(x=>x.pk===c.id);const by=String(c.id).split('~')[0];
+ if(!p)return h`<span class="mcard"><span class="row" style="gap:10px">${avatar(by,36)}<span style="text-align:left;min-width:0"><b class="ell" style="display:block">🔒 ${c.k==='rp'?'A scene':'A post'} by ${name(by)}</b><span class="xs mu">Follow ${name(by)} to see it.</span></span></span>${S.linksOn&&!isMineId(by)?h`<span class="mcardb">${followBtn(by,true)}</span>`:''}</span>`;
+ const img=safeUrl((p.imgs||[])[0]);
+ return h`<button class="mcard" data-a="go" data-v="${p.k==='rp'?'rp':'post'}" data-id="${p.pk}">${img?h`<img class="mcimg" src="${img}" alt="" loading="lazy">`:''}<span class="mcb"><span class="xs mu">${p.k==='rp'?'🎭 Scene':'Post'} · ${name(p.by)}</span><b style="display:block">${p.k==='rp'?p.title||'Untitled scene':String(p.title||p.text||'').slice(0,90)||'Photo'}</b></span></button>`}
+// ================= share: link + image card =================
+const siteUrl=()=>location.href.split('#')[0];
+const linkFor=(k,id)=>siteUrl()+'#'+k+'/'+encodeURIComponent(id);
+const T_=x=>LANG()==='th'?trStr(x):x;
+function shareDialog(kind,id,onClose){
+ const D=derive();let title='parlour ✦',fname='parlour';
+ if(kind==='u'){title=name(id)+' on parlour';fname=(prof(id)?.handle||'profile')}
+ else{const p=D.posts.find(x=>x.pk===id);if(!p)return;title=kind==='rp'||p.k==='rp'?'🎭 '+(p.title||'Scene'):name(p.by)+' on parlour';fname=(prof(p.by)?.handle||'post')+(p.k==='story'?'-story':p.k==='rp'?'-scene':'-post');if(p.k==='rp')kind='rp';else if(p.k==='story')kind='story'}
+ const url=linkFor(kind==='story'?'post':kind,id);const isRp=kind==='rp';
+ const opt={dice:S.rpf.dice,ooc:S.rpf.ooc,long:(()=>{try{return localStorage.getItem('parlour-rplong')!=='0'}catch(e){return true}})()};const tt=isRp?(D.turns[id]||[]):[];const hasD=tt.some(a=>a.dice),hasO=tt.some(a=>a.ooc&&!a.dice);
+ const m=modal(h`<h2 style="margin-bottom:4px">${isRp?'Share scene':'Share'}</h2><p class="xs mu" style="margin:0 0 12px">${kind==='story'?'Save your story as a picture to post anywhere.':isRp?'Save the whole roleplay as pictures, or send a link (friends need to be members to open it).':'Send a link (friends need to be members to open it) or save a picture anyone can see.'}</p>
+  ${isRp?h`<div class="seg" role="radiogroup" style="margin-bottom:10px"><button class="${opt.long?'on':''}" data-lay="1">One long picture</button><button class="${opt.long?'':'on'}" data-lay="0">Pages (4:5)</button></div>`:''}
+  ${isRp&&(hasD||hasO)?h`<div class="rpfilter" style="margin-bottom:10px"><span class="xs mu">Include</span>${hasD?h`<button class="fchip ${opt.dice?'on':''}" data-o="dice">${opt.dice?'✓ ':''}🎲 Dice</button>`:''}${hasO?h`<button class="fchip ${opt.ooc?'on':''}" data-o="ooc">${opt.ooc?'✓ ':''}OOC</button>`:''}</div>`:''}
+  <div class="shimg ${isRp?'multi':''}" data-prev><span class="xs mu">Making picture…</span></div>
+  <div class="row" style="justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px">${kind==='story'||!S.canWrite?'':h`<button class="btn gh" data-sc>${svg('chat')} Send in chat</button>`}${kind==='story'?'':h`<button class="btn gh" data-l>${svg('share')} Share link</button><button class="btn gh" data-c>${svg('copy')} Copy link</button>`}<button class="btn" data-i disabled>${svg('img')} <span data-il>Save picture</span></button></div>
+  <div class="xs mu" data-tip style="text-align:center;margin-top:8px"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn gh" data-close>Close</button></div>`);
+ if(kind==='story')m.w.style.zIndex='240';
+ if(onClose){const o=m.close;m.close=()=>{o();onClose()};m.w.querySelector('[data-close]').addEventListener('click',()=>onClose(),{once:true})}
+ m.w.querySelector('[data-l]')?.addEventListener('click',async()=>{try{if(navigator.share){await navigator.share({title,url});return}}catch(e){if(e&&e.name==='AbortError')return}await copyText(url);toast('Link copied')});
+ m.w.querySelector('[data-c]')?.addEventListener('click',async()=>{await copyText(url);toast('Link copied')});
+ m.w.querySelector('[data-sc]')?.addEventListener('click',()=>{m.close();sendCardDialog(kind==='story'?'post':kind,id)});
+ let blobs=[],gen=0;const ib=m.w.querySelector('[data-i]');const box=m.w.querySelector('[data-prev]');
+ const make=async()=>{const my=++gen;blobs=[];ib.disabled=true;box.innerHTML='<span class="xs mu">'+esc(T_('Making picture…'))+'</span>';
+  try{const bs=isRp?await makeSceneCards(id,opt):[await makeCard(kind,id)];if(my!==gen||!box.isConnected)return;blobs=bs;
+   const urls=await Promise.all(bs.map(b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)})));if(my!==gen)return;
+   box.innerHTML=urls.map((u,i)=>'<img alt="" src="'+u+'">'+(urls.length>1?'<span class="pgn">'+(i+1)+' / '+urls.length+'</span>':'')).join('');
+   m.w.querySelector('[data-il]').textContent=T_(bs.length>1?'Save '+bs.length+' pictures':'Save picture');ib.disabled=false;
+   m.w.querySelector('[data-tip]').textContent=/iPhone|iPad|iPod/.test(navigator.userAgent)?T_(bs.length>1?'Tip: Save Image in the share menu saves every page.':'Tip: you can also press and hold the picture to save it.'):''}
+  catch(e){console.warn(e);if(my===gen)box.innerHTML='<span class="xs mu">'+esc(T_('Could not make the picture.'))+'</span>'}};
+ m.w.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.o;opt[k]=!opt[k];b.classList.toggle('on',opt[k]);b.textContent=(opt[k]?'✓ ':'')+(k==='dice'?'🎲 '+T_('Dice'):'OOC');make()}));
+ m.w.querySelectorAll('[data-lay]').forEach(b=>b.addEventListener('click',()=>{opt.long=b.dataset.lay==='1';try{localStorage.setItem('parlour-rplong',opt.long?'1':'0')}catch(e){}m.w.querySelectorAll('[data-lay]').forEach(x=>x.classList.toggle('on',x===b));make()}));
+ make();
+ ib.addEventListener('click',async()=>{if(!blobs.length)return;const base=fname.replace(/[^a-z0-9._-]/gi,'')||'parlour';const files=blobs.map((b,i)=>new File([b],base+(blobs.length>1?'-'+(i+1):'')+'.png',{type:'image/png'}));
+  try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title});return}}catch(e){if(e&&e.name==='AbortError')return}
+  files.forEach((f,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)},i*400));toast(files.length>1?'Pictures saved':'Picture saved')});
+}
+// the whole scene as a set of 4:5 pages
+async function makeSceneCards(pk,opt,noImgs){
+ try{await Promise.race([Promise.all(['brand','head','pix','body','bold'].map(k=>document.fonts.load(cf(k,40),'parlour ✦ Aa ก'))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+ const D=derive();const p=D.scSet[pk];if(!p)throw new Error('gone');
+ const ts=(D.turns[pk]||[]).filter(a=>(opt.dice||!a.dice)&&(opt.ooc||!a.ooc||a.dice&&opt.dice&&!a.ooc));
+ const long=!!opt.long;const W=1080,WX=60,WY=170,WW=960,X0=110,TX=200,TW=770,MAXP=long?1e9:20;let H=1350,WH=1060,BOT=long?1e9:WY+WH-40;
+ const who=[...new Set([p.by,...ts.map(a=>a.by)])];const avs={};await Promise.all(who.map(async u=>{avs[u]=noImgs?null:await cImg(safeUrl(prof(u)?.av))}));
+ const cover=noImgs?null:await cImg(safeUrl((p.imgs||[])[0]));
+ const mc=document.createElement('canvas').getContext('2d');
+ // ---- layout into pages of draw steps ----
+ const pages=[];let ops,y;
+ const newPage=()=>{ops=[];pages.push(ops);y=WY+62+34};
+ newPage();
+ // scene header on page 1
+ if(cover){ops.push({k:'cover',y});y+=230}
+ ops.push({k:'kicker',y:y+30});y+=44;
+ mc.font=cf('head',54);const tl=cWrap(mc,p.title||'Untitled scene',860,2);ops.push({k:'title',y:y+48,lines:tl});y+=tl.length*64+8;
+ const meta=[p.place?'📍 '+p.place:'',p.when?'🕰 '+p.when:''].filter(Boolean).join('   ');if(meta){ops.push({k:'meta',y:y+30,t:meta});y+=46}
+ if(p.text){mc.font=cf('body',30);const pl=cWrap(mc,p.text,860,6);ops.push({k:'prem',y:y+36,lines:pl});y+=pl.length*42+20}
+ ops.push({k:'rule',y:y+10});y+=40;
+ for(const a of ts){
+  if(pages.length>MAXP)break;
+  if(a.ooc&&!a.dice){mc.font="italic "+cf('body',27);const ls=cWrap(mc,name(a.by)+': '+(a.text||''),TW+60,8);let i=0;
+   while(i<ls.length){if(y+40>BOT){newPage()}const room=Math.max(1,Math.floor((BOT-y)/38));const part=ls.slice(i,i+room);ops.push({k:'ooc',y,lines:part,first:i===0});y+=part.length*38+(i+room>=ls.length?24:0);i+=room}continue}
+  if(a.dice){if(y+96>BOT)newPage();ops.push({k:'dice',y,a});y+=96;continue}
+  mc.font=cf('body',32);const ls=cWrap(mc,a.text||'',TW,400);let i=0,first=true;
+  const full=72+ls.length*46,cap=BOT-(WY+62+34);if(y+full>BOT&&full<=cap)newPage();
+  while(i<ls.length||first){const need=(first?72:0)+46;if(y+need>BOT){newPage()}const room=Math.max(1,Math.floor((BOT-y-(first?72:0))/46));const part=ls.slice(i,i+room);
+   ops.push({k:'turn',y,a,lines:part,first,cont:!first});y+=(first?72:0)+part.length*46;i+=room;first=false}
+  y+=30}
+ const over=pages.length>MAXP;if(over)pages.length=MAXP;
+ if(long){WH=Math.max(700,y-WY+30);BOT=WY+WH-40;H=WY+WH+110}
+ const AREA=16e6,k=Math.min(1,Math.sqrt(AREA/(W*H)));
+ // ---- draw ----
+ const blobs=[];
+ for(let pi=0;pi<pages.length;pi++){const cv=document.createElement('canvas');cv.width=Math.round(W*k);cv.height=Math.round(H*k);const c=cv.getContext('2d');c.scale(k,k);cBg(c,W,H);
+  cBrand(c,70,122,72);c.fillStyle='#4E68A6';c.font=cf('pix',34);c.textAlign='right';c.fillText(pages.length>1?'page '+(pi+1)+' / '+pages.length:'roleplay scene',W-70,114);c.textAlign='left';
+  c.font=cf('pix',38);cWin(c,WX,WY,WW,WH,pi?'scene.txt — '+cWrap(c,p.title||'',440,1)[0]:'scene.txt');
+  for(const o of pages[pi]){c.textAlign='left';c.textBaseline='alphabetic';
+   if(o.k==='cover')cCover(c,cover,104,o.y,872,210,22);
+   else if(o.k==='kicker'){c.fillStyle='#FF71DA';c.font=cf('head',32);c.fillText('🎭 ROLEPLAY SCENE  ·  hosted by '+name(p.by),X0,o.y)}
+   else if(o.k==='title'){c.fillStyle='#0066FF';c.font=cf('head',54);cText(c,o.lines,X0,o.y,64)}
+   else if(o.k==='meta'){c.fillStyle='#4E68A6';c.font=cf('body',30);c.fillText(cWrap(c,o.t,860,1)[0],X0,o.y)}
+   else if(o.k==='prem'){c.fillStyle='#0B2A6B';c.font="italic "+cf('body',30);cText(c,o.lines,X0,o.y,42)}
+   else if(o.k==='rule'){c.strokeStyle='#B9D3FF';c.lineWidth=3;c.setLineDash([12,10]);c.beginPath();c.moveTo(X0,o.y);c.lineTo(WX+WW-50,o.y);c.stroke();c.setLineDash([])}
+   else if(o.k==='turn'){let ty=o.y;if(o.first){cAv(c,avs[o.a.by],o.a.by,X0+36,ty+34,34);c.fillStyle='#0B2A6B';c.font=cf('bold',32);c.fillText(cWrap(c,name(o.a.by),TW,1)[0],TX,ty+30);c.fillStyle='#4E68A6';c.font=cf('pix',28);c.fillText(handle(o.a.by),TX,ty+60);ty+=72}
+    c.fillStyle='#0B2A6B';c.font=cf('body',32);cText(c,o.lines,TX,ty+34,46)}
+   else if(o.k==='ooc'){c.strokeStyle='#B9D3FF';c.lineWidth=4;c.setLineDash([8,8]);c.beginPath();c.moveTo(X0+4,o.y+4);c.lineTo(X0+4,o.y+o.lines.length*38);c.stroke();c.setLineDash([]);
+    c.fillStyle='#4E68A6';c.font="italic "+cf('body',27);cText(c,o.lines.map((l,i)=>i===0&&o.first?'OOC · '+l:l),X0+24,o.y+28,38)}
+   else if(o.k==='dice'){const d=o.a.dice;cAv(c,avs[o.a.by],o.a.by,X0+36,o.y+40,30);c.fillStyle='#FFF0FB';rr(c,TX-10,o.y+6,TW+20,70,35);c.fill();c.strokeStyle='#FF71DA';c.lineWidth=3;c.stroke();
+    c.fillStyle='#0B2A6B';c.font=cf('bold',30);const lab=name(o.a.by)+' rolled '+d.e;c.fillText('🎲 '+cWrap(c,lab,460,1)[0],TX+14,o.y+52);
+    c.textAlign='right';c.font=cf('brand',46);c.fillStyle=d.n===1&&d.s===20&&d.r[0]===20?'#E0A800':d.n===1&&d.s===20&&d.r[0]===1?'#E0267F':'#0066FF';c.fillText(String(d.t),TX+TW-4,o.y+58);
+    c.font=cf('pix',28);c.fillStyle='#4E68A6';if(d.r.length>1||d.m)c.fillText('['+d.r.join(', ')+']'+(d.m?(d.m>0?'+':'')+d.m:''),TX+TW-80,o.y+54);c.textAlign='left'}}
+  if(!pages[pi].some(o=>o.k==='turn'||o.k==='ooc'||o.k==='dice')&&!ts.length){c.fillStyle='#4E68A6';c.font=cf('body',30);c.fillText('The story has not started yet.',X0,BOT-60)}
+  if(over&&pi===pages.length-1){c.fillStyle='#4E68A6';c.font="italic "+cf('body',28);c.fillText('…the story continues on parlour',X0,BOT+10)}
+  c.fillStyle='#4E68A6';c.font=cf('pix',32);c.textAlign='center';c.fillText('made with parlour ✦  ·  '+cDate(Date.now()),W/2,H-44);c.textAlign='left';
+  try{blobs.push(await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png')))}catch(e){if(!noImgs)return makeSceneCards(pk,opt,true);throw e}}
+ return blobs;
+}
+// ---- drawing ----
+const CF={brand:"700 X 'Fredoka','IBM Plex Sans Thai',sans-serif",head:"600 X 'Pixelify Sans','IBM Plex Sans Thai',sans-serif",pix:"400 X 'VT323','IBM Plex Sans Thai',monospace",body:"500 X 'Inter','IBM Plex Sans Thai',sans-serif",bold:"600 X 'Inter','IBM Plex Sans Thai',sans-serif"};
+const cf=(k,px)=>CF[k].replace('X',px+'px');
+function cImg(src){return new Promise(res=>{if(!src)return res(null);const im=new Image();im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src;setTimeout(()=>res(null),12000)})}
+function rr(c,x,y,w,hh,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+hh,r);c.arcTo(x+w,y+hh,x,y+hh,r);c.arcTo(x,y+hh,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function cBg(c,W,H){c.fillStyle='#EEF9E3';c.fillRect(0,0,W,H);
+ const blob=(x,y,r,col)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(238,249,227,0)');c.fillStyle=g;c.fillRect(0,0,W,H)};
+ blob(0,0,W*.75,'#FFD1F3');blob(W,H*.3,W*.65,'#CCF6FF');blob(W*.3,H,W*.8,'#C7EF8E');
+ c.strokeStyle='rgba(0,102,255,.07)';c.lineWidth=2;for(let x=0;x<W;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=0;y<H;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}}
+function cWin(c,x,y,w,hh,title){c.fillStyle='rgba(0,102,255,.35)';rr(c,x+12,y+12,w,hh,34);c.fill();c.fillStyle='#fff';rr(c,x,y,w,hh,34);c.fill();
+ c.save();rr(c,x,y,w,hh,34);c.clip();const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'#0066FF');g.addColorStop(1,'#5FB0FF');c.fillStyle=g;c.fillRect(x,y,w,60);c.fillStyle='#0066FF';c.fillRect(x,y+58,w,4);c.restore();
+ c.fillStyle='#fff';c.font=cf('pix',38);c.textBaseline='middle';c.fillText('●  ●   '+title,x+26,y+31);c.textAlign='right';c.fillText('_ □ ×',x+w-26,y+31);c.textAlign='left';
+ c.lineWidth=5;c.strokeStyle='#0066FF';rr(c,x,y,w,hh,34);c.stroke();return y+62}
+function cBrand(c,x,y,size,align){c.textBaseline='alphabetic';c.textAlign=align||'left';c.font=cf('brand',size);const t='parlour';
+ c.fillStyle='rgba(0,102,255,.4)';c.fillText(t,x+Math.round(size*.09),y+Math.round(size*.09));c.fillStyle='#0066FF';c.fillText(t,x+Math.round(size*.06),y+Math.round(size*.06));c.fillStyle='#FF71DA';c.fillText(t,x,y);
+ const w=c.measureText(t).width;c.font=cf('brand',Math.round(size*.62));c.fillStyle='#0066FF';c.fillText('✦',align==='center'?x+w/2+Math.round(size*.08):x+w+Math.round(size*.08),y-Math.round(size*.08));c.textAlign='left'}
+const THSEG=(()=>{try{return new Intl.Segmenter('th',{granularity:'word'})}catch(e){return null}})();
+function segs(t){const out=[];for(const part of String(t).split(/(\s+)/)){if(!part)continue;if(THSEG&&/[\u0E00-\u0E7F]/.test(part)){for(const x of THSEG.segment(part))out.push(x.segment)}else out.push(part)}return out}
+function cWrap(c,text,maxW,maxLines){const out=[];for(const para of String(text||'').split('\n')){let line='';for(const w of segs(para)){const tryL=line+w;if(c.measureText(tryL).width<=maxW||!line){
+   if(c.measureText(tryL).width>maxW&&!line){let cut='';for(const ch of [...w]){if(c.measureText(cut+ch).width>maxW){out.push(cut);cut=ch}else cut+=ch}line=cut}else line=tryL}else{out.push(line.trimEnd());line=w.trimStart()}}
+  out.push(line.trimEnd());if(out.length>maxLines)break}
+ if(out.length>maxLines){const l=out.slice(0,maxLines);let last=l[maxLines-1];while(last&&c.measureText(last+'…').width>maxW)last=[...last].slice(0,-1).join('');l[maxLines-1]=last+'…';return l}return out}
+function cText(c,lines,x,y,lh){c.textBaseline='alphabetic';lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));return y+lines.length*lh}
+function cCover(c,im,x,y,w,hh,r,pos){c.save();rr(c,x,y,w,hh,r);c.clip();if(im){const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;const k=Math.max(w/iw,hh/ih);const dw=iw*k,dh=ih*k;const px=(pos?.[0]??50)/100,py=(pos?.[1]??50)/100;c.drawImage(im,x+(w-dw)*px,y+(hh-dh)*py,dw,dh)}
+ else{const g=c.createLinearGradient(x,y,x+w,y+hh);g.addColorStop(0,'#FFD1F3');g.addColorStop(1,'#CCF6FF');c.fillStyle=g;c.fillRect(x,y,w,hh)}c.restore();c.lineWidth=4;c.strokeStyle='#0066FF';rr(c,x,y,w,hh,r);c.stroke()}
+function cAv(c,im,u,cx,cy,r){c.save();c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.closePath();c.clip();if(im){const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;const k=Math.max(2*r/iw,2*r/ih);c.drawImage(im,cx-iw*k/2,cy-ih*k/2,iw*k,ih*k)}
+ else{const g=c.createLinearGradient(cx-r,cy-r,cx+r,cy+r);g.addColorStop(0,'#FFD1F3');g.addColorStop(1,'#CCF6FF');c.fillStyle=g;c.fillRect(cx-r,cy-r,2*r,2*r);c.fillStyle='#0B2A6B';c.font=cf('bold',Math.round(r*.9));c.textAlign='center';c.textBaseline='middle';c.fillText([...(name(u)||'?')][0].toUpperCase(),cx,cy+2);c.textAlign='left'}
+ c.restore();c.lineWidth=Math.max(3,r*.06);c.strokeStyle='#0066FF';c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.stroke()}
+const cDate=t=>new Date(t).toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'});
+function postHeadline(p){if(p.k==='lvl')return name(p.by)+' & '+name(p.with)+' are now '+(LVL_PL[p.lvl]||'close');
+ if(p.k==='rel')return p.s==='bff'?name(p.by)+' and '+name(p.with)+' are now Best friends':p.s==='sib'?name(p.by)+' and '+name(p.with)+' are now Sworn siblings':name(p.by)+' is now '+relName(p.s).toLowerCase()+' '+relWith(p.s)+' '+name(p.with);return''}
+async function makeCard(kind,id,noImgs){
+ try{await Promise.race([Promise.all(['brand','head','pix','body','bold'].map(k=>document.fonts.load(cf(k,40),'parlour ✦ Aa ก'))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+ const D=derive();const story=kind==='story';const W=1080,H=story?1920:1350;
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');cBg(c,W,H);
+ const L=async u=>noImgs?null:cImg(safeUrl(u));
+ const foot=y=>{c.fillStyle='#4E68A6';c.font=cf('pix',34);c.textAlign='center';c.textBaseline='alphabetic';c.fillText('made with parlour ✦  ·  '+cDate(Date.now()),W/2,y);c.textAlign='left'};
+ if(kind==='u'){const p=prof(id);const [cov,av]=await Promise.all([L(p?.theme?.img),L(p?.av)]);
+  cBrand(c,70,128,78);c.fillStyle='#4E68A6';c.font=cf('pix',36);c.textAlign='right';c.fillText('member card',W-70,120);c.textAlign='left';
+  const top=cWin(c,60,180,960,1060,(p.handle||'profile')+'.exe');cCover(c,cov,64,top,952,300,0);
+  cAv(c,av,id,220,top+300,130);let y=top+300+170;
+  c.fillStyle='#0B2A6B';c.font=cf('bold',62);c.fillText(cWrap(c,p.name||'',700,1)[0],400,top+380);c.fillStyle='#4E68A6';c.font=cf('pix',44);c.fillText('@'+(p.handle||''),400,top+430);
+  const pe=petEmoji(p.pet);if(pe){c.font='72px sans-serif';c.textAlign='right';c.fillText(pe,980,top+430);c.textAlign='left'}
+  c.fillStyle='#0B2A6B';c.font=cf('body',38);if(p.bio)y=cText(c,cWrap(c,p.bio,860,5),110,y+44,54)+6;else y+=20;
+  const facts=[];for(const r of relsOf(id).filter(r=>D.relMutual(id,r.w,r.s)))facts.push((r.s==='bff'||r.s==='sib'?'🤝 ':'💞 ')+relName(r.s)+' '+(relWith(r.s)||'·')+' '+(handle(r.w)||name(r.w)));
+  if(p.song?.t)facts.push('♪ '+p.song.t+(p.song.a?' — '+p.song.a:''));if(p.bd)facts.push('🎂 '+bdText(p.bd));
+  const all=D.postsOf(id);facts.push('✦ '+all.filter(x=>x.k!=='photo').length+' posts  ·  '+all.filter(x=>x.k==='photo').length+' photos');
+  c.font=cf('body',34);for(const f of facts){if(y>top+1060-80)break;c.fillStyle='#FFF0FB';const w=Math.min(860,c.measureText(f).width+44);rr(c,104,y,w,58,29);c.fill();c.strokeStyle='#B9D3FF';c.lineWidth=3;c.stroke();c.fillStyle='#0B2A6B';c.fillText(cWrap(c,f,816,1)[0],126,y+40);y+=76}
+  foot(H-46)}
+ else{const p=D.posts.find(x=>x.pk===id);if(!p)throw new Error('gone');
+  const imgs=(p.imgs||[]).map(safeUrl).filter(Boolean);const [im,av,av2]=await Promise.all([L(imgs[0]),L(prof(p.by)?.av),p.with?L(prof(p.with)?.av):null]);
+  if(story){cBrand(c,70,130,78);const top=cWin(c,60,190,960,1610,'story.jpg');const by=top+30;
+   cAv(c,av,p.by,140,by+50,50);c.fillStyle='#0B2A6B';c.font=cf('bold',44);c.fillText(name(p.by),210,by+46);c.fillStyle='#4E68A6';c.font=cf('pix',36);c.fillText(handle(p.by)+'  ·  '+cDate(p.at),210,by+86);
+   const fy=by+130,fh=1610-62-30-130-34;
+   if(im){cCover(c,im,96,fy,888,fh,26,Array.isArray(p.pos)?p.pos:null);if(p.text){c.font=cf('bold',46);const ls=cWrap(c,p.text,780,4);const bh=ls.length*62+40;c.fillStyle='rgba(11,42,107,.55)';rr(c,140,fy+fh-bh-40,800,bh,24);c.fill();c.fillStyle='#fff';c.textAlign='center';ls.forEach((l,i)=>c.fillText(l,W/2,fy+fh-bh-40+60+i*62));c.textAlign='left'}}
+   else{cCover(c,null,96,fy,888,fh,26);c.fillStyle='#0B2A6B';c.font=cf('bold',64);const ls=cWrap(c,p.text||'',760,12);const th=ls.length*86;c.textAlign='center';ls.forEach((l,i)=>c.fillText(l,W/2,fy+(fh-th)/2+64+i*86));c.textAlign='left'}
+   foot(H-50)}
+  else{cBrand(c,70,128,78);c.fillStyle='#4E68A6';c.font=cf('pix',36);c.textAlign='right';c.fillText(p.k==='rp'?'roleplay scene':'a private club for friends',W-70,120);c.textAlign='left';
+   const wh=1060;const top=cWin(c,60,180,960,wh,p.k==='rp'?'scene.txt':imgs.length?'photo.jpg':'post.txt');const bottom=180+wh-40;let y=top+36;
+   cAv(c,av,p.by,154,y+48,48);c.fillStyle='#0B2A6B';c.font=cf('bold',44);c.fillText(cWrap(c,name(p.by),640,1)[0],222,y+42);c.fillStyle='#4E68A6';c.font=cf('pix',36);c.fillText(handle(p.by)+'  ·  '+cDate(p.at),222,y+82);y+=130;
+   const head=postHeadline(p);
+   if(p.k==='rel'||p.k==='lvl'){cAv(c,av,p.by,W/2-130,y+120,110);cAv(c,av2,p.with,W/2+130,y+120,110);c.font='64px sans-serif';c.textAlign='center';c.fillText(p.k==='lvl'?'✦':(p.s==='bff'||p.s==='sib'?'🤝':'💞'),W/2,y+140);
+    c.fillStyle='#0B2A6B';c.font=cf('bold',50);const ls=cWrap(c,head,820,4);ls.forEach((l,i)=>c.fillText(l,W/2,y+330+i*66));c.textAlign='left'}
+   else{if(p.k==='rp'){c.fillStyle='#FF71DA';c.font=cf('head',36);c.fillText('🎭 ROLEPLAY SCENE',110,y+10);y+=30;c.fillStyle='#0066FF';c.font=cf('head',58);y=cText(c,cWrap(c,p.title||'Untitled scene',860,2),110,y+50,68);
+     const meta=[p.place?'📍 '+p.place:'',p.when?'🕰 '+p.when:''].filter(Boolean).join('   ');if(meta){c.fillStyle='#4E68A6';c.font=cf('body',34);y=cText(c,cWrap(c,meta,860,1),110,y+4,48)}y+=12}
+    else if(p.title){c.fillStyle='#0066FF';c.font=cf('head',54);y=cText(c,cWrap(c,p.title,860,2),110,y+40,64)}
+    const text=String(p.text||'');const imH=im?Math.min(p.k==='rp'?400:560,bottom-y-(text?170:20)):0;
+    if(im){cCover(c,im,104,y+10,872,imH,26);y+=imH+30}
+    if(text){const big=!im&&text.length<140;c.fillStyle='#0B2A6B';c.font=cf('body',big?54:38);const lh=big?74:54;const room=Math.max(1,Math.floor((bottom-40-y)/lh));y=cText(c,cWrap(c,text,860,room),110,y+lh,lh)}
+    if(p.poll&&Array.isArray(p.poll.opts)&&y<bottom-120){c.font=cf('body',34);for(const o of p.poll.opts.slice(0,4)){if(y>bottom-80)break;c.fillStyle='#FFF0FB';rr(c,110,y+16,860,60,30);c.fill();c.strokeStyle='#B9D3FF';c.lineWidth=3;c.stroke();c.fillStyle='#0B2A6B';c.fillText(cWrap(c,String(o),800,1)[0],136,y+56);y+=74}}}
+   const lk=(D.likes[p.pk]||[]).length,cm=(D.cms[p.pk]||[]).length;c.fillStyle='#4E68A6';c.font=cf('pix',40);c.fillText(p.k==='rp'?'✦ '+(D.turns[p.pk]||[]).length+' posts  ·  '+D.castOf(p.pk).length+' characters':'♥ '+lk+'    💬 '+cm,110,180+wh-34);
+   foot(H-46)}}
+ try{return await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png'))}
+ catch(e){if(!noImgs)return makeCard(kind,id,true);throw e} // a photo that blocks reading → try again without photos
 }
 
 // ================= presence / typing =================
@@ -1667,7 +2107,7 @@ function presence(extra){if(!S.room)return;try{S.room.presence({uid:S.me,v:S.vie
 function typing(t){if(!S.room)return;if(t===null){presence({ty:null});return}const now=Date.now();if(now-lastTy<1500)return;lastTy=now;presence({ty:t,tat:now});clearTimeout(tyT);tyT=setTimeout(()=>presence({ty:null}),5000)}
 
 // ================= data wiring =================
-function bump(){S.ver++;render()}
+function bump(){S.ver++;render();if(S.folDlg)S.folDlg()}
 function subUser(u){
  if(S.subs[u])return;S.subs[u]=[];
  const onErr=e=>console.warn('sub',u,e);
@@ -1675,11 +2115,12 @@ function subUser(u){
   if(!first&&u!==S.me)for(const ch of s.docChanges()){if(ch.type!=='added')continue;const p=ch.doc.data();if(p.at>S.bootAt&&Date.now()-p.at<60000&&mentions(p.text,prof(S.me)?.handle)){sfx('mention');toast(name(u)+' mentioned you')}}
   bump()},onErr));
  S.subs[u].push(S.db.collection('u/'+u+'/groups').orderBy('at','desc').limit(50).onSnapshot(s=>{S.groups[u]=s.docs.map(d=>({...d.data(),id:d.id}));bump()},onErr));
- S.subs[u].push(S.db.collection('u/'+u+'/acts').orderBy('at','desc').limit(800).onSnapshot(s=>{
+ S.subs[u].push(S.db.collection('u/'+u+'/acts').orderBy('at','desc').limit(1500).onSnapshot(s=>{
   const first=!S.acts[u];S.acts[u]=s.docs.map(d=>({...d.data(),id:d.id,by:u}));
   if(!first&&u!==S.me)for(const ch of s.docChanges()){if(ch.type!=='added')continue;const a={...ch.doc.data(),id:ch.doc.id,by:u};
    if(a.at>S.bootAt&&Date.now()-a.at<60000){const myH=prof(S.me)?.handle;
     if(a.t==='gm'&&derive().gset[a.g])sfx('group');else if(a.t==='dm'&&a.to===S.me)sfx(a.stk?'sticker':'msg');else if(a.t==='like'&&a.to===S.me)sfx('like');else if(a.t==='cm'&&(a.to===S.me||a.reTo===S.me))sfx('comment');else if(a.t==='cm'&&mentions(a.text,myH))sfx('mention');else if(a.t==='care'&&a.to===S.me)sfx('care');else if(a.t==='rx'&&a.to===S.me)sfx('react');
+    if(a.t==='rpl'){const D=derive();const sc=D.scSet[a.sc];if(sc&&D.castOf(a.sc).includes(S.me)){if(S.view==='rp'&&S.vid===a.sc){sfx('group');setTimeout(()=>markRp(a.sc),300)}else{sfx('group');toast('🎭 '+(sc.title||'Scene')+' · '+name(u)+': '+String(a.text||'').slice(0,60))}}}
     if(a.t==='ndg'&&a.to===S.me)nudgeFx(a);else if(a.t==='gm'&&!(S.view==='chat'&&S.vid==='g:'+a.g)){const g=derive().gset[a.g];if(g)toast((g.name||'Group')+' · '+name(u)+': '+(a.text||(a.stk?'sent a sticker':'sent a photo')))}else if(a.t==='dm'&&a.to===S.me&&!(S.view==='chat'&&S.vid===u))toast(name(u)+': '+(a.text||(a.stk?'sent a sticker':'sent a photo')));
     else if((a.t==='like'&&a.to===S.me)||(a.t==='cm'&&(a.to===S.me||a.reTo===S.me)))toast(notifText(a))}}
   bump()},onErr));
@@ -1698,17 +2139,140 @@ async function boot(){
  use('assets').then(a=>{S.assets=a;render()}).catch(()=>{});
  use('room').then(r=>{if(!r)return;S.room=r;presence();r.onPeers(c=>{const o={};for(const p of c.peers){const uid=p.by||p.presence?.uid;if(uid)o[p.peer]={...p.presence,uid}}S.online=o;render()},()=>{})}).catch(()=>{});
  await loadPriv();
- S.uSub=db.collection('u').limit(60).onSnapshot(s=>{
-  clearTimeout(timer);S.slow=false;const seen={};
-  for(const d of s.docs){seen[d.id]=1;S.profiles[d.id]={...d.data()};subUser(d.id)}
-  for(const u in S.profiles)if(!seen[u]){delete S.profiles[u];(S.subs[u]||[]).forEach(f=>f());delete S.subs[u];delete S.posts[u];delete S.acts[u];delete S.groups[u]}
-  if(S.me!==S.acct&&!S.profiles[S.me]&&!S.creatingChar){S.me=S.acct;loadPriv()}
-  S.ready=true;bump()},e=>{clearTimeout(timer);S.err="Couldn't load ("+(e.code||'error')+')';S.ready=false;render()});
- const hv=location.hash.slice(1);if(ROUTES.includes(hv))S.view=hv;
+ await loadLinks();
+ S.profTimer=timer;subProfiles();
+ const hv=location.hash.slice(1);const dm=hv.match(DEEP);if(dm){S.view=dm[1];S.vid=decodeURIComponent(dm[2])}else if(ROUTES.includes(hv))S.view=hv;
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view==='chat'&&S.vid)markRead(S.vid)});
+}
+function subProfiles(){
+ try{S.uSub&&S.uSub()}catch(e){}const timer=S.profTimer;
+ S.uSub=S.db.collection('u').limit(80).onSnapshot(s=>{
+  clearTimeout(timer);S.slow=false;const seen={};
+  for(const d of s.docs){seen[d.id]=1;S.allP[d.id]={...d.data()};subUser(d.id)}
+  for(const u in S.allP)if(!seen[u]){delete S.allP[u];if(!S.cards[u]){(S.subs[u]||[]).forEach(f=>f());delete S.subs[u];delete S.posts[u];delete S.acts[u];delete S.groups[u]}}
+  if(S.me!==S.acct&&!S.allP[S.me]&&!S.creatingChar){S.me=S.acct;loadPriv()}
+  applyVis();S.ready=true;bump()},e=>{clearTimeout(timer);S.err="Couldn't load ("+(e.code||'error')+')';S.ready=false;render()});
+}
+// ================= follows =================
+async function loadLinks(){const L=LKR();if(!L){S.linksOn=false;return}
+ try{const r=await L.list();if(r==null){S.linksOn=false;return}S.links=r;S.linksOn=true}catch(e){console.warn('links',e);return}
+ if(!S.lkSub)S.lkSub=L.onChange(()=>{clearTimeout(S.lkT);S.lkT=setTimeout(relinks,300)});
+ loadContacts()}
+async function loadContacts(){const L=LKR();if(!L||!S.linksOn)return;try{const cs=await L.contacts();for(const c of cs||[]){if(!c||!c.id)continue;S.cards[c.id]=c;if(S.db&&!isMineId(c.id))subUser(c.id)}bump()}catch(e){}}
+function resubUser(u){(S.subs[u]||[]).forEach(f=>{try{f()}catch(e){}});delete S.subs[u];delete S.posts[u];subUser(u)}
+const okIds=ls=>new Set(ls.filter(l=>l.ok&&(isMineId(l.a)||isMineId(l.b))).map(l=>isMineId(l.a)?l.b:l.a));
+async function relinks(){const L=LKR();if(!L||!S.db)return;let r;try{r=await L.list()}catch(e){return}if(r==null)return;
+ const before=okIds(S.links),old=S.links;S.links=r;S.linksOn=true;const after=okIds(r);
+ const added=[...after].filter(u=>!before.has(u));
+ if(added.length){subProfiles();added.forEach(resubUser)}
+ for(const l of r){const o=old.find(x=>x.a===l.a&&x.b===l.b);
+  if(!o&&!l.ok&&l.b===S.me){sfx('mention');toast(name(l.a)+' wants to follow you')}
+  if(o&&!o.ok&&l.ok&&l.a===S.me){sfx('level');toast(name(l.b)+' accepted your follow request ✦')}}
+ const miss=[...new Set(r.flatMap(l=>[l.a,l.b]))].filter(u=>!pinfo(u));if(miss.length)fetchCards(miss);
+ applyVis();loadContacts();bump()}
+async function fetchCards(ids){const L=LKR();if(!L)return;ids=ids.filter(u=>u&&!pinfo(u)&&!(S.cardAsk||(S.cardAsk={}))[u]);if(!ids.length)return;ids.forEach(u=>S.cardAsk[u]=1);
+ try{for(const c of await L.cards(ids))S.cards[c.id]=c;bump()}catch(e){}}
+function followBtn(u,sm){if(!S.linksOn||isMineId(u)||!S.canWrite)return'';const l=linkOf(S.me,u);const z=sm?' sm':'';
+ if(l&&l.ok)return h`<button class="btn gh${z}" data-a="folmenu" data-id="${u}">✓ Following</button>`;
+ if(l&&l.a===S.me)return h`<button class="btn gh${z}" data-a="folcancel" data-id="${u}">Requested</button>`;
+ if(l&&l.b===S.me)return h`<button class="btn${z}" data-a="folok" data-id="${u}">Accept</button>`;
+ return h`<button class="btn${z}" data-a="folask" data-id="${u}">Follow</button>`}
+function folReqRow(u){return h`<div class="reqc" data-key="${'fr:'+u}"><button class="me-btn" data-a="go" data-v="u" data-id="${u}">${avatar(u,44)}</button><div class="grow" style="min-width:0"><b>${name(u)}</b> <span class="handle">${handle(u)}</span><div class="xs mu">wants to follow ${name(S.me)}. If you accept, you can both see each other.</div></div><span class="ra"><button class="btn gh sm" data-a="foldecl" data-id="${u}">Decline</button><button class="btn sm" data-a="folok" data-id="${u}">Accept</button></span></div>`}
+function personRow(u,extra){return h`<div class="frow" data-key="${'pr:'+u}"><button class="row grow" style="background:none;border:0;padding:0;text-align:left;gap:12px;color:inherit;min-width:0" data-a="go" data-v="u" data-id="${u}">${avatar(u,44)}<span class="grow" style="min-width:0"><b class="ell" style="display:block">${name(u)}</b><span class="handle ell" style="display:block">${handle(u)}</span></span></button>${extra||''}</div>`}
+function folListDialog(u){
+ const ids=[...new Set(S.links.filter(l=>l.ok&&(l.a===u||l.b===u)).map(l=>l.a===u?l.b:l.a))].filter(x=>x!==u);fetchCards(ids);
+ const body=()=>h`<h2 style="margin-bottom:4px">${isMe(u)?'Your follows':name(u)+'’s follows'}</h2><div class="xs mu" style="margin-bottom:12px">${ids.length} ${ids.length===1?'person':'people'}</div>
+  <div class="list" style="margin-bottom:12px;max-height:55vh;overflow:auto">${ids.length?ids.map(x=>personRow(x,isMe(x)||isMineId(x)?'':followBtn(x,true))):h`<div class="empty">No one yet.</div>`}</div>
+  <div class="row" style="justify-content:flex-end"><button class="btn gh" data-close>Close</button></div>`;
+ const m=modal(body());const box=m.w.querySelector('[role=dialog]')||m.w.firstElementChild;
+ const re=()=>{if(!box.isConnected){S.folDlg=null;return}box.innerHTML=body().s;if(LANG()==='th')tr(box)};S.folDlg=re;
+ m.w.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='go'){m.close();S.folDlg=null}});
 }
 // ================= Thai interface =================
 const TH={
+'Send in chat':'ส่งในแชท','Your friend gets a card with a Follow button.':'เพื่อนจะได้การ์ดที่มีปุ่ม Follow','Your friend gets a card that opens it.':'เพื่อนจะได้การ์ดที่กดเปิดดูได้','Follow someone first to send them things.':'follow ใครสักคนก่อนถึงจะส่งได้','Sent':'ส่งแล้ว','Sent ✓':'ส่งแล้ว ✓','View':'ดู','Profile':'โปรไฟล์',
+'Who is it for?':'โค้ดนี้ให้ใคร?','(only you see this)':'(เห็นแค่คุณ)','e.g. Ploy and her sister':'เช่น พลอยกับน้องสาว','Edit code':'แก้ไขโค้ด','Code updated':'แก้ไขโค้ดแล้ว','Could not update the code':'แก้ไขโค้ดไม่สำเร็จ','Sign-ups':'จำนวนบัญชี',
+'Follow':'ฟอลโลว์','✓ Following':'✓ ฟอลโลว์กันแล้ว','Requested':'ส่งคำขอแล้ว','Accept':'ยอมรับ','Find someone':'ค้นหาเพื่อน','Type their exact @username, or look through a friend’s follows.':'พิมพ์ @username ให้ตรง หรือดูจากรายชื่อ follow ของเพื่อน','My follows':'follow ของฉัน',
+'Search':'ค้นหา','Searching…':'กำลังค้นหา…','No one with that username.':'ไม่พบชื่อผู้ใช้นี้','Waiting for them to accept':'รออีกฝ่ายยอมรับ','Follow requests':'คำขอ follow','Follow request sent':'ส่งคำขอ follow แล้ว','Unfollowed':'เลิก follow แล้ว',
+'They need to accept your request first.':'ต้องรอให้อีกฝ่ายยอมรับคำขอก่อน','Follow each other to start chatting.':'follow กันก่อนถึงจะเริ่มแชทได้','No friends yet. Find someone by @username and send a follow request.':'ยังไม่มีเพื่อน ค้นหาด้วย @username แล้วส่งคำขอ follow','Your follows':'follow ของคุณ','No one yet.':'ยังไม่มีใคร','Loading…':'กำลังโหลด…','You':'คุณ',
+'Roleplay':'โรลเพลย์','Share scene':'แชร์ฉาก','One long picture':'รูปยาวรูปเดียว','Pages (4:5)':'แบ่งหน้า (4:5)','Include':'รวม','Dice':'เต๋า','Save the whole roleplay as pictures, or send a link (friends need to be members to open it).':'บันทึกโรลทั้งหมดเป็นรูป หรือส่งลิงก์ (คนเปิดต้องเป็นสมาชิก)','Tip: Save Image in the share menu saves every page.':'กด Save Image ในเมนูแชร์ จะบันทึกครบทุกหน้า','Pictures saved':'บันทึกรูปแล้ว','Show':'แสดง','🎲 Dice':'🎲 เต๋า','✓ 🎲 Dice':'✓ 🎲 เต๋า','✓ OOC':'✓ OOC','Everything here is hidden by your filters.':'ทุกโพสต์ถูกซ่อนตามตัวกรองที่เลือก',
+'+ New scene':'+ ฉากใหม่',
+'New scene':'ฉากใหม่',
+'Active':'กำลังเล่น',
+'Ended':'จบแล้ว',
+'Open scene →':'เข้าฉาก →',
+'← Scenes':'← ฉาก',
+'End scene':'จบฉาก',
+'Reopen':'เปิดฉากต่อ',
+'Edit scene':'แก้ไขฉาก',
+'Scene title':'ชื่อฉาก',
+'Place':'สถานที่',
+'Story time':'เวลาในเรื่อง',
+'Setting the scene':'ปูฉาก',
+'Cover photo':'รูปปก',
+'Who can post':'ใครโพสต์ได้',
+'Everyone':'ทุกคน',
+'Invite only':'เฉพาะคนที่ชวน',
+'Open scene':'เปิดฉาก',
+'⇄ Switch':'⇄ สลับ',
+'Roll dice':'ทอยเต๋า',
+'🎲 Roll dice':'🎲 ทอยเต๋า',
+'How many':'จำนวนลูก',
+'Bonus':'โบนัส',
+'Die':'ลูกเต๋า',
+'Share link':'แชร์ลิงก์',
+'Copy link':'คัดลอกลิงก์',
+'Save picture':'บันทึกเป็นรูป',
+'Making picture…':'กำลังสร้างรูป…',
+'Share profile':'แชร์โปรไฟล์',
+'Share scene':'แชร์ฉาก',
+'Edit limit':'แก้จำนวน',
+'OOC on':'OOC เปิดอยู่',
+'Speaking in character':'กำลังพูดในบทตัวละคร',
+'Messages are marked out of character':'ข้อความจะถูกติดป้ายว่านอกบท',
+'Out of character…':'คุยนอกบท…',
+'Talk out of character…':'คุยนอกบท…',
+'Link copied':'คัดลอกลิงก์แล้ว',
+'Picture saved':'บันทึกรูปแล้ว',
+'Could not make the picture.':'สร้างรูปไม่สำเร็จ',
+'Limit updated':'แก้จำนวนแล้ว',
+'Roleplay tools':'เครื่องมือโรลเพลย์',
+'Scene':'ฉาก',
+'Untitled scene':'ฉากไม่มีชื่อ',
+'Scene opened ✦':'เปิดฉากแล้ว ✦',
+'Scene updated':'แก้ไขฉากแล้ว',
+'Scene ended':'จบฉากแล้ว',
+'Scene reopened':'เปิดฉากต่อแล้ว',
+'Give the scene a title':'ตั้งชื่อฉากก่อน',
+'Choose who can join, or pick Everyone':'เลือกคนที่จะชวน หรือเลือก ทุกคน',
+'This scene has ended':'ฉากนี้จบแล้ว',
+'Only the cast can post in this scene':'ฉากนี้โพสต์ได้เฉพาะคนที่ถูกชวน',
+'Try /roll d20 or /roll 2d6+1':'ลองพิมพ์ /roll d20 หรือ /roll 2d6+1',
+'Delete this post from the scene?':'ลบโพสต์นี้ออกจากฉาก?',
+'Editing your post':'กำลังแก้ไขโพสต์',
+'Hosted by':'เปิดฉากโดย',
+'Posting as':'โพสต์ในชื่อ',
+'You opened a scene':'คุณเปิดฉากใหม่',
+'The stage is set.':'ฉากพร้อมแล้ว',
+'Write the first post.':'เขียนโพสต์แรกเลย',
+'No ended scenes.':'ยังไม่มีฉากที่จบ',
+'No active scenes yet. Start one and invite your friends’ characters.':'ยังไม่มีฉากที่กำลังเล่น เปิดฉากแล้วชวนตัวละครของเพื่อนมาเล่นกัน',
+'Open a scene, set the place and time, and take turns writing as your characters. Use':'เปิดฉาก ตั้งสถานที่และเวลา แล้วผลัดกันเขียนในบทตัวละคร ใช้',
+'to talk out of character and 🎲 to roll dice.':'เพื่อคุยนอกบท และ 🎲 เพื่อทอยเต๋า',
+'Everyone in the chat sees the result. Shortcut: type':'ทุกคนในแชทเห็นผล ทางลัด: พิมพ์',
+'and send.':'แล้วกดส่ง',
+'/roll 2d6 · start with (( for OOC':'/roll 2d6 · ขึ้นต้นด้วย (( เพื่อคุยนอกบท',
+'Send a link (friends need to be members to open it) or save a picture anyone can see.':'ส่งลิงก์ (คนเปิดต้องเป็นสมาชิก) หรือบันทึกเป็นรูปที่ใครก็ดูได้',
+'Save your story as a picture to post anywhere.':'บันทึกสตอรี่เป็นรูปไปโพสต์ที่ไหนก็ได้',
+'Tip: you can also press and hold the picture to save it.':'กดค้างที่รูปเพื่อบันทึกก็ได้',
+'What is going on when the scene opens?':'ตอนเปิดฉากเกิดอะไรขึ้นอยู่?',
+'Where it happens':'เกิดขึ้นที่ไหน',
+'e.g. Friday, 11 pm':'เช่น คืนวันศุกร์ 5 ทุ่ม',
+'e.g. Rain at the old arcade':'เช่น ฝนตกที่ตู้เกมเก่า',
+'Choose a number from':'เลือกตัวเลขตั้งแต่',
+'Could not update the limit':'แก้จำนวนไม่สำเร็จ',
+'play your characters together':'เล่นบทตัวละครด้วยกัน',
+'No posts yet':'ยังไม่มีโพสต์',
 'Feed':'ฟีด','Friends':'เพื่อน','Chats':'แชท','Notifications':'แจ้งเตือน','Me':'ฉัน','Posts':'โพสต์','Photos':'รูป','About':'ข้อมูล','posts':'โพสต์','photos':'รูป',
 'Create':'สร้าง','Your story':'สตอรี่ของคุณ','Post':'โพสต์','Posting…':'กำลังโพสต์…','Like':'ถูกใจ','♡ Like':'♡ ถูกใจ','💬 Comment':'💬 คอมเมนต์','💬 Hide comments':'💬 ซ่อนคอมเมนต์',
 'Reply':'ตอบกลับ','Send':'ส่ง','Edit':'แก้ไข','Delete':'ลบ','Save':'บันทึก','Cancel':'ยกเลิก','Close':'ปิด','Share':'แชร์','Message':'ข้อความ','Nudge':'สะกิด','Copy':'คัดลอก',
@@ -1764,6 +2328,12 @@ snail:['หอยทาก','คิดว่าคุณตอบช้าเห
  summon:['อัญเชิญ','จุดธูปอัญเชิญคุณอยู่'],stare:['จ้อง','กำลังจ้องคุณ'],hi:['ฮัลโหล?','ฮัลโหล? ฮัลโหลล?? อยู่มั้ยยย??? ฮั๊ลโหล๊???']};
 const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const THR=[
+ [/^wants to follow (.+)\. If you accept, you can both see each other\.$/,'ขอ follow $1 ถ้ายอมรับ จะเห็นกันทั้งสองฝ่าย'],[/^Follow each other to see (.+)’s profile and posts\.$/,'follow กันก่อนถึงจะเห็นโปรไฟล์และโพสต์ของ $1'],[/^(\d+) follows?$/,'follow $1'],[/^(.+)’s follows$/,'follow ของ $1'],[/^(\d+) (people|person)$/,'$1 คน'],
+ [/^✦ (.+) accepted your follow request$/,'✦ $1 ยอมรับคำขอ follow แล้ว'],[/^(.+) wants to follow you$/,'$1 ขอ follow คุณ'],[/^(.+) accepted your follow request ✦$/,'$1 ยอมรับคำขอ follow แล้ว ✦'],[/^You and (.+) now follow each other ✦$/,'คุณกับ $1 follow กันแล้ว ✦'],
+ [/^Cancel your follow request to (.+)\?$/,'ยกเลิกคำขอ follow ถึง $1?'],[/^Unfollow (.+)\? You will both stop seeing each other’s posts and profiles\. Old chats stay\.$/,'เลิก follow $1? จะไม่เห็นโปรไฟล์และโพสต์ของกันและกันอีก แชทเดิมยังอยู่'],
+ [/^🎭 (.+) opened a scene$/,'🎭 $1 เปิดฉากใหม่'],[/^(\d+) posts? · invite only$/,'$1 โพสต์ · เฉพาะคนที่ชวน'],[/^(\d+) posts? · open to everyone$/,'$1 โพสต์ · ใครก็เข้าได้'],[/^(\d+) open scenes? · (.+)$/,'เปิดอยู่ $1 ฉาก · เล่นบทตัวละครด้วยกัน'],
+ [/^Write what (.+) says and does…$/,'เขียนว่า $1 พูดหรือทำอะไร…'],[/^This scene has ended\. Reopen it to keep playing\.$/,'ฉากนี้จบแล้ว เปิดฉากต่อเพื่อเล่นต่อได้'],[/^This scene has ended\. You can still read it\.$/,'ฉากนี้จบแล้ว แต่ยังอ่านได้'],[/^This scene is invite only\. Ask (.+) to add your character\.$/,'ฉากนี้เฉพาะคนที่ชวน ขอให้ $1 เพิ่มตัวละครของคุณ'],
+ [/^🎲 Roll (.+)$/,'🎲 ทอย $1'],[/^(\d+) hidden$/,'ซ่อนอยู่ $1'],[/^Save (\d+) pictures$/,'บันทึก $1 รูป'],[/^Used (\d+) of (\d+)\. Set how many accounts can sign up with this code \(at least (\d+), up to 500\)\.$/,'ใช้ไปแล้ว $1 จาก $2 ตั้งจำนวนบัญชีที่สมัครด้วยโค้ดนี้ได้ (อย่างน้อย $3 สูงสุด 500)'],[/^(.+) on parlour$/,'$1 บน parlour'],
  [/^What's on your mind, (.+)\?$/,'คิดอะไรอยู่ $1?'],[/^(\d+) comments?$/,'$1 คอมเมนต์'],[/^💬 (\d+) comments?$/,'💬 $1 คอมเมนต์'],[/^♥ (\d+)$/,'♥ $1'],[/^♡ (\d+)$/,'♡ $1'],
  [/^(\d+)m$/,'$1 นาที'],[/^(\d+)h$/,'$1 ชม.'],[/^(\d+)d$/,'$1 วัน'],[/^(.+) · edited$/,'$1 · แก้ไขแล้ว'],
  [/^Seen by everyone$/,'ทุกคนอ่านแล้ว'],[/^Seen by (.+)$/,'อ่านแล้ว: $1'],[/^(.+) (is|are) typing…$/,'$1 กำลังพิมพ์…'],[/^You: (.*)$/s,'คุณ: $1'],[/^(\d+) members$/,'สมาชิก $1 คน'],
@@ -1808,7 +2378,7 @@ document.documentElement.lang=LANG();
 async function loadPriv(){S.priv={};try{const ps=await S.db.doc('data/users/'+S.me+'/state').get();if(ps.exists)S.priv={...ps.data()}}catch(e){}render()}
 const CHAR_MAX=5;
 const myChars=()=>Object.keys(S.profiles).filter(u=>u===S.acct||u.startsWith(S.acct+'.')).sort((a,b)=>(S.profiles[a].at||0)-(S.profiles[b].at||0));
-function switchChar(id){if(id===S.me)return;S.me=id;S.creatingChar=false;try{localStorage.setItem('parlour-char-'+S.acct,id)}catch(e){}
+function switchChar(id){if(id===S.me)return;S.me=id;applyVis();S.found=undefined;S.creatingChar=false;try{localStorage.setItem('parlour-char-'+S.acct,id)}catch(e){}
  Object.assign(S,{priv:{},msgAct:null,replyMsg:{},editMsg:null,draft:null,hist:[],openCm:{},replyTo:{},editing:{},ptab:{}});S.dver=-1;S.ver++;lastView='';loadPriv();presence();go('feed')}
 function charDialog(){
  const D=derive();const cs=myChars();
@@ -1820,7 +2390,7 @@ function charDialog(){
  m.w.querySelector('[data-new]')?.addEventListener('click',()=>{m.close();const used=cs.map(c=>c===S.acct?1:Number(c.split('.').pop())||0);let n=2;while(used.includes(n))n++;
   S.prevChar=S.me;S.creatingChar=true;S.me=S.acct+'.'+n;S.priv={};S.dver=-1;S.ver++;lastView='';render()});
 }
-function teardown(){for(const u in S.subs)(S.subs[u]||[]).forEach(f=>{try{f()}catch(e){}});try{S.uSub&&S.uSub()}catch(e){}
+function teardown(){try{S.lkSub&&S.lkSub()}catch(e){}S.lkSub=null;S.allP={};S.cards={};S.links=[];S.cardAsk={};for(const u in S.subs)(S.subs[u]||[]).forEach(f=>{try{f()}catch(e){}});try{S.uSub&&S.uSub()}catch(e){}
  Object.assign(S,{acct:null,creatingChar:false,isAdmin:false,adm:null,admLoading:false,subs:{},profiles:{},posts:{},acts:{},groups:{},priv:{},online:{},me:null,ready:false,view:'feed',vid:null,hist:[],draft:null,msgAct:null,replyMsg:{},editMsg:null,uSub:null,dver:-1,bootAt:Date.now()});S.ver++;lastView='';try{history.replaceState(null,'','#feed')}catch(e){}}
 function afterAuth(){teardown();S.auth=null;S.busy=false;boot()}
 boot();
