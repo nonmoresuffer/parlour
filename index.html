@@ -451,6 +451,13 @@ button.mcard{padding:0;overflow:hidden;cursor:pointer}.mcimg{width:100%;height:1
 .sugg{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
 .sgc{flex:none;width:132px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:var(--sf);border:1.5px solid var(--ln);border-radius:18px;padding:12px 8px}
 .sgc b,.sgc .handle{max-width:100%}.sgc .btn{margin-top:4px;width:100%}
+.appver{text-align:center;font:400 16px var(--fp,'VT323',monospace);color:var(--mu);opacity:.8;margin-top:4px}
+.msug{position:fixed;z-index:300;background:var(--sf);border:2px solid var(--edge,var(--ac));border-radius:14px;box-shadow:4px 4px 0 rgba(0,102,255,.25);padding:4px;max-height:272px;overflow:auto}
+.msug button{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:6px 8px;border-radius:10px;text-align:left;color:var(--ink);font:inherit;font-size:14px}
+.msug button:active,.msug button:hover{background:var(--sf2)}.msug i{font-style:normal;color:var(--mu);font-size:13px}
+.tagb{font:700 18px/1 'Fredoka',sans-serif;color:var(--ac2,var(--ac))}
+.cmimg{display:block;max-width:220px;max-height:260px;border-radius:12px;margin-top:6px;border:1.5px solid var(--ln);object-fit:cover}
+.cmup{display:grid;place-items:center;width:64px;height:64px;font-size:11px;color:var(--mu)}
 .lockc{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:420px;padding:22px}
 .pstats .link{color:inherit;font:inherit;padding:0}
 .rpfilter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -541,7 +548,26 @@ button.mcard{padding:0;overflow:hidden;cursor:pointer}.mcimg{width:100%;height:1
 .dfoot{text-align:center;font:400 18px var(--fp,'VT323',monospace);color:#4E68A6}
 .dedgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.dedgrid{grid-template-columns:1fr}}
 .dedph{width:64px;height:80px;border-radius:10px;object-fit:cover;display:grid;place-items:center;border:1.5px solid var(--ln)}
+
+/* ---------- opening logo ---------- */
+#splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(circle at 15% 10%,#FFD1F3,transparent 55%),radial-gradient(circle at 90% 35%,#CCF6FF,transparent 50%),radial-gradient(circle at 30% 100%,#C7EF8E,transparent 60%),#EEF9E3;transition:opacity .5s ease,transform .5s ease}
+#splash:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,102,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(0,102,255,.07) 2px,transparent 2px);background-size:40px 40px}
+#splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.spin{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+.spstar{width:112px!important;height:112px!important;flex:none;border-radius:26px;box-shadow:0 10px 28px rgba(11,42,107,.22),0 2px 6px rgba(11,42,107,.12);animation:sppop .7s cubic-bezier(.2,1.4,.4,1) both}
+.spword{font:700 64px/1 'Fredoka','IBM Plex Sans Thai',sans-serif;color:#FF71DA;text-shadow:3px 3px 0 #0066FF;animation:sppop .7s cubic-bezier(.2,1.4,.4,1) both}
+.spword i{font-style:normal;color:#0066FF;font-size:.6em;vertical-align:top;margin-left:4px;text-shadow:none}
+.sptag{font:400 19px 'VT323',monospace;color:#0B2A6B;letter-spacing:.06em;text-align:center;padding:0 16px;animation:spup .6s ease .4s both}
+.spdots{display:flex;gap:7px;margin-top:14px}.spdots span{width:8px;height:8px;border-radius:50%;background:#FF71DA;animation:spdot 1s ease-in-out infinite}
+.spdots span:nth-child(2){animation-delay:.15s;background:#8E7CFF}.spdots span:nth-child(3){animation-delay:.3s;background:#3D7BFF}
+@keyframes sppop{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
+@keyframes spup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes sptw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.4);opacity:.5}}
+@keyframes spdot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-6px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.spstar,.spword,.sptag,.spdots span{animation:none}}
 </style>
+<div id="splash" aria-hidden="true"><div class="spin">
+ <div class="spword">parlour<i>✦</i></div><div class="sptag">a private club for friends</div><div class="spdots"><span></span><span></span><span></span></div></div></div>
 <div id="app"><main><div class="empty">Opening the parlour…</div></main></div>
 <div id="toasts" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -916,6 +942,7 @@ IC.share='<path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 
 IC.palette='<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-.9-.7-1.2-.7-2s.6-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/>';
 const svg=k=>R('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>');
 const EMO=['😊','😂','🥲','😌','🤍','✨','👀','🌹','☕','🍷'];
+const APP_VER='1.6';
 const ROUTES=['feed','friends','chat','notifications','edit','admin','rp','docedit'];
 const DEEP=/^(post|u|rp|doc)\/(.+)$/;
 function LANG(){try{return localStorage.getItem('parlour-lang')==='th'?'th':'en'}catch(e){return S?.lang||'en'}}
@@ -967,7 +994,7 @@ const lateChip=t=>{const d=new Date(t);const hr=d.getHours();return hr<5?h`<span
 const isBday=u=>prof(u)?.bd===mmddNow();
 
 // ================= state =================
-const S={allP:{},cards:{},links:[],linksOn:false,found:undefined,rpf:(()=>{try{return{dice:true,ooc:true,...JSON.parse(localStorage.getItem('parlour-rpf')||'{}')}}catch(e){return{dice:true,ooc:true}}})(),ooc:{},rptab:'on',editTurn:null,db:null,user:null,room:null,assets:null,me:null,canWrite:true,ready:false,slow:false,
+const S={cmImg:{},allP:{},cards:{},links:[],linksOn:false,found:undefined,rpf:(()=>{try{return{dice:true,ooc:true,...JSON.parse(localStorage.getItem('parlour-rpf')||'{}')}}catch(e){return{dice:true,ooc:true}}})(),ooc:{},rptab:'on',editTurn:null,db:null,user:null,room:null,assets:null,me:null,canWrite:true,ready:false,slow:false,
  profiles:{},posts:{},acts:{},groups:{},subs:{},priv:{},online:{},
  view:'feed',vid:null,fmode:'posts',ptab:{},openCm:{},replyTo:{},editing:{},expand:{},hist:[],
  compose:{files:[]},bootAt:Date.now(),ver:0,D:null,dver:-1,busy:false};
@@ -1033,7 +1060,7 @@ function derive(){
  const castOf=pk=>{const p=scSet[pk];if(!p)return[];const o=[p.by,...(p.cast||[])];for(const a of turns[pk]||[])if(!o.includes(a.by))o.push(a.by);return o.filter(u=>pinfo(u))};
  const unRp={};for(const p of scenes){if(!castOf(p.pk).includes(me))continue;const n=(turns[p.pk]||[]).filter(a=>a.by!==me&&a.at>(rd['rp:'+p.pk]||0)).length;if(n)unRp[p.pk]=n}
  const msgBy={};for(const m of dms)msgBy[m.by+'~'+m.id]=m;for(const m of gms)msgBy[m.by+'~'+m.id]=m;
- S.D={folReq,scenes,scSet,turns,castOf,unRp,unRpTotal:Object.values(unRp).reduce((a,b)=>a+b,0),acts,posts,likes,cms,rx,votes,pairOf,notifs,unNotif:unNotif+relReq.length+loverReq.length,loverReq,dms,unDm,unG,groups,gset,gms,msgBy,cl,relMutual,relReq,unDmTotal:Object.values(unDm).reduce((a,b)=>a+b,0)+Object.values(unG).reduce((a,b)=>a+b,0),stories,
+ S.D={folReq,scenes,scSet,turns,castOf,unRp,unRpTotal:Object.values(unRp).reduce((a,b)=>a+b,0),acts,posts,likes,cms,rx,votes,pairOf,notifs,unNotif:unNotif+relReq.filter(x=>(x.r.at||0)>(S.priv.lastNotif||0)).length+loverReq.filter(u=>((prof(u).lovers||{})[me]||0)>(S.priv.lastNotif||0)).length,loverReq,dms,unDm,unG,groups,gset,gms,msgBy,cl,relMutual,relReq,unDmTotal:Object.values(unDm).reduce((a,b)=>a+b,0)+Object.values(unG).reduce((a,b)=>a+b,0),stories,
   postsOf:u=>posts.filter(p=>p.by===u&&p.k!=='story'),seen:pk=>acts.some(a=>a.t==='sview'&&a.by===me&&a.pk===pk)};
  S.dver=S.ver;return S.D;
 }
@@ -1041,7 +1068,11 @@ function derive(){
 // ================= render loop =================
 let rq=0,lastView='';
 function render(){if(!rq)rq=requestAnimationFrame(()=>{rq=0;doRender()})}
-function doRender(){
+// opening logo: stays at least a moment, leaves as soon as the first real screen is ready (never longer than 4 s)
+const SPLASH_T0=Date.now();let splashGone=false;
+function hideSplash(){if(splashGone)return;splashGone=true;const el=document.getElementById('splash');if(!el)return;const wait=Math.max(0,1100-(Date.now()-SPLASH_T0));setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),600)},wait)}
+setTimeout(hideSplash,4000);
+function doRender(){if(!splashGone&&(S.ready||S.auth||S.err))hideSplash();
  const app=$('#app');const key=S.view+':'+S.vid;const same=key===lastView;
  const keep={},scr={};let fk=null,s0,s1;
  if(same){app.querySelectorAll('[data-k]').forEach(el=>{keep[el.dataset.k]=el.value});
@@ -1183,7 +1214,7 @@ function composer(){
   ${c.files.length?h`<div class="thumbs">${c.files.map((f,i)=>h`<span><img src="${f.url}" alt=""><button data-a="rmfile" data-i="${i}" aria-label="Remove image">✕</button></span>`)}</div>`:''}
   ${c.poll?h`<div class="pollin stack" style="gap:8px">${c.poll.map((o,i)=>h`<div class="row"><input class="in grow" data-k="${'poll-'+i}" data-poll="${i}" maxlength="80" placeholder="${'Option '+(i+1)}" value="${o}">${c.poll.length>2?h`<button class="link" data-a="pollrm" data-i="${i}" aria-label="Remove option">✕</button>`:''}</div>`)}
    <div class="row">${c.poll.length<4?h`<button class="link" data-a="polladd">+ Add option</button>`:''}<span class="grow"></span><button class="link" data-a="polloff">Remove poll</button></div></div>`:''}
-  <div class="ctool"><button class="ibtn" data-a="pickimg" ${S.assets?'':'disabled'} title="Add images" aria-label="Add images">${svg('img')}</button><button class="ibtn ${c.poll?'on':''}" data-a="pollon" title="Add a poll" aria-label="Add a poll">${svg('poll')}</button><span class="xs mu">${c.files.length?c.files.length+' / 4 images':'Add up to 4 images or GIFs'}</span><span class="grow"></span><button class="btn sm" data-a="post" ${S.busy?'disabled':''}>${S.busy?'Posting…':'Post'}</button></div></div>`;
+  <div class="ctool"><button class="ibtn" data-a="pickimg" ${S.assets?'':'disabled'} title="Add images" aria-label="Add images">${svg('img')}</button><button class="ibtn ${c.poll?'on':''}" data-a="pollon" title="Add a poll" aria-label="Add a poll">${svg('poll')}</button><button class="ibtn tagb" data-a="tagbtn" data-t="c-text" title="Tag friends" aria-label="Tag friends">@</button><span class="xs mu">${c.files.length?c.files.length+' / 4 images':'Add up to 4 images or GIFs'}</span><span class="grow"></span><button class="btn sm" data-a="post" ${S.busy?'disabled':''}>${S.busy?'Posting…':'Post'}</button></div></div>`;
 }
 function vSearch(D){
  const q=String(S.q||'').trim().toLowerCase();const tag=q.startsWith('#')?q.slice(1):'';
@@ -1242,13 +1273,14 @@ function thread(D,p){
  const all=D.cms[p.pk]||[];const key=c=>c.by+'~'+c.id;
  const tops=all.filter(c=>!c.re||!all.some(x=>key(x)===c.re));const kids=k=>all.filter(c=>c.re===k);
  const rt=S.replyTo[p.pk];const rtc=rt&&all.find(c=>key(c)===rt.c);
- const one=(c,isReply)=>h`<div class="cm ${isReply?'reply':''}" data-key="${'c:'+key(c)}">${avatar(c.by,isReply?26:32)}<div class="grow" style="min-width:0"><div class="body"><b class="sm">${name(c.by)}</b>${c.reTo&&isReply?h` <span class="handle">› ${name(c.reTo)}</span>`:''}<div class="ugc" style="overflow-wrap:anywhere">${c.text}</div></div>
+ const one=(c,isReply)=>h`<div class="cm ${isReply?'reply':''}" data-key="${'c:'+key(c)}">${avatar(c.by,isReply?26:32)}<div class="grow" style="min-width:0"><div class="body"><b class="sm">${name(c.by)}</b>${c.reTo&&isReply?h` <span class="handle">› ${name(c.reTo)}</span>`:''}${c.text?h`<div class="ugc" style="overflow-wrap:anywhere">${rich(c.text)}</div>`:''}${safeUrl(c.img)?h`<img class="cmimg" src="${safeUrl(c.img)}" alt="" data-a="zoom" loading="lazy">`:''}</div>
   <div class="meta"><span class="xs mu">${ago(c.at)}</span>${S.canWrite?h`<button class="link" data-a="reply" data-pk="${p.pk}" data-c="${c.re&&isReply?c.re:key(c)}" data-u="${c.by}">Reply</button>`:''}${isMe(c.by)?h`<button class="link" data-a="delcm" data-id="${c.id}">Delete</button>`:''}</div></div></div>`;
  return h`<div class="cms">
   ${all.length?'':h`<div class="xs mu">No comments yet — be the first.</div>`}
   ${tops.map(c=>h`${one(c,false)}${kids(key(c)).map(r=>one(r,true))}`)}
   ${S.canWrite?h`${rt?h`<div class="replying">Replying to <b>${name(rt.u)}</b><button class="link" data-a="cancelreply" data-pk="${p.pk}" aria-label="Cancel reply">✕</button></div>`:''}
-  <div class="row"><input class="in" data-k="cm-${p.pk}" maxlength="500" placeholder="${rt?'Write a reply…':'Add a comment…'}" data-enter="sendcm" data-pk="${p.pk}"><button class="btn sm" data-a="sendcm" data-pk="${p.pk}">Send</button></div>`:''}
+  ${S.cmImg[p.pk]?h`<div class="thumbs"><span>${S.cmImg[p.pk]==='…'?h`<span class="cmup">Uploading…</span>`:h`<img src="${S.cmImg[p.pk]}" alt="">`}<button data-a="cmimgrm" data-pk="${p.pk}" aria-label="Remove image">✕</button></span></div>`:''}
+  <div class="row"><button class="ibtn" data-a="cmimg" data-pk="${p.pk}" ${S.assets?'':'disabled'} title="Add a photo" aria-label="Add a photo">${svg('img')}</button><button class="ibtn tagb" data-a="tagbtn" data-t="${'cm-'+p.pk}" title="Tag a friend" aria-label="Tag a friend">@</button><input class="in grow" data-k="cm-${p.pk}" maxlength="500" placeholder="${rt?'Write a reply…':'Add a comment…'}" data-enter="sendcm" data-pk="${p.pk}"><button class="btn sm" data-a="sendcm" data-pk="${p.pk}">Send</button></div>`:''}
  </div>`;
 }
 function vPost(D,pk){
@@ -1708,6 +1740,7 @@ function vEdit(D){
    <label class="f">Type it again<input class="in" type="password" data-k="e-pw2" maxlength="72" autocomplete="new-password"></label>
    <button class="btn gh" style="align-self:flex-start" data-a="chpw">Change password</button></section>
   <button class="btn gh" style="align-self:center" data-a="signout">Sign out</button>`:''}
+  <div class="appver">parlour v${APP_VER}</div>
  </div>`;
 }
 
@@ -1722,7 +1755,7 @@ async function setAct(id,o){try{await meCol('acts').doc(id).set({...o,at:Date.no
 async function saveProfile(patch){const ref=S.db.doc('u/'+S.me);try{if(prof(S.me))await ref.update(patch);else await ref.set(patch);return true}catch(e){fail(e);return false}}
 // everything shown on the Notifications page counts as seen (also items stamped by the server a little ahead of this phone's clock)
 function markNotif(){const D=derive();let top=0;for(const n of D.notifs)if(n.at>top)top=n.at;const cur=S.priv.lastNotif||0;if(top>cur&&!S.markingN){S.markingN=1;savePriv({lastNotif:Math.max(Date.now(),top)+1}).finally(()=>{S.markingN=0})}}
-async function savePriv(o){S.priv={...S.priv,...o};try{await S.db.doc('data/users/'+S.me+'/state').set(S.priv)}catch(e){console.warn(e)}render()}
+async function savePriv(o){S.priv={...S.priv,...o};S.ver++;render();try{await S.db.doc('data/users/'+S.me+'/state').set(S.priv)}catch(e){console.warn(e)}}
 async function markRead(t){const D=derive();const g=t.startsWith('g:');if(!(g?D.unG[t.slice(2)]:D.unDm[t])||S.marking)return;S.marking=true;await saveProfile({rd:{[t]:Date.now()}});S.marking=false}
 async function loadImg(file){try{return await createImageBitmap(file)}catch(e){const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();return im}finally{setTimeout(()=>URL.revokeObjectURL(u),5000)}}}
 async function compress(file){if(file.type==='image/gif')return file;const bmp=await loadImg(file);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
@@ -1771,9 +1804,12 @@ const A={
  expand(el){S.expand[el.dataset.pk]=1;render()},
  reply(el){const pk=el.dataset.pk;S.openCm[pk]=true;S.replyTo[pk]={c:el.dataset.c,u:el.dataset.u};render();focusCm(pk)},
  cancelreply(el){delete S.replyTo[el.dataset.pk];render()},
- async sendcm(el){const pk=el.dataset.pk;const text=val('cm-'+pk);if(!text)return toast('Write a comment first');const rt=S.replyTo[pk];clear('cm-'+pk);
-  const o={t:'cm',to:pk.split('~')[0],pk,text:text.slice(0,500)};if(rt){o.re=rt.c;o.reTo=rt.u}
-  if(await addAct(o)){delete S.replyTo[pk];toast(rt?'Reply sent':'Comment sent');render()}},
+ async sendcm(el){const pk=el.dataset.pk;const text=val('cm-'+pk);const img=S.cmImg[pk];if(img==='…')return toast('Wait for the photo to finish uploading');if(!text&&!img)return toast('Write a comment first');const rt=S.replyTo[pk];clear('cm-'+pk);
+  const o={t:'cm',to:pk.split('~')[0],pk,text:text.slice(0,500)};if(img)o.img=img;if(rt){o.re=rt.c;o.reTo=rt.u}
+  if(await addAct(o)){delete S.replyTo[pk];delete S.cmImg[pk];toast(rt?'Reply sent':'Comment sent');render()}},
+ async cmimg(el){const pk=el.dataset.pk;const[f]=await pick();if(!f)return;S.cmImg[pk]='…';render();try{S.cmImg[pk]=await upload(f)}catch(e){delete S.cmImg[pk];fail(e)}render()},
+ cmimgrm(el){delete S.cmImg[el.dataset.pk];render()},
+ tagbtn(el){const i=document.querySelector('[data-k="'+CSS.escape(el.dataset.t)+'"]');if(!i)return;i.focus();const v=i.value,st=i.selectionStart??v.length;const pre=v.slice(0,st),add=(pre&&!/\s$/.test(pre)?' ':'')+'@';i.value=pre+add+v.slice(st);const c=st+add.length;try{i.setSelectionRange(c,c)}catch(e){}mentionSuggest(i)},
  async delcm(el){if(!await ask('Delete this comment?'))return;try{await meCol('acts').doc(el.dataset.id).delete()}catch(e){fail(e)}},
  zoom(el){modal(h`<img src="${el.getAttribute('src')}" alt="" style="max-height:80vh;margin:0 auto;border-radius:12px">`)},
  ptab(el){S.ptab[el.dataset.id]=el.dataset.t;render()},
@@ -1940,6 +1976,8 @@ document.addEventListener('click',e=>{if(Date.now()-LP.fired<600&&!e.target.clos
  if(S.msgAct&&!e.target.closest('.mact')){S.msgAct=null;render()}},true);
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;{const k=el.dataset.a;const sk=(k==='sendmsg'?'send':k==='sendturn'?null:k==='dicedlg'?null:k==='like'?'like':k==='react'?'react':k==='stksend'?'sticker':k==='care'?'care':k==='celebrate'?'level':k==='vote'?'react':'tap');if(sk)sfx(sk)}const ln=e.target.closest('a[href]');if(ln&&el.contains(ln)&&ln!==el)return;const f=A[el.dataset.a];if(f){e.preventDefault();e.stopPropagation();f(el,e)}});
 document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&MS&&MS._el===e.target){const b=MS.querySelector('[data-hd]');if(b){e.preventDefault();b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return}}
+ if(e.key==='Escape'&&MS){mentionHide();return}
  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.target.dataset?.enter){if(e.target.tagName==='TEXTAREA'&&matchMedia('(pointer:coarse)').matches)return;e.preventDefault();A[e.target.dataset.enter]?.(e.target)}
  if(e.key==='Escape'&&S.view==='chat'&&S.vid&&!document.querySelector('.modal,.story-v'))go('chat')});
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset.pe&&S.draft){S.draft.petE=firstEmoji(el.value);render()}if(el.dataset.poll!=null&&S.compose.poll)S.compose.poll[el.dataset.poll]=el.value;if(el.dataset.k==='search-q'){S.q=el.value;render()}if(el.dataset.k==='fol-q'){S.fq=el.value;S.found=undefined;render()}if(el.dataset.r!=null&&S.draft&&S.draft.rels[el.dataset.r])S.draft.rels[el.dataset.r][el.dataset.rf]=el.value;if(el.dataset.typing)typing(el.dataset.typing);if(el.dataset.e&&S.draft)S.draft[el.dataset.e]=el.value});
@@ -2120,6 +2158,27 @@ function cardHtml(c){
  if(!p)return h`<span class="mcard"><span class="row" style="gap:10px">${avatar(by,36)}<span style="text-align:left;min-width:0"><b class="ell" style="display:block">🔒 ${c.k==='rp'?'A scene':'A post'} by ${name(by)}</b><span class="xs mu">Follow ${name(by)} to see it.</span></span></span>${S.linksOn&&!isMineId(by)?h`<span class="mcardb">${followBtn(by,true)}</span>`:''}</span>`;
  const img=safeUrl((p.imgs||[])[0]);
  return h`<button class="mcard" data-a="go" data-v="${p.k==='rp'?'rp':'post'}" data-id="${p.pk}">${img?h`<img class="mcimg" src="${img}" alt="" loading="lazy">`:''}<span class="mcb"><span class="xs mu">${p.k==='rp'?'🎭 Scene':'Post'} · ${name(p.by)}</span><b style="display:block">${p.k==='rp'?p.title||'Untitled scene':String(p.title||p.text||'').slice(0,90)||'Photo'}</b></span></button>`}
+// ================= @tag suggestions =================
+const TAGGABLE=el=>el&&(el.tagName==='TEXTAREA'||el.tagName==='INPUT')&&/^(c-text|cm-|ed-|rp-|msg-)/.test(el.dataset.k||'');
+let MS=null;
+function mentionHide(){if(MS){MS.remove();MS=null}}
+function mentionSuggest(el){
+ const v=el.value,st=el.selectionStart??v.length;const m=v.slice(0,st).match(/(^|[\s(])@([a-zA-Z0-9._]{0,20})$/);if(!m)return mentionHide();
+ const q=m[2].toLowerCase();const P=S.allP;
+ const list=Object.keys(P).filter(u=>!isMe(u)&&P[u].handle&&(!q||String(P[u].handle).toLowerCase().includes(q)||String(P[u].name||'').toLowerCase().includes(q)))
+  .sort((a,b)=>(vis(b)-vis(a))||((String(P[a].handle).toLowerCase().startsWith(q)?0:1)-(String(P[b].handle).toLowerCase().startsWith(q)?0:1))||name(a).localeCompare(name(b))).slice(0,6);
+ if(!list.length)return mentionHide();
+ if(!MS){MS=document.createElement('div');MS.className='msug';document.body.append(MS);
+  MS.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-hd]');if(!b)return;e.preventDefault();const t=MS._el;if(!t)return;const v2=t.value,s2=t.selectionStart??v2.length;
+   const pre=v2.slice(0,s2).replace(/@([a-zA-Z0-9._]{0,20})$/,'@'+b.dataset.hd+' ');t.value=pre+v2.slice(s2);try{t.setSelectionRange(pre.length,pre.length)}catch(_){}t.focus();mentionHide();
+   if(t.dataset.k==='c-text'||String(t.dataset.k).startsWith('msg-'))t.dispatchEvent(new Event('input',{bubbles:true}))})}
+ MS._el=el;MS.innerHTML=list.map(u=>'<button type="button" data-hd="'+esc(P[u].handle)+'">'+avatar(u,28).s+'<span class="ugc"><b>'+esc(name(u))+'</b> <i>@'+esc(P[u].handle)+'</i></span></button>').join('');
+ const r=el.getBoundingClientRect();const H=Math.min(list.length*44+8,272);const below=window.innerHeight-r.bottom>H+12;
+ MS.style.left=Math.max(8,Math.min(r.left,window.innerWidth-288))+'px';MS.style.width=Math.min(280,window.innerWidth-16)+'px';MS.style.top=(below?r.bottom+6:Math.max(8,r.top-H-6))+'px';
+}
+document.addEventListener('input',e=>{if(TAGGABLE(e.target))mentionSuggest(e.target);else mentionHide()},true);
+document.addEventListener('focusout',e=>{if(TAGGABLE(e.target))setTimeout(()=>{if(MS&&document.activeElement!==MS._el)mentionHide()},150)},true);
+window.addEventListener('scroll',()=>mentionHide(),{passive:true});
 // ================= share: link + image card =================
 const siteUrl=()=>location.href.split('#')[0];
 const linkFor=(k,id)=>siteUrl()+'#'+k+'/'+encodeURIComponent(id);
@@ -2381,6 +2440,7 @@ function folListDialog(u){
 }
 // ================= Thai interface =================
 const TH={
+'Tag a friend':'แท็กเพื่อน','Tag friends':'แท็กเพื่อน','Add a photo':'ใส่รูป','Wait for the photo to finish uploading':'รอรูปอัปโหลดเสร็จก่อน',
 'Suggestions':'แนะนำเพื่อน',
 '✦ Ready from the character sheet':'✦ ข้อมูลจากชีตพร้อมแล้ว','Not now':'ไว้ก่อน','Open character sheet':'เปิด character sheet','✎ Sheet':'✎ ชีต','Fill it in there, then tap “ลงบล็อก parlour”':'กรอกในชีต แล้วกด “ลงบล็อก parlour”',
 'Only you can see this':'เห็นแค่คุณ','Seen by':'คนที่ดูแล้ว','No views yet':'ยังไม่มีคนดู',
@@ -2586,7 +2646,7 @@ function tr(root){if(LANG()!=='th'||!root)return;
 new MutationObserver(ms=>{if(LANG()!=='th')return;for(const m of ms){if(m.type==='characterData')tr(m.target);else m.addedNodes.forEach(tr)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 document.documentElement.lang=LANG();
 
-async function loadPriv(){S.priv={};try{const ps=await S.db.doc('data/users/'+S.me+'/state').get();if(ps.exists)S.priv={...ps.data()}}catch(e){}render()}
+async function loadPriv(){S.priv={};try{const ps=await S.db.doc('data/users/'+S.me+'/state').get();if(ps.exists)S.priv={...ps.data()}}catch(e){}S.ver++;render()}
 const CHAR_MAX=5;
 const myChars=()=>Object.keys(S.profiles).filter(u=>u===S.acct||u.startsWith(S.acct+'.')).sort((a,b)=>(S.profiles[a].at||0)-(S.profiles[b].at||0));
 function switchChar(id){if(id===S.me)return;S.me=id;applyVis();S.found=undefined;S.creatingChar=false;try{localStorage.setItem('parlour-char-'+S.acct,id)}catch(e){}
