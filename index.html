@@ -442,6 +442,15 @@ h2{font-size:22px}h3{font-size:17px}
 .mcard{display:flex;flex-direction:column;gap:10px;background:var(--sf);color:var(--ink);border:1.5px solid var(--edge,var(--ln));border-radius:16px;padding:10px 12px;min-width:200px;max-width:280px;text-align:left;font:inherit;font-style:normal;margin:2px 0}
 button.mcard{padding:0;overflow:hidden;cursor:pointer}.mcimg{width:100%;height:140px;object-fit:cover;display:block}.mcb{padding:8px 12px 10px;display:block}
 .mcardb{display:flex;gap:8px;flex-wrap:wrap}.msg .mcard .btn{font-style:normal}
+.sprof{display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;padding:0;font:inherit;cursor:pointer}
+.sviews{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 16px 16px;color:#fff}
+.sviewb{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:8px 16px;font:600 14px inherit}
+.svlist{position:absolute;left:0;right:0;bottom:0;max-height:60%;overflow:auto;background:#151a2b;color:#fff;border-radius:20px 20px 0 0;padding-bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 -10px 30px rgba(0,0,0,.4)}
+.svlist[hidden]{display:none}
+.svrow{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:inherit;padding:10px 16px;font:inherit;text-align:left}
+.sugg{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.sgc{flex:none;width:132px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:var(--sf);border:1.5px solid var(--ln);border-radius:18px;padding:12px 8px}
+.sgc b,.sgc .handle{max-width:100%}.sgc .btn{margin-top:4px;width:100%}
 .lockc{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:420px;padding:22px}
 .pstats .link{color:inherit;font:inherit;padding:0}
 .rpfilter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -484,6 +493,7 @@ button.mcard{padding:0;overflow:hidden;cursor:pointer}.mcimg{width:100%;height:1
 .bcard{background:#fff;border:1.5px solid #B9D3FF;border-radius:18px;padding:12px 16px}
 .bfoot{text-align:center;font:400 18px var(--fp,'VT323',monospace);color:#4E68A6;margin-top:6px}
 /* ---------- character file ---------- */
+.docready{border-color:#FF71DA;background:linear-gradient(90deg,#FFF0FB,#fff)}
 .docbtn{display:flex;align-items:center;gap:12px;width:100%;border:2px solid var(--edge,var(--ac));border-radius:18px;padding:12px 16px;color:#fff;background:linear-gradient(100deg,#FF71DA,#8E7CFF 55%,#5FB0FF);box-shadow:4px 4px 0 rgba(0,102,255,.35);font:inherit;text-align:left}
 .docbtn.sm{margin:12px 14px 0;width:auto;padding:10px 14px}
 .docbtn .dbi{font-size:22px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.25)}
@@ -961,7 +971,7 @@ const S={allP:{},cards:{},links:[],linksOn:false,found:undefined,rpf:(()=>{try{r
  profiles:{},posts:{},acts:{},groups:{},subs:{},priv:{},online:{},
  view:'feed',vid:null,fmode:'posts',ptab:{},openCm:{},replyTo:{},editing:{},expand:{},hist:[],
  compose:{files:[]},bootAt:Date.now(),ver:0,D:null,dver:-1,busy:false};
-const prof=u=>S.profiles[u];
+const prof=u=>S.profiles[u]||S.allP[u];
 const LKR=()=>(window.NEST_RUNTIME||window.claude)?.links;
 const isMineId=u=>!!S.acct&&(u===S.acct||String(u).startsWith(S.acct+'.'));
 const linkOf=(x,y)=>S.links.find(l=>(l.a===x&&l.b===y)||(l.a===y&&l.b===x));
@@ -982,7 +992,7 @@ function derive(){
  if(S.dver===S.ver)return S.D;
  const acts=[],posts=[];
  for(const u in S.acts)for(const a of S.acts[u])acts.push(a);
- for(const u in S.posts)if(vis(u))for(const p of S.posts[u])posts.push(p);
+ for(const u in S.posts)for(const p of S.posts[u])posts.push(p);
  acts.sort((a,b)=>b.at-a.at);posts.sort((a,b)=>b.at-a.at);
  const me=S.me,rd=prof(me)?.rd||{};
  const likes={},cms={};
@@ -1016,7 +1026,7 @@ function derive(){
  if(S.linksOn)for(const l of S.links)if(l.ok&&l.a===me&&l.okAt)notifs.push({t:'fol',by:l.b,at:l.okAt,id:'fol~'+l.b});
  notifs.sort((x,y)=>y.at-x.at);
  const unNotif=notifs.filter(n=>n.at>(S.priv.lastNotif||0)).length;
- const stories=posts.filter(p=>p.k==='story'&&Date.now()-p.at<864e5&&(p.by===me||p.aud!=='close'||levelOf(cl[p.by]||0).i>=2));
+ const stories=posts.filter(p=>p.k==='story'&&vis(p.by)&&Date.now()-p.at<864e5&&(p.by===me||p.aud!=='close'||levelOf(cl[p.by]||0).i>=2));
  // roleplay: scenes are posts (k:'rp'), turns are acts (t:'rpl')
  const scenes=posts.filter(p=>p.k==='rp');const scSet={};for(const p of scenes)scSet[p.pk]=p;
  const turns={};for(let i=acts.length-1;i>=0;i--){const a=acts[i];if(a.t==='rpl'&&a.sc&&scSet[a.sc])(turns[a.sc]=turns[a.sc]||[]).push(a)}
@@ -1189,7 +1199,7 @@ function vSearch(D){
 }
 function vFeed(D){
  const photo=S.fmode==='photos';
- const ps=D.posts.filter(p=>photo?p.k==='photo':(p.k==='post'||p.k==='blog'||p.k==='rel'||p.k==='lvl'||p.k==='rp'));
+ const ps=D.posts.filter(p=>vis(p.by)&&(photo?p.k==='photo':(p.k==='post'||p.k==='blog'||p.k==='rel'||p.k==='lvl'||p.k==='rp')));
  return h`<div class="wrapc stack" style="gap:18px">
   ${storiesBar(D)}
   <div class="row wrap"><h1 class="grow">Feed</h1><button class="ibtn" data-a="go" data-v="search" title="Search" aria-label="Search">${svg('search')}</button><div class="seg" role="tablist" aria-label="Feed mode"><button role="tab" aria-selected="${!photo}" class="${photo?'':'on'}" data-a="fmode" data-m="posts">Posts</button><button role="tab" aria-selected="${photo}" class="${photo?'on':''}" data-a="fmode" data-m="photos">Photos</button></div></div>
@@ -1267,13 +1277,23 @@ function occasions(D){
  return out.length?h`<div class="occ" aria-label="Birthdays and anniversaries">${out.slice(0,12).map(o=>o.u&&!isMe(o.u)&&o.d===0?h`<button class="oc today" data-a="go" data-v="chat" data-id="${o.u}" title="Send wishes">${o.html}</button>`:h`<span class="oc ${o.d===0?'today':''}">${o.html}</span>`)}</div>`:'';
 }
 function findBox(D){if(!S.linksOn)return'';const sent=S.links.filter(l=>!l.ok&&l.a===S.me);const f=S.found;
- return h`<section class="card stack" style="gap:10px"><div class="row" style="gap:8px"><span class="grow"><b>Find someone</b><span class="xs mu" style="display:block">Type their exact @username, or look through a friend’s follows.</span></span>${S.linksOn?h`<button class="btn gh sm" data-a="follist" data-id="${S.me}">My follows</button>`:''}</div>
-  <div class="row"><input class="in grow" data-k="fol-q" placeholder="@username" autocapitalize="none" autocomplete="off" spellcheck="false" data-enter="folfind"><button class="btn sm" data-a="folfind">Search</button></div>
-  ${S.finding?h`<div class="xs mu">Searching…</div>`:f===false?h`<div class="xs mu">No one with that username.</div>`:f?personRow(f,isMineId(f)?h`<span class="xs mu">You</span>`:followBtn(f,true)):''}
+ return h`<section class="card stack" style="gap:10px"><div class="row" style="gap:8px"><span class="grow"><b>Find someone</b><span class="xs mu" style="display:block">Type a name or @username — even one letter. Tap someone to look at their profile.</span></span>${S.linksOn?h`<button class="btn gh sm" data-a="follist" data-id="${S.me}">My follows</button>`:''}</div>
+  <div class="row"><input class="in grow" data-k="fol-q" placeholder="Name or @username" autocapitalize="none" autocomplete="off" spellcheck="false" data-enter="folfind" value="${S.fq||''}"></div>
+  ${(()=>{const q=String(S.fq||'').trim().replace(/^@/,'').toLowerCase();if(!q)return'';const P=S.allP;const fld=u=>[P[u].name,P[u].handle,P[u].doc?.f?.nameTh,P[u].doc?.f?.nickTh,P[u].doc?.f?.nick].map(x=>String(x||'').toLowerCase());
+   const hit=Object.keys(P).filter(u=>!isMineId(u)&&fld(u).some(x=>x.includes(q))).sort((a,b)=>(fld(a).some(x=>x.startsWith(q))?0:1)-(fld(b).some(x=>x.startsWith(q))?0:1)||name(a).localeCompare(name(b))).slice(0,20);
+   if(f&&!hit.includes(f))hit.unshift(f);
+   return hit.length?h`<div class="list">${hit.map(u=>personRow(u,followBtn(u,true)))}</div>`:S.finding?h`<div class="xs mu">Searching…</div>`:h`<div class="xs mu">No one matches “${S.fq}”.</div>`})()}
   ${sent.length?h`<div class="xs mu" style="margin-top:4px">Waiting for them to accept</div><div class="list">${sent.map(l=>personRow(l.b,followBtn(l.b,true)))}</div>`:''}</section>`}
+function suggestBox(D){if(!S.linksOn)return'';
+ const mine=new Set(okIds(S.links.filter(l=>l.a===S.me||l.b===S.me)));
+ const mutual=u=>S.links.filter(l=>l.ok&&(l.a===u||l.b===u)).map(l=>l.a===u?l.b:l.a).filter(x=>x!==S.me&&mine.has(x)).length;
+ const us=Object.keys(S.allP).filter(u=>!isMineId(u)&&!linked(S.me,u)).map(u=>[u,mutual(u)]).sort((a,b)=>b[1]-a[1]||name(a[0]).localeCompare(name(b[0])));
+ if(!us.length)return'';
+ return h`<section class="stack" style="gap:8px"><div class="row"><b class="grow">Suggestions</b><span class="xs mu">${us.length}</span></div>
+  <div class="sugg">${us.map(([u,n])=>h`<div class="sgc" data-key="${'sg:'+u}"><button class="me-btn" data-a="go" data-v="u" data-id="${u}" aria-label="${name(u)}">${avatar(u,64)}</button><b class="ell">${name(u)}</b><span class="handle ell">${handle(u)}</span><span class="xs mu">${n?n+' mutual':'\u00a0'}</span>${followBtn(u,true)}</div>`)}</div></section>`}
 function vFriends(D){
  const us=Object.keys(S.profiles).filter(u=>!isMe(u)).sort((a,b)=>((D.cl[b]||0)-(D.cl[a]||0))||name(a).localeCompare(name(b)));
- return h`<div class="wrapc stack" style="gap:16px"><h1>Friends</h1>${D.folReq.length?h`<div class="stack" style="gap:8px"><div class="xs mu">Follow requests (${D.folReq.length})</div>${D.folReq.map(l=>folReqRow(l.a))}</div>`:''}${occasions(D)}${findBox(D)}
+ return h`<div class="wrapc stack" style="gap:16px"><h1>Friends</h1>${D.folReq.length?h`<div class="stack" style="gap:8px"><div class="xs mu">Follow requests (${D.folReq.length})</div>${D.folReq.map(l=>folReqRow(l.a))}</div>`:''}${occasions(D)}${findBox(D)}${suggestBox(D)}
   <div class="list">${us.length?us.map(u=>{const p=prof(u);const pts=D.cl[u]||0;const L=levelOf(pts);return h`<div class="frow" data-key="${'f:'+u}"><button class="row grow" style="background:none;border:0;padding:0;text-align:left;gap:14px;color:inherit;min-width:0" data-a="go" data-v="u" data-id="${u}">${avatar(u,50)}<span class="grow" style="min-width:0"><span class="row" style="gap:8px"><b class="ell">${p.name}</b>${isBday(u)?'🎂':''}${online(u)?h`<span class="dot" title="Online"></span>`:''}</span><span class="handle ell" style="display:block">${handle(u)}${p.bio?' · '+p.bio.split('\n')[0]:''}</span><span class="cl">${pips(pts)} ${L.name} · ${pts} pts</span></span></button><button class="btn gh sm" data-a="go" data-v="chat" data-id="${u}">Message</button></div>`}):h`<div class="empty">${S.linksOn?'No friends yet. Find someone by @username and send a follow request.':'No friends here yet. Send them the link to join.'}</div>`}</div>
  </div>`;
 }
@@ -1538,10 +1558,10 @@ function vProfile(D,u){
  return h`<div class="prof">${backBtn()}
   <div class="cover" style="${img?R('--pimg:url(&quot;'+esc(img)+'&quot;)'):''}"></div>
   <header class="ph2">${avatar(u,112)}
-   <div class="pact"><button class="btn gh ico" data-a="share" data-k="u" data-id="${u}" title="Share profile" aria-label="Share profile">${svg('share')}</button>${mine?h`<button class="btn gh" data-a="chars" title="Characters" aria-label="Characters">⇄</button><button class="btn gh" data-a="go" data-v="edit">Edit profile</button>`:h`${S.canWrite?h`${loverBtn(u)}<button class="btn gh ico" data-a="nudge" data-id="${u}" title="Nudge" aria-label="Nudge">${svg('bell')}</button>`:''}`}</div>
+   <div class="pact"><button class="btn gh ico" data-a="share" data-k="u" data-id="${u}" title="Share profile" aria-label="Share profile">${svg('share')}</button>${mine?h`<button class="btn gh" data-a="chars" title="Characters" aria-label="Characters">⇄</button><button class="btn gh" data-a="go" data-v="edit">Edit profile</button>`:h`${S.canWrite?h`${vis(u)?h`${loverBtn(u)}<button class="btn gh ico" data-a="nudge" data-id="${u}" title="Nudge" aria-label="Nudge">${svg('bell')}</button>`:''}`:''}`}</div>
   </header>
   <div class="pid"><h1 class="pname">${p.name}${isBday(u)?h`<span class="bdtag">🎂 Birthday</span>`:''}</h1><div class="handle">${handle(u)}${online(u)?h` · <span class="dot"></span> online`:''}</div></div>
-  ${mine?'':h`<div class="pbtns">${isMineId(u)?'':followBtn(u)}<button class="btn" data-a="go" data-v="chat" data-id="${u}">Message</button></div>`}
+  ${mine?'':h`<div class="pbtns">${isMineId(u)?'':followBtn(u)}${vis(u)||D.dms.some(m=>m.by===u||m.to===u)?h`<button class="btn" data-a="go" data-v="chat" data-id="${u}">Message</button>`:''}</div>`}
   <div class="pinfo">
    ${p.bio?h`<div class="ugc" style="overflow-wrap:anywhere">${rich(p.bio)}</div>`:''}
    ${rels.map(rel=>h`<div class="rel">${rel.s==='bff'||rel.s==='sib'?'🤝':'💞'} ${relName(rel.s)} ${relWith(rel.s)||'·'} <button class="link" style="font-weight:600" data-a="go" data-v="u" data-id="${rel.w}">${handle(rel.w)||name(rel.w)}</button>${rel.since?h`<span class="mu"> · since ${new Date(rel.since).toLocaleDateString(LOC(),{month:'short',year:'numeric'})}</span>`:''}</div>`)}
@@ -1593,7 +1613,7 @@ function vDoc(D,u){
  const extras=[['talent','✧ Talents'],['hobby','✧ Hobbies'],['education','✎ Education'],['disease','✚ Health'],['allergy','✚ Allergies'],['treatment','✚ Treatment'],['conditions','✚ Good to know'],['other','✦ Other notes']].filter(([k])=>g(k));
  const div=h`<div class="bdiv" aria-hidden="true">✦ ─────── ✦ ─────── ✦</div>`;
  return h`<article class="blog">
-  <div class="row" style="gap:8px">${backBtn()}<span class="grow"></span>${mine?h`<button class="btn gh sm" data-a="go" data-v="docedit">⇣ Update from sheet</button>`:''}</div>
+  <div class="row" style="gap:8px">${backBtn()}<span class="grow"></span>${mine?h`${SHEET_ON()?h`<a class="btn gh sm" style="text-decoration:none" href="${sheetUrl()}">✎ Sheet</a>`:''}<button class="btn gh sm" data-a="go" data-v="docedit">⇣ Update from sheet</button>`:''}</div>
   <header class="bhero">
    <div class="bcov" style="${cov?R('background-image:url(&quot;'+esc(cov)+'&quot;)'):''}"><span class="bsp s1">✦</span><span class="bsp s2">✧</span><span class="bsp s3">✦</span><span class="btag">character blog · ${handle(u)}</span></div>
    <div class="bport">${img?h`<img src="${img}" alt="" data-a="zoom">`:h`<span>${[...(full||'?')][0]}</span>`}</div>
@@ -1609,10 +1629,15 @@ function vDoc(D,u){
   <footer class="bfoot">posted on parlour ✦ ${p.name} ${handle(u)}</footer>
  </article>`;
 }
+const SHEET_ON=()=>/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);
+const sheetUrl=()=>siteUrl().replace(/index\.html$/,'')+'sheet.html';
 function vDocEdit(D){
  const p=prof(S.me);if(!p)return h`<div class="empty">Loading…</div>`;const has=hasDoc(S.me);
+ let ho='';try{ho=localStorage.getItem('parlour-doc-handoff')||''}catch(e){}const hd=ho?docDecode(ho):null;const hn=hd?[hd.f.name,hd.f.surname].filter(Boolean).join(' ')||hd.f.nickTh||'':'';
  return h`<div class="wrapc stack" style="gap:14px">
   <div class="row"><button class="btn gh sm" data-a="go" data-v="${has?'doc':'u'}" data-id="${S.me}">← Back</button><h1 class="grow">Character blog</h1></div>
+  ${hd?h`<section class="card stack docready" style="gap:10px"><b>✦ Ready from the character sheet</b><div class="sm">${hn||'Character'} → ${p.name}’s blog</div><div class="row" style="gap:8px;justify-content:flex-end"><button class="btn gh" data-a="docho" data-x="0">Not now</button><button class="btn" data-a="docho" data-x="1" ${S.busy?'disabled':''}>${S.busy?'Posting…':'Post to blog'}</button></div></section>`:''}
+  ${SHEET_ON()?h`<a class="docbtn" href="${sheetUrl()}" style="text-decoration:none"><span class="dbi">✎</span><span class="grow" style="text-align:left"><b>Open character sheet</b><span class="xs" style="display:block;opacity:.85">Fill it in there, then tap “ลงบล็อก parlour”</span></span><span>→</span></a>`:''}
   <section class="card stack" style="gap:10px"><b>Paste from character sheet</b>
    <div class="sm mu">1. In the character sheet, choose ${p.name} and tap <b>Copy to parlour</b> → <b>คัดลอก</b>.<br>2. Paste here and tap <b>Post to blog</b>. The page turns into ${p.name}’s blog.</div>
    <textarea class="in" rows="4" data-k="doc-code" placeholder="PARLOURDOC1:…"></textarea>
@@ -1788,6 +1813,10 @@ const A={
   S.busy=true;render();let img=docOf(S.me)?.img||'';
   if(r.photo&&S.assets){try{img=await upload(await dataUrlBlob(r.photo))}catch(e){}}
   const doc={f:r.f,img,at:Date.now()};const ok=await saveProfile({doc});S.busy=false;if(ok){if(S.allP[S.me])S.allP[S.me]={...S.allP[S.me],doc};applyVis();S.ver++;clear('doc-code');toast('Posted to the blog ✦');go('doc',S.me)}else render()},
+ async docho(el){if(el.dataset.x!=='1'){try{localStorage.removeItem('parlour-doc-handoff')}catch(e){}render();return}
+  let ho='';try{ho=localStorage.getItem('parlour-doc-handoff')||''}catch(e){}const r=docDecode(ho);if(!r)return;S.busy=true;render();let img=docOf(S.me)?.img||'';
+  if(r.photo&&S.assets){try{img=await upload(await dataUrlBlob(r.photo))}catch(e){}}
+  const doc={f:r.f,img,at:Date.now()};const ok=await saveProfile({doc});S.busy=false;if(ok){try{localStorage.removeItem('parlour-doc-handoff')}catch(e){}if(S.allP[S.me])S.allP[S.me]={...S.allP[S.me],doc};applyVis();S.ver++;toast('Posted to the blog ✦');go('doc',S.me)}else render()},
  async docdel(){if(!await ask('Remove the character blog? You can paste it again any time.'))return;if(await saveProfile({doc:null})){toast('Removed');render()}},
  async folask(el){const u=el.dataset.id;el.disabled=true;try{await LKR().ask(S.me,u);S.links=[...S.links.filter(l=>!(l.a===S.me&&l.b===u)),{a:S.me,b:u,ok:false,at:Date.now(),okAt:0}];bump();toast('Follow request sent');relinks()}catch(e){fail(e);el.disabled=false}},
  async folcancel(el){const u=el.dataset.id;if(!await ask('Cancel your follow request to '+name(u)+'?'))return;try{await LKR().remove(S.me,u);S.links=S.links.filter(l=>!(l.a===S.me&&l.b===u));bump();relinks()}catch(e){fail(e)}},
@@ -1795,7 +1824,7 @@ const A={
  async foldecl(el){const u=el.dataset.id;try{await LKR().remove(u,S.me);S.links=S.links.filter(l=>!(l.a===u&&l.b===S.me));bump()}catch(e){fail(e)}},
  async folmenu(el){const u=el.dataset.id;const l=linkOf(S.me,u);if(!l)return;if(!await ask('Unfollow '+name(u)+'? You will both stop seeing each other’s posts and profiles. Old chats stay.'))return;
   try{await LKR().remove(l.a,l.b);S.links=S.links.filter(x=>x!==l);applyVis();bump();toast('Unfollowed')}catch(e){fail(e)}},
- async folfind(){const q=val('fol-q').replace(/^@/,'').toLowerCase();if(!q)return;S.found=null;S.finding=true;render();
+ async folfind(){const q=(S.fq||val('fol-q')).trim().replace(/^@/,'').toLowerCase();if(!q)return;S.found=null;S.finding=true;render();
   try{const c=await LKR().find(q);S.finding=false;if(c&&c.id){S.cards[c.id]=S.cards[c.id]||c;S.found=c.id}else S.found=false}catch(e){S.finding=false;S.found=false}render()},
  follist(el){folListDialog(el.dataset.id)},
  rpf(el){const f=el.dataset.f;S.rpf={...S.rpf,[f]:!S.rpf[f]};try{localStorage.setItem('parlour-rpf',JSON.stringify(S.rpf))}catch(e){}render()},
@@ -1913,7 +1942,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.target.dataset?.enter){if(e.target.tagName==='TEXTAREA'&&matchMedia('(pointer:coarse)').matches)return;e.preventDefault();A[e.target.dataset.enter]?.(e.target)}
  if(e.key==='Escape'&&S.view==='chat'&&S.vid&&!document.querySelector('.modal,.story-v'))go('chat')});
-document.addEventListener('input',e=>{const el=e.target;if(el.dataset.pe&&S.draft){S.draft.petE=firstEmoji(el.value);render()}if(el.dataset.poll!=null&&S.compose.poll)S.compose.poll[el.dataset.poll]=el.value;if(el.dataset.k==='search-q'){S.q=el.value;render()}if(el.dataset.r!=null&&S.draft&&S.draft.rels[el.dataset.r])S.draft.rels[el.dataset.r][el.dataset.rf]=el.value;if(el.dataset.typing)typing(el.dataset.typing);if(el.dataset.e&&S.draft)S.draft[el.dataset.e]=el.value});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.pe&&S.draft){S.draft.petE=firstEmoji(el.value);render()}if(el.dataset.poll!=null&&S.compose.poll)S.compose.poll[el.dataset.poll]=el.value;if(el.dataset.k==='search-q'){S.q=el.value;render()}if(el.dataset.k==='fol-q'){S.fq=el.value;S.found=undefined;render()}if(el.dataset.r!=null&&S.draft&&S.draft.rels[el.dataset.r])S.draft.rels[el.dataset.r][el.dataset.rf]=el.value;if(el.dataset.typing)typing(el.dataset.typing);if(el.dataset.e&&S.draft)S.draft[el.dataset.e]=el.value});
 document.addEventListener('focusin',e=>{const t=e.target.dataset?.typing;if(t)markRead(t)});
 
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
@@ -1939,12 +1968,13 @@ function openStory(u0){
  const pause=()=>{if(w.classList.contains('paused'))return;clearTimeout(tm);left=Math.max(0,left-(Date.now()-started));w.classList.add('paused')};
  const resume=()=>{if(!w.classList.contains('paused')||held||focusP)return;w.classList.remove('paused');run()};
  function show(){const p=items[i];const img=safeUrl((p.imgs||[])[0]);
-  const views=D.acts.filter(a=>a.t==='sview'&&a.pk===p.pk).map(a=>name(a.by));
+  const views=isMe(u)?D.acts.filter(a=>a.t==='sview'&&a.pk===p.pk&&!isMe(a.by)).sort((a,b)=>b.at-a.at):[];
   w.classList.remove('paused');left=DUR;focusP=false;
   w.innerHTML=h`<div class="in2"><div class="sbars">${items.map((_,k)=>h`<span class="${k<i?'done':k===i?'run':''}"><i></i></span>`)}</div>
-   <div class="row" style="padding:0 10px 10px">${avatar(u,32)}<b>${name(u)}</b><span style="opacity:.6;font-size:13px">${ago(p.at)}</span>${p.aud==='close'?h`<span class="cfchip">✦ Close friends</span>`:''}<span class="grow"></span>${isMe(u)?h`<button class="btn gh xs" style="color:#fff;border-color:#555" data-x="share">Share</button><button class="btn gh xs" style="color:#fff;border-color:#555" data-x="del">Delete</button>`:''}<button class="btn gh xs" style="color:#fff;border:0;font-size:22px" data-x="close" aria-label="Close">×</button></div>
+   <div class="row" style="padding:0 10px 10px"><button class="sprof" data-x="prof" aria-label="${'Open '+name(u)+'’s profile'}">${avatar(u,32)}<b>${name(u)}</b></button><span style="opacity:.6;font-size:13px">${ago(p.at)}</span>${p.aud==='close'?h`<span class="cfchip">✦ Close friends</span>`:''}<span class="grow"></span>${isMe(u)?h`<button class="btn gh xs" style="color:#fff;border-color:#555" data-x="share">Share</button><button class="btn gh xs" style="color:#fff;border-color:#555" data-x="del">Delete</button>`:''}<button class="btn gh xs" style="color:#fff;border:0;font-size:22px" data-x="close" aria-label="Close">×</button></div>
    <div class="sstage" data-hold><div class="sframe">${img?h`<img src="${img}" alt="" draggable="false" style="${R('--pos:'+storyPos(p))}">${p.text?h`<div class="scap">${p.text}</div>`:''}`:h`<div class="stext">${p.text}</div>`}</div><button class="stap l" data-x="prev" aria-label="Previous"></button><button class="stap r" data-x="next" aria-label="Next"></button></div>
-   ${isMe(u)?h`<div style="padding:10px 16px 16px;text-align:center;font-size:14px;opacity:.8">Seen by ${views.length?views.join(', '):'no one yet'}</div>`
+   ${isMe(u)?h`<div class="sviews"><button class="sviewb" data-x="viewers" ${views.length?'':'disabled'}>👁 ${views.length?views.length+' '+(views.length===1?'view':'views'):'No views yet'}</button><span class="xs" style="opacity:.6">Only you can see this</span></div>
+    <div class="svlist" data-svl hidden><div class="row" style="padding:12px 16px 6px"><b class="grow">Seen by</b><button class="btn gh xs" style="color:#fff;border-color:#555" data-x="vclose">Close</button></div>${views.map(a=>h`<button class="svrow" data-x="vprof" data-u="${a.by}">${avatar(a.by,36)}<span class="grow" style="min-width:0;text-align:left"><b class="ell" style="display:block">${name(a.by)}</b><span class="ell" style="display:block;opacity:.6;font-size:12.5px">${handle(a.by)}</span></span><span style="opacity:.6;font-size:12.5px">${ago(a.at)}</span></button>`)}</div>`
     :S.canWrite?h`<form class="sreply" data-rf><input data-ri maxlength="1000" placeholder="Reply to ${name(u)}…" enterkeyhint="send" autocomplete="off"><button class="btn sm" type="submit">Send</button></form>`:''}</div>`.s;
   run();
   if(!isMe(u)&&!D.seen(p.pk)&&!(S.svSent||(S.svSent={}))[p.pk]){S.svSent[p.pk]=1;setAct('S~'+p.pk,{t:'sview',to:u,pk:p.pk})}}
@@ -1961,6 +1991,10 @@ function openStory(u0){
  w.addEventListener('click',async e=>{const x=e.target.closest('[data-x]')?.dataset.x;
   if((x==='next'||x==='prev')&&lastHold>250){lastHold=0;return}
   if(x==='close')close();if(x==='next')nx(1);if(x==='prev')nx(-1);
+  if(x==='prof'){close();go('u',u)}
+  if(x==='vprof'){const id=e.target.closest('[data-u]').dataset.u;close();go('u',id)}
+  if(x==='viewers'){const l=w.querySelector('[data-svl]');if(l){l.hidden=false;focusP=true;pause()}}
+  if(x==='vclose'){const l=w.querySelector('[data-svl]');if(l){l.hidden=true;focusP=false;resume()}}
   if(x==='share'){pause();shareDialog('story',items[i].pk,()=>{resume()})}
   if(x==='del'){clearTimeout(tm);try{await meCol('posts').doc(postId(items[i].pk)).delete();toast('Story deleted')}catch(er){fail(er)}close()}});
  show();
@@ -2303,7 +2337,7 @@ async function boot(){
 }
 function subProfiles(){
  try{S.uSub&&S.uSub()}catch(e){}const timer=S.profTimer;
- S.uSub=S.db.collection('u').limit(80).onSnapshot(s=>{
+ S.uSub=S.db.collection('u').limit(400).onSnapshot(s=>{
   clearTimeout(timer);S.slow=false;const seen={};
   for(const d of s.docs){seen[d.id]=1;S.allP[d.id]={...d.data()};subUser(d.id)}
   for(const u in S.allP)if(!seen[u]){delete S.allP[u];if(!S.cards[u]){(S.subs[u]||[]).forEach(f=>f());delete S.subs[u];delete S.posts[u];delete S.acts[u];delete S.groups[u]}}
@@ -2347,6 +2381,10 @@ function folListDialog(u){
 }
 // ================= Thai interface =================
 const TH={
+'Suggestions':'แนะนำเพื่อน',
+'✦ Ready from the character sheet':'✦ ข้อมูลจากชีตพร้อมแล้ว','Not now':'ไว้ก่อน','Open character sheet':'เปิด character sheet','✎ Sheet':'✎ ชีต','Fill it in there, then tap “ลงบล็อก parlour”':'กรอกในชีต แล้วกด “ลงบล็อก parlour”',
+'Only you can see this':'เห็นแค่คุณ','Seen by':'คนที่ดูแล้ว','No views yet':'ยังไม่มีคนดู',
+'Name or @username':'ชื่อ หรือ @username','Type a name or @username — even one letter. Tap someone to look at their profile.':'พิมพ์ชื่อหรือ @username แค่ตัวเดียวก็ขึ้น กดที่ชื่อเพื่อดูโปรไฟล์',
 'Paste the code from the sheet first':'วางโค้ดจากชีตก่อน','That character is empty in the sheet':'ตัวละครนี้ในชีตยังว่างอยู่',
 'Character blog':'บล็อกตัวละคร','No character blog yet.':'ยังไม่มีบล็อกตัวละคร','⇣ Paste from character sheet':'⇣ วางจาก character sheet','⇣ Update from sheet':'⇣ อัปเดตจากชีต','Paste from character sheet':'วางจาก character sheet','Post to blog':'ลงบล็อก','Posting…':'กำลังลง…','Open blog':'เปิดบล็อก','Remove':'ลบ',
 'Posted to the blog ✦':'ลงบล็อกแล้ว ✦','Remove the character blog? You can paste it again any time.':'ลบบล็อกตัวละคร? วางใหม่ได้ทุกเมื่อ','Removed':'ลบแล้ว','Make character blog':'ทำบล็อกตัวละคร','Update character blog':'อัปเดตบล็อกตัวละคร',
@@ -2496,6 +2534,9 @@ snail:['หอยทาก','คิดว่าคุณตอบช้าเห
  summon:['อัญเชิญ','จุดธูปอัญเชิญคุณอยู่'],stare:['จ้อง','กำลังจ้องคุณ'],hi:['ฮัลโหล?','ฮัลโหล? ฮัลโหลล?? อยู่มั้ยยย??? ฮั๊ลโหล๊???']};
 const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const THR=[
+ [/^(\d+) mutual$/,'เพื่อนร่วม $1'],
+ [/^👁 (\d+) views?$/,'👁 ดูแล้ว $1 คน'],
+ [/^No one matches “(.+)”\.$/,'ไม่พบชื่อที่ตรงกับ “$1”'],
  [/^About (.+)$/,'เกี่ยวกับ $1'],[/^Read (.+)’s blog$/,'อ่านบล็อกของ $1'],[/^(.+) already has a blog\. Pasting again replaces it\.$/,'$1 มีบล็อกแล้ว วางใหม่จะแทนที่ของเดิม'],[/^character blog · (.+)$/,'บล็อกตัวละคร · $1'],[/^aka “(.+)”$/,'ชื่อเล่น “$1”'],[/^posted on parlour ✦ (.+)$/,'ลงไว้ใน parlour ✦ $1'],
  [/^Every box is optional\. Empty boxes are hidden on the page\. Followers of (.+) can read it\.$/,'ทุกช่องไม่บังคับ ช่องว่างจะไม่แสดงในหน้า คนที่ follow $1 อ่านได้'],[/^Open (.+)’s file$/,'เปิดแฟ้มของ $1'],[/^(\d+) y\/o$/,'$1 ปี'],
  [/^wants to follow (.+)\. If you accept, you can both see each other\.$/,'ขอ follow $1 ถ้ายอมรับ จะเห็นกันทั้งสองฝ่าย'],[/^Follow each other to see (.+)’s profile and posts\.$/,'follow กันก่อนถึงจะเห็นโปรไฟล์และโพสต์ของ $1'],[/^(\d+) follows?$/,'follow $1'],[/^Follow requests \((\d+)\)$/,'คำขอ follow ($1)'],[/^(.+)’s follows$/,'follow ของ $1'],[/^(\d+) (people|person)$/,'$1 คน'],

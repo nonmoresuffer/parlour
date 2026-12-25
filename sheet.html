@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>parlour ✦ character sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Pixelify+Sans:wght@500;600&family=VT323&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* parlour ✦ character sheet — same Y2K Blossom look as the club site:
+   pale apple ground with blossom/sky blobs, blueberry window frames with title bars,
+   bubblegum glossy buttons, Fredoka brand, Pixelify headings, VT323 meta. */
+:root{--bg:#EEF9E3;--sf:#FFFFFF;--sf2:#FFF0FB;--ln:#B9D3FF;--edge:#0066FF;--ink:#0B2A6B;--mu:#4E68A6;--ac:#FF71DA;--ac2:#0066FF;--cover:#CCF6FF;--glow:#FFD1F3;
+ --r:18px;--rs:14px;--f:'Inter','IBM Plex Sans Thai',system-ui,sans-serif;--fp:'VT323','IBM Plex Sans Thai',monospace;--fh:'Pixelify Sans','IBM Plex Sans Thai',sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.6 var(--f);min-height:100vh;
+ background:radial-gradient(60% 40% at 0% 0%,#FFD1F3 0,transparent 70%),radial-gradient(50% 40% at 100% 30%,#CCF6FF 0,transparent 70%),radial-gradient(60% 50% at 30% 100%,#C7EF8E 0,transparent 70%),#EEF9E3;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(0,102,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,102,255,.06) 1px,transparent 1px);background-size:28px 28px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);border-bottom:2px solid var(--edge)}
+.top-in{max-width:860px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font:700 26px/1 'Fredoka','IBM Plex Sans Thai',sans-serif;color:var(--ac);text-shadow:2px 2px 0 var(--ac2),3px 3px 0 rgba(0,102,255,.4)}
+.brand i{font-style:normal;color:var(--ac2);font-size:.7em;text-shadow:none;margin-left:3px;display:inline-block;animation:twk 2.6s ease-in-out infinite}
+@keyframes twk{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.55) rotate(45deg)}}
+.sub{font:400 18px var(--fp);color:var(--mu);letter-spacing:.05em}
+.grow{flex:1}
+main{max-width:860px;margin:0 auto;padding:20px 14px 120px;display:flex;flex-direction:column;gap:22px}
+.win{background:var(--sf);border:2px solid var(--edge);border-radius:var(--r);box-shadow:5px 5px 0 rgba(0,102,255,.35);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;height:30px;padding:0 12px;background:linear-gradient(90deg,#0066FF,#5FB0FF);color:#fff;font:400 18px/30px var(--fp);letter-spacing:.06em;border-bottom:2px solid var(--edge)}
+.bar{white-space:nowrap;overflow:hidden}.bar .x{margin-left:auto;letter-spacing:.3em;flex:none}
+.body{padding:18px}
+h2{font:600 22px/1.2 var(--fh);margin:0 0 4px;color:var(--ac2);text-shadow:2px 2px 0 rgba(255,113,218,.45)}
+.hint{font-size:13.5px;color:var(--mu);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.full{grid-column:1/-1}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:500;color:var(--mu)}
+label b{color:var(--ink);font-weight:600}
+.in{width:100%;background:#fff;border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:16px;color:var(--ink);box-shadow:inset 1px 2px 2px rgba(0,0,0,.08);-webkit-appearance:none;appearance:none}
+select.in{appearance:auto;-webkit-appearance:menulist}
+.in[type=date]{display:block;min-height:46px;text-align:left}
+textarea.in{resize:vertical;min-height:84px;line-height:1.55}
+textarea.big{min-height:160px}
+.in:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:var(--ac)}
+.photo{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.ph{width:120px;height:150px;border-radius:14px;border:2px solid var(--edge);background:linear-gradient(180deg,#FFD1F3,#CCF6FF);display:grid;place-items:center;overflow:hidden;color:var(--mu);font:400 20px var(--fp);flex:none}
+.ph img{width:100%;height:100%;object-fit:cover}
+.btn{border-radius:999px;color:#fff;background:linear-gradient(180deg,#FFC2EF 0%,var(--ac) 50%,#E04BBD 100%);border:1.5px solid #C2399F;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.18);padding:10px 20px;font-weight:600;min-height:44px;text-shadow:0 1px 0 rgba(0,0,0,.18);white-space:nowrap}
+.btn.gh{background:linear-gradient(180deg,#fff,var(--sf2));color:var(--ink);border:1.5px solid var(--ln);text-shadow:none}
+.btn.blue{background:linear-gradient(180deg,#8CC2FF 0%,var(--ac2) 55%,#0050C8 100%);border-color:#0045A8}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-top:2px solid var(--edge)}
+.dock-in{max-width:860px;margin:0 auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.saved{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 17px var(--fp);color:var(--mu);letter-spacing:.04em}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:60;background:var(--ac);color:#fff;border:2px solid var(--edge);border-radius:14px;padding:10px 18px;box-shadow:4px 4px 0 rgba(0,102,255,.4);font-weight:500;max-width:90vw;text-align:center;pointer-events:none}
+.toast.err{background:#fff;color:#C0185E}
+.req{color:var(--ac);margin-left:2px}
+.cpm{position:fixed;inset:0;background:rgba(11,42,107,.35);display:grid;place-items:center;z-index:60;padding:16px}.cpm[hidden]{display:none}.cpbox{background:#fff;border:2px solid var(--edge);border-radius:18px;padding:18px;width:min(520px,100%);box-shadow:6px 6px 0 rgba(0,102,255,.3)}.cpbox textarea{width:100%;font:12px/1.4 monospace;word-break:break-all}.cprow{display:flex;gap:8px;align-items:center;margin-top:10px}
+.backp{text-decoration:none;padding:7px 14px;font-size:14px}.backp[hidden]{display:none}
+.draft{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:linear-gradient(90deg,var(--sf2),#fff);border:2px solid var(--ac);border-radius:14px;padding:10px 12px;margin-bottom:10px}.draft .dt{flex:1;min-width:180px;font-weight:600}.draft .btn{padding:8px 14px}
+.chars{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chars .clab{font:400 19px var(--fp);color:var(--mu);letter-spacing:.05em}
+.chars select{flex:1;width:auto;min-width:140px;padding:8px 10px}
+.chars .btn{padding:8px 14px}
+.idea{display:flex;gap:10px;align-items:center;background:var(--sf2);border:1.5px dashed var(--ac);border-radius:14px;padding:10px 12px;margin-bottom:14px}
+.iq{flex:1;font-size:14.5px;color:var(--ink)}
+.idea .btn{padding:8px 14px;flex:none}
+/* ---------- sheet (what goes into the PDF) ---------- */
+#sheetWrap{position:fixed;left:-10000px;top:0}
+.sheet{width:794px;background:#EEF9E3;padding:28px;font:15px/1.6 var(--f);color:var(--ink);
+ background-image:radial-gradient(60% 30% at 0% 0%,#FFD1F3 0,transparent 70%),radial-gradient(50% 30% at 100% 20%,#CCF6FF 0,transparent 70%),linear-gradient(rgba(0,102,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,102,255,.06) 1px,transparent 1px);background-size:auto,auto,28px 28px,28px 28px}
+.sblock{margin-bottom:18px}
+.sheet.cap .sblock{margin-bottom:0}
+.shead{display:flex;gap:22px;align-items:stretch}
+.shead .ph{width:170px;height:212px}
+.sname{font:700 34px/1.1 'Fredoka','IBM Plex Sans Thai',sans-serif;color:var(--ac);text-shadow:2px 2px 0 var(--ac2)}
+.sthai{font:600 20px 'IBM Plex Sans Thai',sans-serif;color:var(--ac2);margin-top:4px}
+.snick{font:400 22px var(--fp);color:var(--mu);margin-top:6px;letter-spacing:.04em}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:10px}
+.kv div{display:flex;gap:8px;border-bottom:1.5px dashed var(--ln);padding:3px 0}
+.kv span{color:var(--mu);font-size:13px;min-width:92px;padding-top:2px}
+.kv b{font-weight:600;overflow-wrap:anywhere}
+.kv .full{grid-column:1/-1}
+.stext{white-space:pre-wrap;overflow-wrap:anywhere}
+.sub2{font:600 15px var(--fh);color:var(--ac2);margin:10px 0 2px}
+.sub2:first-child{margin-top:0}
+.empty{color:#9AA8C9}
+.foot{text-align:center;font:400 18px var(--fp);color:var(--mu);letter-spacing:.06em;margin-top:6px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><div class="brand">parlour<i>✦</i></div><div class="sub grow">character sheet</div><a class="btn gh backp" id="backP" href="./" hidden>← parlour</a></div></header>
+
+<main id="form">
+ <div id="draftbar"></div>
+ <div id="cpModal" class="cpm" hidden><div class="cpbox"><h3 style="margin:0 0 6px">ส่งไป parlour ✦</h3><p class="hint" style="margin:0 0 10px">1. กด <b>คัดลอก</b> &nbsp;2. ไปที่ parlour → โปรไฟล์ → Edit profile → <b>Write character file</b> → <b>Import from sheet</b> → วาง</p>
+  <textarea id="cpCode" class="in" rows="4" readonly></textarea><div class="cprow"><span id="cpNote" class="hint grow"></span><button class="btn gh" id="cpClose">ปิด</button><button class="btn" id="cpCopy">คัดลอก</button></div></div></div>
+ <div class="chars"><span class="clab">ตัวละคร</span><select class="in" id="charSel"></select><button class="btn gh" id="newChar">+ ใหม่</button><button class="btn gh" id="delChar">ลบ</button><button class="btn gh" id="impCode">⇣ วางโค้ด</button></div>
+ <p class="hint" style="margin:-8px 4px 0">ทุกช่องไม่บังคับ กรอกแค่ที่อยากกรอก ระบบบันทึกให้อัตโนมัติ <span id="where"></span></p>
+ <section class="win"><div class="bar">● ●  personal_info.txt<span class="x">_ □ ×</span></div><div class="body">
+  <h2>Personal Information</h2>
+  <div class="photo"><div class="ph" id="phBox">photo</div>
+   <div style="display:flex;flex-direction:column;gap:8px"><button class="btn gh" id="pickPhoto">เลือกรูปตัวละคร</button><button class="btn gh" id="clearPhoto" style="display:none">เอารูปออก</button><span class="hint" style="margin:0">ไม่บังคับ รูปจะไปอยู่ในหัว PDF</span></div></div>
+  <div class="grid">
+   <label><b>Name</b><input class="in" data-f="name" autocomplete="off"></label>
+   <label><b>Surname</b><input class="in" data-f="surname" autocomplete="off"></label>
+   <label><b>ชื่อ</b><input class="in" data-f="nameTh" autocomplete="off"></label>
+   <label><b>นามสกุล</b><input class="in" data-f="surnameTh" autocomplete="off"></label>
+   <label><b>ชื่อเล่น</b><input class="in" data-f="nickTh" autocomplete="off"></label>
+   <label><b>Nickname</b><input class="in" data-f="nick" autocomplete="off"></label>
+   <label><b>Date of Birth</b><input class="in" type="date" data-f="dob"></label>
+   <label><b>Age</b><input class="in" type="number" min="0" max="9999" inputmode="numeric" data-f="age"></label>
+   <label><b>Ethnicity</b><input class="in" data-f="ethnicity" autocomplete="off"></label>
+   <label><b>Nationality</b><input class="in" data-f="nationality" autocomplete="off"></label>
+   <label><b>Gender</b><input class="in" data-f="gender" autocomplete="off"></label>
+   <label><b>Blood type</b><select class="in" data-f="blood"><option value="">—</option><option>A Rh+</option><option>A Rh−</option><option>B Rh+</option><option>B Rh−</option><option>AB Rh+</option><option>AB Rh−</option><option>O Rh+</option><option>O Rh−</option><option>ไม่ทราบ</option></select></label>
+   <label><b>Height (cm)</b><input class="in" type="number" min="0" step="0.1" inputmode="decimal" data-f="height"></label>
+   <label><b>Weight (kg)</b><input class="in" type="number" min="0" step="0.1" inputmode="decimal" data-f="weight"></label>
+   <label class="full"><b>ภูมิลำเนา</b><input class="in" data-f="hometown" autocomplete="off"></label>
+   <label class="full"><b>ที่อยู่ปัจจุบัน</b><textarea class="in" data-f="address" rows="2"></textarea></label>
+  </div>
+ </div></section>
+
+ <section class="win"><div class="bar">● ●  medical_history.txt<span class="x">_ □ ×</span></div><div class="body">
+  <h2>Medical History</h2>
+  <p class="hint">ไม่บังคับทุกช่อง เว้นว่างได้ ช่องที่ว่างจะไม่ขึ้นใน PDF</p>
+  <div class="grid">
+   <label class="full"><b>โรคประจำตัว</b><textarea class="in" data-f="disease" rows="3"></textarea></label>
+   <label class="full"><b>ประวัติการแพ้</b><textarea class="in" data-f="allergy" rows="3" placeholder="ยา อาหาร สารอื่น ๆ และอาการที่เกิด"></textarea></label>
+   <label class="full"><b>ประวัติการรักษา</b><textarea class="in" data-f="treatment" rows="3" placeholder="การรักษา ผ่าตัด อุบัติเหตุ ยาที่ใช้ประจำ"></textarea></label>
+   <label class="full"><b>ภาวะอื่น ๆ (กาย/ใจ)</b><textarea class="in" data-f="conditions" rows="3" placeholder="เช่น ภาวะทางจิตใจ ความพิการ อาการเรื้อรัง ฯลฯ"></textarea></label>
+  </div>
+ </div></section>
+
+ <section class="win"><div class="bar">● ●  education.txt<span class="x">_ □ ×</span></div><div class="body">
+  <h2>Education</h2>
+  <textarea class="in" data-f="education" rows="4"></textarea>
+ </div></section>
+
+ <section class="win"><div class="bar">● ●  background.txt<span class="x">_ □ ×</span></div><div class="body">
+  <h2>Background</h2>
+  <p class="hint">ตอบเฉพาะข้อที่นึกออก ข้อไหนว่างจะไม่ขึ้นใน PDF</p>
+  <div class="idea"><div class="iq" id="ideaQ">💡 ติดอยู่? กดสุ่มคำถามชวนคิด</div><button class="btn gh" id="ideaBtn">สุ่มคำถาม</button></div>
+  <div class="grid">
+   <label class="full"><b>ครอบครัว</b><textarea class="in" data-f="bg_family" rows="2" placeholder="พ่อแม่เป็นใคร มีพี่น้องไหม ความสัมพันธ์ในบ้านเป็นยังไง"></textarea></label>
+   <label class="full"><b>วัยเด็ก</b><textarea class="in" data-f="bg_child" rows="2" placeholder="เติบโตมาที่ไหน แบบไหน ความทรงจำที่ยังจำได้ดี"></textarea></label>
+   <label class="full"><b>จุดเปลี่ยนในชีวิต</b><textarea class="in" data-f="bg_turn" rows="2" placeholder="เหตุการณ์ที่ทำให้กลายเป็นคนแบบทุกวันนี้"></textarea></label>
+   <label class="full"><b>ชีวิตตอนนี้ / อาชีพ</b><textarea class="in" data-f="bg_now" rows="2" placeholder="ทำอะไรอยู่ อยู่กับใคร หนึ่งวันปกติเป็นยังไง"></textarea></label>
+   <label class="full"><b>คนสำคัญ</b><textarea class="in" data-f="bg_rel" rows="2" placeholder="เพื่อนสนิท คนรัก คู่แข่ง คนที่ติดค้างกัน"></textarea></label>
+   <label class="full"><b>เป้าหมาย / ความฝัน</b><textarea class="in" data-f="bg_goal" rows="2" placeholder="อยากได้อะไรที่สุด และอะไรขวางอยู่"></textarea></label>
+   <label class="full"><b>ความลับ</b><textarea class="in" data-f="bg_secret" rows="2" placeholder="เรื่องที่ไม่เคยบอกใคร"></textarea></label>
+   <label class="full"><b>เรื่องราวโดยรวม</b><textarea class="in big" data-f="background" rows="6" placeholder="เล่าประวัติแบบอิสระ ยาวแค่ไหนก็ได้"></textarea></label>
+  </div>
+ </div></section>
+
+ <section class="win"><div class="bar">● ●  personality.txt<span class="x">_ □ ×</span></div><div class="body">
+  <h2>Personality</h2>
+  <div class="grid">
+   <label class="full"><b>Personality</b><textarea class="in" data-f="personality" rows="4"></textarea></label>
+   <label class="full"><b>Like</b><textarea class="in" data-f="like" rows="2"></textarea></label>
+   <label class="full"><b>Dislike</b><textarea class="in" data-f="dislike" rows="2"></textarea></label>
+   <label class="full"><b>Fear</b><textarea class="in" data-f="fear" rows="2"></textarea></label>
+   <label class="full"><b>ความสามารถพิเศษ</b><textarea class="in" data-f="talent" rows="2"></textarea></label>
+   <label class="full"><b>งานอดิเรก</b><textarea class="in" data-f="hobby" rows="2"></textarea></label>
+  </div>
+ </div></section>
+
+ <section class="win"><div class="bar">● ●  other.txt<span class="x">_ □ ×</span></div><div class="body">
+  <h2>Other</h2>
+  <textarea class="in big" data-f="other" rows="5"></textarea>
+ </div></section>
+</main>
+
+<div class="dock"><div class="dock-in"><span class="saved grow" id="saved">กรอกได้เลย ✦</span><button class="btn gh" id="reset">ล้าง</button><button class="btn" id="toParlour">Copy to parlour</button><button class="btn blue" id="pdf">PDF</button></div></div>
+<div id="sheetWrap"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+const KEY='parlour-sheet-v1',KEY2='parlour-sheet-v2';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data={},photo='',chars={},cur='',db=null,uid=null;
+function toast(m,err){const t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),err?4200:2600)}
+const newId=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const label=c=>{const d=(c&&c.data)||{};return [d.name,d.surname].filter(Boolean).join(' ')||d.nameTh||d.nick||d.nickTh||'ตัวละครไม่มีชื่อ'};
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(KEY2)||'null');if(o&&o.chars){chars=o.chars;cur=o.cur}else{const v1=JSON.parse(localStorage.getItem(KEY)||'null');if(v1&&(v1.data||v1.photo)){const id=newId();chars={[id]:{data:v1.data||{},photo:v1.photo||'',at:Date.now()}};cur=id}}}catch(e){}
+ if(!chars[cur]){cur=Object.keys(chars)[0]||'';}if(!cur){cur=newId();chars[cur]={data:{},photo:'',at:Date.now()}}
+ data=chars[cur].data;photo=chars[cur].photo||''}
+function saveLocal(){try{localStorage.setItem(KEY2,JSON.stringify({chars,cur}));return true}catch(e){return false}}
+const col=()=>db.collection('data/users/'+uid);
+const blank=c=>!c||(!c.photo&&!Object.values(c.data||{}).some(x=>String(x??'').trim()&&x!==true&&x!==false));
+let saveT,dirty=new Set();
+function save(){chars[cur]={data,photo,at:Date.now()};dirty.add(cur);$('#saved').textContent='กำลังบันทึก…';clearTimeout(saveT);saveT=setTimeout(flush,700);drawPicker()}
+async function flush(){const ok=saveLocal();const ids=[...dirty];dirty.clear();
+ if(db&&uid){try{for(const id of ids){if(chars[id]&&!blank(chars[id]))await col().doc(id).set(chars[id])}$('#saved').textContent='บันทึกในบัญชีแล้ว ✓';return}catch(e){console.warn(e)}}
+ $('#saved').textContent=ok?'บันทึกในเครื่องนี้แล้ว ✓':'บันทึกไม่ได้ อย่าเพิ่งปิดหน้านี้'}
+function drawPicker(){const sel=$('#charSel');const ids=Object.keys(chars).sort((a,b)=>(chars[a].at||0)-(chars[b].at||0));
+ sel.innerHTML=ids.map(id=>'<option value="'+id+'"'+(id===cur?' selected':'')+'>'+esc(label(chars[id]))+'</option>').join('');$('#delChar').style.display=ids.length>1||!blank(chars[cur])?'':'none'}
+function switchTo(id){cur=id;data=chars[id].data;photo=chars[id].photo||'';fill();drawPicker();saveLocal();scrollTo({top:0,behavior:'smooth'})}
+$('#charSel').onchange=e=>switchTo(e.target.value);
+$('#newChar').onclick=()=>{const id=newId();chars[id]={data:{},photo:'',at:Date.now()};switchTo(id);toast('เพิ่มตัวละครใหม่แล้ว ✦')};
+$('#delChar').onclick=async()=>{if(!confirm('ลบ "'+label(chars[cur])+'" ทิ้ง? กู้คืนไม่ได้นะ'))return;const id=cur;delete chars[id];
+ if(db&&uid){try{await col().doc(id).delete()}catch(e){}}
+ const rest=Object.keys(chars);if(!rest.length){const n=newId();chars[n]={data:{},photo:'',at:Date.now()};rest.push(n)}switchTo(rest[rest.length-1]);toast('ลบแล้ว')};
+async function connect(){try{if(!window.claude||!window.claude.use)return;const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return;
+ uid=await u.id();if(!uid)return;db=d;
+ const snap=await col().get();if(snap.metadata&&snap.metadata.fromCache)return; // only trust a fresh answer
+ const cloud={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.data)cloud[x.id]={data:{...v.data},photo:v.photo||'',at:v.at||0}});
+ // anything typed on this device that the account doesn't have yet goes up; newer copy wins
+ for(const id of Object.keys(chars)){if(blank(chars[id]))continue;if(!cloud[id]||(chars[id].at||0)>(cloud[id].at||0)){cloud[id]=chars[id];dirty.add(id)}}
+ const keepCur=cur;chars=cloud;if(!Object.keys(chars).length){chars[keepCur]={data:{},photo:'',at:Date.now()}}
+ cur=chars[keepCur]?keepCur:Object.keys(chars).sort((a,b)=>(chars[b].at||0)-(chars[a].at||0))[0];
+ data=chars[cur].data;photo=chars[cur].photo||'';fill();drawPicker();$('#where').textContent='(เก็บไว้ในบัญชี Claude ของคุณ เปิดจากเครื่องไหนก็เจอ)';
+ if(dirty.size)flush();else $('#saved').textContent='โหลดข้อมูลจากบัญชีแล้ว ✓';loadDrafts()}catch(e){console.warn('db',e)}}
+// drafts Claude prepared for you (only the owner can read them) → import as a new character
+async function loadDrafts(){try{const snap=await db.collection('drafts').get();const box=$('#draftbar');box.innerHTML='';
+ snap.docs.forEach(d=>{const v=d.data();if(!v||!v.data)return;const nm=[v.data.name,v.data.surname].filter(Boolean).join(' ')||v.data.nickTh||'ตัวละคร';
+  const el=document.createElement('div');el.className='draft';const t=document.createElement('span');t.className='dt';t.textContent='✦ Claude เขียนประวัติ "'+nm+'" ไว้ให้แล้ว';
+  const b=document.createElement('button');b.className='btn';b.textContent='นำเข้า';const x=document.createElement('button');x.className='btn gh';x.textContent='ทิ้ง';
+  b.onclick=async()=>{b.disabled=true;let ph=typeof v.photo==='string'?v.photo:'';
+   if(ph&&/^[a-z0-9_-]+\.(jpe?g|png)$/i.test(ph)){try{const bl=await (await fetch(ph)).blob();ph=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=()=>r('');fr.readAsDataURL(bl)})}catch(e){ph=''}}
+   if(!ph.startsWith('data:image/'))ph='';const id=newId();chars[id]={data:{...v.data},photo:ph,at:Date.now()};dirty.add(id);switchTo(id);await flush();try{await db.doc('drafts/'+d.id).delete()}catch(e){}el.remove();toast('นำเข้า '+nm+' แล้ว ✦ แก้ต่อได้เลย')};
+  x.onclick=async()=>{if(!confirm('ทิ้งร่างนี้?'))return;try{await db.doc('drafts/'+d.id).delete()}catch(e){}el.remove()};
+  el.append(t,b,x);box.append(el)})}catch(e){console.warn('drafts',e)}}
+function fill(){ $$('[data-f]').forEach(el=>{el.value=data[el.dataset.f]??''});drawPhoto()}
+function drawPhoto(){const b=$('#phBox');b.innerHTML=photo?'<img alt="" src="'+esc(photo)+'">':'photo';$('#clearPhoto').style.display=photo?'':'none'}
+function ageFrom(d){if(!/^\d{4}-\d\d-\d\d$/.test(d))return'';const b=new Date(d+'T00:00:00'),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a>=0?String(a):''}
+document.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f)return;data[f]=e.target.value;
+ if(f==='dob'){const a=ageFrom(e.target.value);if(a&&(!data.age||data._ageAuto)){data.age=a;data._ageAuto=true;$('[data-f=age]').value=a}}
+ if(f==='age')data._ageAuto=false;save()});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.f){data[e.target.dataset.f]=e.target.value;save()}});
+// photo: pick, shrink to a reasonable size
+$('#pickPhoto').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.style.cssText='position:fixed;left:-9999px';document.body.append(i);
+ i.addEventListener('change',async()=>{const f=i.files&&i.files[0];i.remove();if(!f)return;try{photo=await shrink(f,700);drawPhoto();save()}catch(e){toast('เปิดรูปนี้ไม่ได้ ลองรูปอื่น',true)}},{once:true});i.click()};
+$('#clearPhoto').onclick=()=>{photo='';drawPhoto();save()};
+async function shrink(file,max){const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));
+ const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}finally{URL.revokeObjectURL(u)}}
+// on the parlour site itself (sheet.html next to index.html) the sheet hands the file straight to the blog page
+const ONSITE=!window.claude&&/\/sheet(\.html)?\/?$/.test(location.pathname);
+if(ONSITE){$('#backP').hidden=false;$('#toParlour').textContent='ลงบล็อก parlour'}
+const makeCode=()=>'PARLOURDOC1:'+btoa(unescape(encodeURIComponent(JSON.stringify({d:data,p:photo||''}))));
+$('#impCode').onclick=()=>{const t=prompt('วางโค้ดที่คัดลอกมา (ขึ้นต้นด้วย PARLOURDOC1:)');if(!t)return;const m=String(t).replace(/\s+/g,'').match(/PARLOURDOC1[:：]([A-Za-z0-9+/=_-]+)/i);
+ if(!m)return toast('โค้ดไม่ถูกต้อง',true);try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));if(!o||!o.d)throw 0;
+  const id=newId();chars[id]={data:{...o.d},photo:typeof o.p==='string'&&o.p.startsWith('data:image/')?o.p:'',at:Date.now()};dirty.add(id);switchTo(id);flush();toast('นำเข้า '+label(chars[id])+' แล้ว ✦')}catch(e){toast('โค้ดไม่ถูกต้อง',true)}};
+$('#toParlour').onclick=()=>{if(ONSITE){try{localStorage.setItem('parlour-doc-handoff',makeCode());location.href='./#docedit';return}catch(e){toast('เก็บข้อมูลไม่ได้ ลองใช้วิธีคัดลอกโค้ด',true)}}const o={d:data,p:photo||''};const b=btoa(unescape(encodeURIComponent(JSON.stringify(o))));const code='PARLOURDOC1:'+b;
+ $('#cpCode').value=code;$('#cpNote').textContent=photo?'รวมรูปไปด้วย':'';$('#cpModal').hidden=false};
+$('#cpClose').onclick=()=>{$('#cpModal').hidden=true};
+$('#cpCopy').onclick=async()=>{const ta=$('#cpCode');let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){}
+ if(!ok){ta.removeAttribute('readonly');ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);try{ok=document.execCommand('copy')}catch(e){}ta.setAttribute('readonly','')}
+ toast(ok?'คัดลอกแล้ว ✦ ไปวางใน parlour ได้เลย':'คัดลอกเองได้: กดค้างในช่อง → เลือกทั้งหมด → คัดลอก',!ok)};
+$('#reset').onclick=()=>{if(!confirm('ล้างทุกช่องของตัวละครนี้?'))return;data={};photo='';fill();save()};
+const IDEAS=['ตัวละครกลัวอะไรที่สุดตอนเป็นเด็ก แล้วตอนนี้ยังกลัวอยู่ไหม','มีของชิ้นไหนที่พกติดตัวตลอด ได้มาจากใคร','ครั้งสุดท้ายที่ร้องไห้คือเมื่อไหร่ เพราะอะไร','ใครคือคนที่ตัวละครอยากขอโทษที่สุด','ถ้าย้อนเวลาได้หนึ่งวัน จะกลับไปวันไหน','ความทรงจำที่มีความสุขที่สุดคืออะไร','เคยโกหกเรื่องใหญ่ที่สุดเรื่องอะไร','ตัวละครโกรธแล้วเป็นยังไง','อะไรที่ทำให้ตัวละครยิ้มได้แม้วันแย่ ๆ','มีนิสัยเล็ก ๆ อะไรที่คนรอบตัวรู้แต่ตัวเองไม่รู้','ฝันอยากเป็นอะไรตอนเด็ก แล้วตอนนี้เป็นอย่างนั้นไหม','ใครคือคนแรกที่ทำให้ตัวละครไว้ใจ','ตัวละครเคยเสียอะไรไปที่ยังทำใจไม่ได้','ถ้ามีวันว่างหนึ่งวันเต็ม ๆ จะทำอะไร','เพลงหรือกลิ่นอะไรที่ทำให้นึกถึงบ้าน','ตัวละครเชื่อเรื่องอะไรที่คนอื่นมองว่าแปลก','อะไรคือเส้นที่ตัวละครจะไม่มีวันข้าม','ตอนนี้กำลังหนีอะไรอยู่หรือเปล่า','คนแปลกหน้ามองตัวละครครั้งแรกแล้วคิดยังไง','สิ่งที่อยากให้คนพูดถึงตัวเองหลังจากจากไปคืออะไร'];
+let ideaI=-1;$('#ideaBtn').onclick=()=>{let n;do{n=Math.floor(Math.random()*IDEAS.length)}while(n===ideaI&&IDEAS.length>1);ideaI=n;$('#ideaQ').textContent='💡 '+IDEAS[n]};
+
+// ---------- PDF ----------
+const v=k=>String(data[k]??'').trim();
+const val=k=>v(k)?esc(v(k)):'<span class="empty">—</span>';
+const txt=k=>v(k)?'<div class="stext">'+esc(v(k))+'</div>':'';
+const subs=list=>list.filter(([k])=>v(k)).map(([k,l])=>(l?'<div class="sub2">'+l+'</div>':'')+txt(k)).join('');
+const win=(file,title,inner)=>!inner?'':'<div class="win sblock"><div class="bar">● ●  '+file+'<span class="x">_ □ ×</span></div><div class="body"><h2>'+title+'</h2>'+inner+'</div></div>';
+function sheetBlocks(){
+ const full=[v('name'),v('surname')].filter(Boolean).join(' ')||'Unnamed';
+ const th=[v('nameTh'),v('surnameTh')].filter(Boolean).join(' ');
+ const nick=[v('nick'),v('nickTh')].filter(Boolean).join(' / ');
+ const dob=v('dob')?new Date(v('dob')+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
+ const kv=(l,x,cls)=>!x?'':'<div class="'+(cls||'')+'"><span>'+l+'</span><b>'+esc(x)+'</b></div>';
+ const head='<div class="win sblock"><div class="bar">● ●  '+esc(full.toLowerCase().replace(/\s+/g,'_'))+'.exe<span class="x">_ □ ×</span></div><div class="body"><div class="shead">'+
+  '<div class="ph">'+(photo?'<img alt="" src="'+photo+'">':'photo')+'</div><div style="flex:1">'+
+  '<div class="sname">'+esc(full)+'</div>'+(th?'<div class="sthai">'+esc(th)+'</div>':'')+(nick?'<div class="snick">“'+esc(nick)+'”</div>':'')+
+  '<div class="kv">'+kv('Date of Birth',dob)+kv('Age',v('age'))+kv('Gender',v('gender'))+kv('Blood type',v('blood'))+kv('Height',v('height')?v('height')+' cm':'')+kv('Weight',v('weight')?v('weight')+' kg':'')+kv('Ethnicity',v('ethnicity'))+kv('Nationality',v('nationality'))+kv('ภูมิลำเนา',v('hometown'),'full')+kv('ที่อยู่ปัจจุบัน',v('address'),'full')+'</div>'+
+  '</div></div></div></div>';
+ return [head,
+  win('medical_history.txt','Medical History',subs([['disease','โรคประจำตัว'],['allergy','ประวัติการแพ้'],['treatment','ประวัติการรักษา'],['conditions','ภาวะอื่น ๆ (กาย/ใจ)']])),
+  win('education.txt','Education',subs([['education','']])),
+  win('background.txt','Background',subs([['bg_family','ครอบครัว'],['bg_child','วัยเด็ก'],['bg_turn','จุดเปลี่ยนในชีวิต'],['bg_now','ชีวิตตอนนี้ / อาชีพ'],['bg_rel','คนสำคัญ'],['bg_goal','เป้าหมาย / ความฝัน'],['bg_secret','ความลับ'],['background',(['bg_family','bg_child','bg_turn','bg_now','bg_rel','bg_goal','bg_secret'].some(v)?'เรื่องราวโดยรวม':'')]])),
+  win('personality.txt','Personality',subs([['personality','Personality'],['like','Like'],['dislike','Dislike'],['fear','Fear'],['talent','ความสามารถพิเศษ'],['hobby','งานอดิเรก']])),
+  win('other.txt','Other',subs([['other','']]))].filter(Boolean);
+}
+$('#pdf').onclick=async()=>{
+ if(!window.html2canvas||!window.jspdf){toast('ตัวสร้าง PDF ยังโหลดไม่เสร็จ ลองอีกครั้ง',true);return}
+ const btn=$('#pdf');btn.disabled=true;btn.textContent='กำลังสร้าง PDF…';
+ try{
+  await document.fonts.ready;
+  const wrap=$('#sheetWrap');wrap.innerHTML='';const sheet=document.createElement('div');sheet.className='sheet';wrap.append(sheet);
+  const blocks=sheetBlocks();
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'pt',format:'a4'});const PW=pdf.internal.pageSize.getWidth(),PH=pdf.internal.pageSize.getHeight(),M=22;
+  const bg=await shot(Object.assign(document.createElement('div'),{className:'sheet',style:'height:1123px'}),wrap); // page background
+  const addBg=()=>pdf.addImage(bg,'JPEG',0,0,PW,PH);
+  addBg();let y=M;const w=PW-M*2;
+  for(const b of blocks.concat(['<div class="foot">made with parlour ✦</div>'])){
+   const el=document.createElement('div');el.style.cssText='width:738px';el.innerHTML=b;
+   const cv=await canvasOf(el,wrap);let h=cv.height*w/cv.width;
+   if(h<=PH-M*2){if(y+h>PH-M&&y>M){pdf.addPage();addBg();y=M}pdf.addImage(cv.toDataURL('image/png'),'PNG',M,y,w,h);y+=h+10}
+   else{ // a long section: keep going on this page, break between lines of text, carry on over the next pages
+    if(PH-M-y<160){pdf.addPage();addBg();y=M}
+    const pxPerPt=cv.width/w;let off=0;while(off<cv.height){const room=Math.floor((PH-M-y)*pxPerPt);let part=cv.height-off;
+     if(part>room){const cut=cutRow(cv,off+Math.max(40,room-Math.min(room*.5,500)),off+room);part=Math.max(40,cut-off)}
+     const c2=document.createElement('canvas');c2.width=cv.width;c2.height=part;c2.getContext('2d').drawImage(cv,0,off,cv.width,part,0,0,cv.width,part);
+     pdf.addImage(c2.toDataURL('image/png'),'PNG',M,y,w,part/pxPerPt);off+=part;if(off<cv.height){pdf.addPage();addBg();y=M}else y+=part/pxPerPt+10}}
+  }
+  const name=(v('name')||v('nameTh')||'character').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'character';
+  const fname=name+' - profile.pdf';let done=false;
+  try{const dl=window.claude&&claude.use?await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]):null;if(dl){await dl.save({filename:fname,data:pdf.output('blob')});done=true}}
+  catch(e){const c=e&&e.code;if(c==='declined'){toast('ยกเลิกแล้ว');return}if(c==='rate_limited'){toast('รอสักครู่แล้วกดอีกครั้ง',true);return}if(c==='host_unavailable'){toast('แอปนี้บันทึกไฟล์ไม่ได้ ลองเปิดในเบราว์เซอร์',true);return}console.warn(e)}
+  if(!done)pdf.save(fname);toast('ส่งออก PDF แล้ว ✦');
+ }catch(e){console.error(e);toast('สร้าง PDF ไม่สำเร็จ ลองอีกครั้ง',true)}
+ finally{btn.disabled=false;btn.textContent='ส่งออก PDF';$('#sheetWrap').innerHTML=''}
+};
+async function canvasOf(el,wrap){const s=document.createElement('div');s.className='sheet cap';s.style.cssText='padding:10px;background:transparent;width:auto;display:inline-block;vertical-align:top';s.append(el);wrap.append(s);
+ const imgs=[...s.querySelectorAll('img')];await Promise.all(imgs.map(i=>i.decode?i.decode().catch(()=>{}):0));
+ const cv=await html2canvas(s,{scale:2,backgroundColor:null,useCORS:true,logging:false});s.remove();return cv}
+// the lowest row between from and to with no text on it, so a page break never cuts through a line
+function cutRow(cv,from,to){from=Math.max(0,Math.floor(from));to=Math.min(cv.height,Math.floor(to));const n=to-from;if(n<=0)return to;
+ const x0=Math.round(cv.width*.07),W=Math.round(cv.width*.84);const d=cv.getContext('2d').getImageData(x0,from,W,n).data;
+ for(let r=n-1;r>=0;r--){const b=r*W*4;const R0=d[b],G0=d[b+1],B0=d[b+2],A0=d[b+3];let ok=true;
+  for(let i=0;i<W;i+=2){const k=b+i*4;if(Math.abs(d[k]-R0)>14||Math.abs(d[k+1]-G0)>14||Math.abs(d[k+2]-B0)>14||Math.abs(d[k+3]-A0)>14){ok=false;break}}
+  if(ok)return from+r}return to}
+async function shot(el,wrap){wrap.append(el);const cv=await html2canvas(el,{scale:1,backgroundColor:'#EEF9E3',logging:false});el.remove();return cv.toDataURL('image/jpeg',.85)}
+
+loadLocal();fill();drawPicker();if(!blank(chars[cur]))$('#saved').textContent='โหลดข้อมูลเดิมแล้ว ✓';connect();
+})();
+</script>
+</body>
+</html>
